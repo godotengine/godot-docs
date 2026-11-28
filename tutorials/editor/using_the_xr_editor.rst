@@ -46,7 +46,7 @@ Tips & Tricks
 **Input**
 
 - For the best experience and high level of productivity, connecting a bluetooth keyboard & mouse is recommended to interact with the XR editor.
-  The XR editor supports all of the `usual shortcuts and key mappings <https://docs.godotengine.org/en/stable/tutorials/editor/default_key_mapping.html>`__.
+  The XR editor supports all of the usual shortcuts and key mappings.
 - When interacting with tracked controllers or tracked hands, you can toggle on the
   `interface/touchscreen/enable_long_press_as_right_click <https://docs.godotengine.org/en/stable/classes/class_editorsettings.html#class-editorsettings-property-interface-touchscreen-enable-long-press-as-right-click>`__ editor setting to enable right-click by long press.
 - When interacting with tracked controllers or tracked hands, you can increase the size of the scrollbar using the
