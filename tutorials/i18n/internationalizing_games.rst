@@ -393,9 +393,9 @@ Localizing numbers
 
 Controls specifically designed for number input or output (e.g. ProgressBar, SpinBox)
 will use localized numbering system automatically, for the other control
-:ref:`TextServer.format_number(string, language) <class_TextServer_method_format_number>`
+:ref:`TranslationServer.format_number(string, language) <class_TranslationServer_method_format_number>`
 can be used to convert Western Arabic numbers (0..9) to the localized numbering system
-and :ref:`TextServer.parse_number(string, language) <class_TextServer_method_parse_number>`
+and :ref:`TranslationServer.parse_number(string, language) <class_TranslationServer_method_parse_number>`
 to convert it back.
 
 Localizing icons and images
