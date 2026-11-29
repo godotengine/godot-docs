@@ -43,6 +43,12 @@ Note that unknown command line arguments have no effect whatsoever. The engine
 will **not** warn you when using a command line argument that doesn't exist with a
 given build type.
 
+This also applies to arguments marked with the |editor| icon when they are passed
+to a binary built without the editor, such as an export template. For example,
+``--import`` is compiled out of export templates, so it is silently ignored there
+and the project is not imported: the command exits successfully without producing
+any imported data in ``.godot/imported/``.
+
 **General options**
 
 +----------------------------+-------------------------------------------------------------------------------+
