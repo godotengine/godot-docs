@@ -232,6 +232,14 @@ Reference
     variables as well as in the XML source of the class reference. For more
     information, see :ref:`Class reference BBCode <doc_class_reference_bbcode>`.
 
+.. note::
+
+    In the examples below, curly brackets (such as ``{text}`` or ``{color}``)
+    indicate placeholders to replace with your own values, without typing the
+    curly brackets themselves. For example,
+    :bbcode:`[color={code/name}]{text}[/color]` would be written as
+    :bbcode:`[color=green]Hello[/color]`.
+
 .. list-table::
   :class: wrap-normal
   :width: 100%
