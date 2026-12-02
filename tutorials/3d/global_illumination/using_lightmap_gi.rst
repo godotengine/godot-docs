@@ -303,7 +303,7 @@ Both indirect and direct lighting will be baked. Since static surfaces can skip
 lighting and shadow computations entirely, this mode provides the best
 performance along with smooth shadows that never fade based on distance. The
 real-time light will not affect baked surfaces anymore, but it will still affect
-dynamic objects. When using the **All** bake mode on a light, dynamic objects
+dynamic objects. When using the **Static** bake mode on a light, dynamic objects
 will not cast real-time shadows onto baked surfaces, so you need to use a
 different approach such as blob shadows instead. Blob shadows can be implemented
 with a Decal node.
