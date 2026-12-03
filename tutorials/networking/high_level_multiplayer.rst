@@ -693,7 +693,7 @@ On the server:
  .. code-tab:: gdscript GDScript
 
     # This goes after `multiplayer.multiplayer_peer = peer`.
-    multiplayer.auth_timout = 3
+    multiplayer.auth_timeout = 3
     multiplayer.auth_callback = func(peer_id: int, payload: PackedByteArray):
         var auth_data: Dictionary = JSON.parse_string(payload.get_string_from_utf8())
         # Your authentication logic (such as checking the supplied username/password against a database)
