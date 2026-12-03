@@ -303,9 +303,9 @@ Feedback is generated automatically for spatial shaders that use ``UV``, which
 covers :ref:`class_BaseMaterial3D` and most custom shaders. The level requested
 for each pixel is based on how fast ``UV`` changes between neighboring pixels.
 
-Shaders that sample streamed textures some other way, such as a world-space or
-triplanar projection, produce no feedback, so their textures decay to
-**Max LOD**. These shaders can write the level they need to ``STREAMING_LOD`` in
+Shaders that sample streamed textures some other way (such as a world-space or
+triplanar projection) produce no feedback; the textures will decay to
+**Max LOD**. To avoid this, these shaders can write the level they need to ``STREAMING_LOD`` in
 ``fragment()`` instead. Once a shader writes ``STREAMING_LOD``, ``UV`` is no
 longer used for its feedback.
 
@@ -313,9 +313,9 @@ Choosing the level
 ~~~~~~~~~~~~~~~~~~
 
 ``STREAMING_LOD`` is the LOD level for a 4096×4096 texture. Smaller textures
-subtract one level each time their size halves, so a value of ``3.0`` loads
-level 2 of a 2048×2048 texture. The value is clamped between ``-32.0`` and
-``32.0``.
+subtract one level each time their size halves; for example, a value of ``3.0``
+loads level 2 of a 2048×2048 texture. The value is clamped between ``-32.0``
+and ``32.0``.
 
 A material reports one level for all of its streamed textures, so those
 textures should share the same UV scale. The highest quality level written by
@@ -365,8 +365,8 @@ Limitations
   the full-resolution image from disk.
 - In shaders, streamed textures only contain the mipmaps currently loaded:
   ``textureSize()`` returns the loaded size, and the level passed to
-  ``textureLod()`` counts from the finest loaded mipmap, so both change as the
-  texture streams.
+  ``textureLod()`` counts from the finest loaded mipmap. The return values
+  of both functions will change as the texture LOD level changes.
 - Streaming reads from the imported ``.stex`` files during gameplay, so it trades
   VRAM for disk I/O. On storage with high latency (such as mechanical hard drives),
   expect textures to take longer to sharpen.
