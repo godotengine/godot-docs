@@ -2920,6 +2920,31 @@ Otherwise, the awaited value will be ``null``:
         var signal_args = await $Button.button_up
         assert(signal_args == null)
 
+.. warning::
+
+    A pending coroutine does **not** keep its owning object alive. If the
+    object is freed before the coroutine resumes (for example, a
+    :ref:`class_Node` that is freed or a :ref:`class_RefCounted` with no
+    remaining references), the coroutine is aborted and will not resume:
+
+    ::
+
+        func _ready():
+            # Prints "BLIP" because the temporary object stays alive until await finishes.
+            await TestClass.new().do_thing()
+
+            # Prints nothing because the unreferenced TestClass instance is freed
+            # immediately, aborting the pending coroutine.
+            TestClass.new().do_thing()
+
+        class TestClass:
+            signal blip
+
+            func do_thing():
+                blip.emit.call_deferred()
+                await blip
+                print("BLIP")
+
 Assert keyword
 --------------
 
