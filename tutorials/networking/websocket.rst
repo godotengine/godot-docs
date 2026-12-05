@@ -59,7 +59,7 @@ This example will show you how to create a WebSocket connection to a remote serv
 
             # Send data.
             print("> Sending test packet.")
-            socket.send_text("Test packet")
+            socket.send_text(JSON.stringify("Test packet"))
         else:
             push_error("Unable to connect.")
             set_process(false)
