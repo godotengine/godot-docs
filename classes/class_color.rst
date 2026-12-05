@@ -31,6 +31,10 @@ All physical simulation, such as lighting calculations, and colorimetry transfor
 
 \ **Note:** In C#, color constants are defined in the ``Colors`` static class instead of ``Color``. Additionally, named colors use ``PascalCase`` syntax instead of ``UPPER_SNAKE_CASE``. For example, ``Color.ALICE_BLUE`` in GDScript is ``Colors.AliceBlue`` in C#.
 
+.. classref_note::
+
+    Color has a constructor that accepts an integer parameter not listed below. The integer must be a 32-bit unsigned value and is best specified in hexadecimal, e.g. ``Color(0xRRGGBBAA)``. The alpha value must always be specified, as ``0xRRGGBB`` would be interpreted as ``0x00RRGGBB`` instead.
+
 .. note::
 
 	There are notable differences when using this API with C#. See :ref:`doc_c_sharp_differences` for more information.
