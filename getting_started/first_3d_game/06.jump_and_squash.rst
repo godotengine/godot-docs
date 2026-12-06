@@ -257,7 +257,7 @@ With this code, if no collisions occurred on a given frame, the loop won't run.
             if collision.get_collider().is_in_group("mob"):
                 var mob = collision.get_collider()
                 # we check that we are hitting it from above.
-                if Vector3.UP.dot(collision.get_normal()) > 0.1:
+                if Vector3.UP.dot(collision.get_normal()) > 0.7:
                     # If so, we squash it and bounce.
                     mob.squash()
                     target_velocity.y = bounce_impulse
@@ -282,7 +282,7 @@ With this code, if no collisions occurred on a given frame, the loop won't run.
             if (collision.GetCollider() is Mob mob)
             {
                 // We check that we are hitting it from above.
-                if (Vector3.Up.Dot(collision.GetNormal()) > 0.1f)
+                if (Vector3.Up.Dot(collision.GetNormal()) > 0.7f)
                 {
                     // If so, we squash it and bounce.
                     mob.Squash();
@@ -311,13 +311,16 @@ information about where and how the collision occurred. For example, we use its
     The method ``is_in_group()`` is available on every :ref:`Node<class_Node>`.
 
 To check that we are landing on the monster, we use the vector dot product:
-``Vector3.UP.dot(collision.get_normal()) > 0.1``. The collision normal is a 3D vector
+``Vector3.UP.dot(collision.get_normal()) > 0.7``. The collision normal is a 3D vector
 that is perpendicular to the plane where the collision occurred. The dot product
 allows us to compare it to the up direction.
 
 With dot products, when the result is greater than ``0``, the two vectors are at
-an angle of fewer than 90 degrees. A value higher than ``0.1`` tells us that we
-are roughly above the monster.
+an angle of fewer than 90 degrees. A value higher than ``0.7`` means that the
+collision surface is within about 45 degrees of horizontal, similar to the
+default maximum floor angle of ``CharacterBody3D``. This prevents collisions
+with the upper edge of a mob while the player is rising from counting as a
+stomp.
 
 After handling the squash and bounce logic, we terminate the loop early via the ``break`` statement
 to prevent further duplicate calls to ``mob.squash()``, which may otherwise result in unintended bugs

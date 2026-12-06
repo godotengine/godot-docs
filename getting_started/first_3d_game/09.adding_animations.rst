@@ -372,7 +372,7 @@ Here's the *Player* script.
             if collision.get_collider().is_in_group("mob"):
                 var mob = collision.get_collider()
                 # we check that we are hitting it from above.
-                if Vector3.UP.dot(collision.get_normal()) > 0.1:
+                if Vector3.UP.dot(collision.get_normal()) > 0.7:
                     # If so, we squash it and bounce.
                     mob.squash()
                     target_velocity.y = bounce_impulse
@@ -482,7 +482,7 @@ Here's the *Player* script.
                 if (collision.GetCollider() is Mob mob)
                 {
                     // We check that we are hitting it from above.
-                    if (Vector3.Up.Dot(collision.GetNormal()) > 0.1f)
+                    if (Vector3.Up.Dot(collision.GetNormal()) > 0.7f)
                     {
                         // If so, we squash it and bounce.
                         mob.Squash();
