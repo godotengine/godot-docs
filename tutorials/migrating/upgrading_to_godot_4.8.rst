@@ -158,6 +158,12 @@ Input
     by enabling the :button:`Show Built-in Actions`: toggle in the top-right corner and editing
     the ``ui_toggle_fullscreen`` action.
 
+    When upgrading, remove custom fullscreen toggle implementations and change the binding
+    of the ``ui_toggle_fullscreen`` action in the Input Map instead if other shortcuts such
+    as :kbd:`F11` are desired. Alternatively, disable
+    ``display/window/size/enable_toggle_fullscreen_shortcut`` in the Project Settings to
+    disable the built-in fullscreen toggle.
+
 .. note::
 
     :ref:`Gamepad gyro input <doc_controller_features>` now supports automatic
