@@ -455,8 +455,8 @@ If no errors are printed and everything goes well, you're done!
 .. note::
 
     By default, GDScript tests suppress the ``UNTYPED_DECLARATION`` and ``INFERRED_DECLARATION``
-    warnings. Add the comments ``# enable UNTYPED_DECLARATION`` or ``# enable INFERRED_DECLARATION``
-    to the GDScript test file to enable the corresponding warning for that test.
+    warnings. Add the comments ``# enable UNTYPED_DECLARATION`` and/or ``# enable INFERRED_DECLARATION``
+    to the GDScript test file to enable the corresponding warning(s) for that test.
 
     In general, GDScript tests should not use statically-typed variables.
     Only enable static typing warnings if you are specifically testing them.
