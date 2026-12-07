@@ -120,7 +120,7 @@ Here is a list of most feature tags in Godot. Keep in mind they are **case-sensi
 +----------------------+-----------------------------------------------------------------------------------------+
 | **web_linuxbsd**     | Host OS is a Web browser running on Linux or \*BSD                                      |
 +----------------------+-----------------------------------------------------------------------------------------+
-| **web_macos**        | Host OS is a Web browser running on macOS                                               |
+| **web_macos**        | Host OS is a Web browser running on macOS (or iPadOS)                                   |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **web_windows**      | Host OS is a Web browser running on Windows                                             |
 +----------------------+-----------------------------------------------------------------------------------------+
@@ -149,6 +149,8 @@ Here is a list of most feature tags in Godot. Keep in mind they are **case-sensi
 
     To check whether a project exported to Web is running on a mobile device,
     use ``OS.has_feature("web_android") or OS.has_feature("web_ios")``.
+    To also support iPadOS, which runs with the ``web_macos`` feature flag,
+    you can call ``DisplayServer.is_touchscreen_available()``.
 
 Custom features
 ---------------
