@@ -105,16 +105,18 @@ who need maintenance updates.
 +--------------+----------------------+--------------------------------------------------------------------------+
 | **Version**  | **Release date**     | **Support level**                                                        |
 +--------------+----------------------+--------------------------------------------------------------------------+
-| Godot 4.8    | Q4 2026 (estimate)   | |unstable| *Development.* Receives new features, usability and           |
+| Godot 4.9    | Q2/Q3 2027 (estimate)| |unstable| *Development.* Receives new features, usability and           |
 | (`master`)   |                      | performance improvements, as well as bug fixes, while under development. |
++--------------+----------------------+--------------------------------------------------------------------------+
+| Godot 4.8    | December 2026        | |supported| Receives fixes for bugs and security issues, as well as      |
+|              |                      | patches that enable platform support.                                    |
 +--------------+----------------------+--------------------------------------------------------------------------+
 | Godot 4.7    | June 2026            | |supported| Receives fixes for bugs and security issues, as well as      |
 |              |                      | patches that enable platform support.                                    |
 +--------------+----------------------+--------------------------------------------------------------------------+
-| Godot 4.6    | January 2026         | |supported| Receives fixes for bugs and security issues, as well as      |
-|              |                      | patches that enable platform support.                                    |
+| Godot 4.6    | January 2026         | |partial| Receives fixes for security and platform support issues only.  |
 +--------------+----------------------+--------------------------------------------------------------------------+
-| Godot 4.5    | September 2025       | |partial| Receives fixes for security and platform support issues only.  |
+| Godot 4.5    | September 2025       | |eol| No longer supported (last update: 4.5.2).                          |
 +--------------+----------------------+--------------------------------------------------------------------------+
 | Godot 4.4    | March 2025           | |eol| No longer supported (last update: 4.4.1).                          |
 +--------------+----------------------+--------------------------------------------------------------------------+
