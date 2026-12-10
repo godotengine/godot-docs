@@ -11,7 +11,6 @@ and how you can get started with them in Godot.
 
     These controller features are currently only supported on Windows, macOS, iOS, and Linux.
 
-
 .. warning::
 
     Unless you specifically advertise your game as requiring specific controllers,
@@ -22,7 +21,13 @@ and how you can get started with them in Godot.
     for players whose controllers support them, without detracting from those who
     don't have controllers.
 
+.. seealso::
+
+    You can test your controller's advanced features in the
+    `Joypads demo project <https://github.com/godotengine/godot-demo-projects/tree/master/misc/joypads>`__.
+
 .. _doc_controller_features_led_color:
+
 
 LED color
 ---------
@@ -138,16 +143,76 @@ Here are some notable examples of gyroscope use in games:
   `This video by *Daven On The Moon* <https://www.youtube.com/watch?v=Vlfg9yku2hY>`_ demonstrates and discusses gyro aiming in more detail.
 - In *Death Stranding*, BB can be soothed by rotating the controller softly.
 
-The following example rotates an object using a controller's gyroscope sensor.
-You can also access this example by taking a look at the
-:ref:`Input.start_joy_motion_sensors_calibration()<class_Input_method_start_joy_motion_sensors_calibration>` documentation.
+Note that before using the gyroscope's data, we must first *calibrate* it.
+This is like how a weighing scale can need calibration to tell it what "zero" is.
+Like a weighing scale, only a correctly calibrated gyroscope will give an accurate reading.
+During calibration, the user sets the controller down on a flat surface.
+The controller then determines what values its gyroscope reports when it is actually not moving at all (its "bias"),
+and uses this information to make its rotation data more accurate.
+
+Godot supports two approaches to gyroscope calibration:
+
+**Automatic sensor calibration**
+
+In Godot 4.8 and later, automatic sensor calibration is available and enabled by
+default. This removes the need for a manual calibration step, where the user
+would have to lay the controller on a flat surface for manual calibration.
+
+Automatic calibration is convenient, but it can be less precise than manual
+calibration, especially with slow or subtle movements. Therefore, disabling
+automatic calibration is still desirable in some cases. To get the best of
+both worlds, you can do this:
+
+- Enable automatic calibration when menus are open.
+- Disable automatic calibration at all other times, including during regular
+  gameplay, so that it never messes with the player's aim while they're aiming.
+
+Automatic calibration can be toggled using
+:ref:`Input.set_joy_motion_sensors_auto_calibration_enabled() <class_Input_method_set_joy_motion_sensors_auto_calibration_enabled>`,
+and you can check whether it's enabled using
+:ref:`Input.is_joy_motion_sensors_auto_calibration_enabled() <class_Input_method_is_joy_motion_sensors_auto_calibration_enabled>`.
+
+The following example rotates an object using a controller's gyroscope sensor,
+relying on the default automatic calibration.
 
 .. code-block::
 
     const GYRO_SENSITIVITY = 10.0
 
     func _ready():
-        # In this example we only use the first connected joypad (id 0).
+        # In this example, we only use the first connected joypad (ID 0).
+        if 0 not in Input.get_connected_joypads():
+            return
+
+        if not Input.has_joy_motion_sensors(0):
+            return
+
+        # We must enable the motion sensors before using them.
+        Input.set_joy_motion_sensors_enabled(0, true)
+
+    func _process(delta):
+        move_object(delta)
+
+    func move_object(delta):
+        var node: Node3D = ... # Put your object here.
+
+        var gyro := Input.get_joy_gyroscope(0)
+        node.rotation.x -= -gyro.y * GYRO_SENSITIVITY * delta  # Use rotation around the Y axis (yaw) here.
+        node.rotation.y += -gyro.x * GYRO_SENSITIVITY * delta  # Use rotation around the X axis (pitch) here.
+
+**Manual sensor calibration**
+
+The following example rotates an object using a controller's gyroscope sensor,
+with support for manual calibration.
+You can also access this example by taking a look at the
+:ref:`Input.start_joy_motion_sensors_calibration() <class_Input_method_start_joy_motion_sensors_calibration>` documentation.
+
+.. code-block::
+
+    const GYRO_SENSITIVITY = 10.0
+
+    func _ready():
+        # In this example, we only use the first connected joypad (ID 0).
         if 0 not in Input.get_connected_joypads():
             return
 
@@ -183,13 +248,9 @@ You can also access this example by taking a look at the
         node.rotation.x -= -gyro.y * GYRO_SENSITIVITY * delta  # Use rotation around the Y axis (yaw) here.
         node.rotation.y += -gyro.x * GYRO_SENSITIVITY * delta  # Use rotation around the X axis (pitch) here.
 
-Note that before using the gyroscope's data, we must first calibrate it by calling :ref:`Input.start_joy_motion_sensors_calibration()<class_Input_method_start_joy_motion_sensors_calibration>`
-and :ref:`Input.stop_joy_motion_sensors_calibration()<class_Input_method_stop_joy_motion_sensors_calibration>`.
-That's because modern gyroscopes often need calibration. This is like how a weighing scale can need calibration to tell it what "zero" is.
-Like a weighing scale, only a correctly calibrated gyroscope will give an accurate reading.
-During calibration, the user sets the controller down on a flat surface.
-The controller then determines what values its gyroscope reports when it is actually not moving at all (its "bias"),
-and uses this information to make its rotation data more accurate.
+Before using the gyroscope's data, we first calibrate it by calling
+:ref:`Input.start_joy_motion_sensors_calibration() <class_Input_method_start_joy_motion_sensors_calibration>`
+and :ref:`Input.stop_joy_motion_sensors_calibration() <class_Input_method_stop_joy_motion_sensors_calibration>`.
 
 See `the article on GyroWiki <http://gyrowiki.jibbsmart.com/blog:good-gyro-controls-part-1:the-gyro-is-a-mouse>`__
 for information on how to use gyroscope input as a mouse.
@@ -273,3 +334,92 @@ you can tweak the ``THRESHOLD`` constant or you can replace it by using a differ
             detect_accelerometer = false
             await get_tree().create_timer(0.5, false).timeout
             detect_accelerometer = true
+
+.. _doc_controller_features_touchpad:
+
+Touchpad
+--------
+
+Games can use the touchpad on certain controllers to provide an additional way
+to interact with the game. This is mainly used for navigating menus, controlling
+in-game cursors, or interacting with maps.
+
+Here are some notable examples of touchpad use in games:
+
+- In *Deep Rock Galactic*, the touchpad can be swiped in different directions to
+  change weapons/equipment. You can use it to rotate the 3D map as well.
+- In *Final Fantasy XIV*, the touchpad can be used as a mouse pad.
+
+Touchpads can support multitouch input, with the maximum number of simultaneous
+touch points varying depending on the controller. Some controllers may also
+feature multiple touchpads altogether. For example, the DualShock 4, DualSense,
+and DualSense Edge all support reporting 2 simultaneous touch points, which
+allows for two-finger pan/pinch gestures to be implemented. The Steam Controller (2026)
+features two touchpads, but only one finger is reported per touchpad (additional
+fingers will average out the touch position).
+
+Pressing the touchpad sends a standard button press event, which is recognized
+as :ref:`JOY_BUTTON_TOUCHPAD <class_@GlobalScope_constant_JOY_BUTTON_TOUCHPAD>`.
+In games, pressing the touchpad is generally used to open/close a map menu.
+
+Use the method :ref:`Input.get_joy_num_touchpads() <class_Input_method_get_joy_num_touchpads>`
+to detect whether touchpad input is supported by the controller. If supported,
+the reported number will be greater than ``0``.
+
+To get the position of touchpad presses, use
+:ref:`Input.get_joy_touchpad_finger_position() <class_Input_method_get_joy_touchpad_finger_position>`
+with the finger IDs returned by
+:ref:`Input.get_joy_touchpad_fingers() <class_Input_method_get_joy_touchpad_fingers>`.
+The coordinates are given in normalized space, with ``(0, 0)`` representing the
+top-left corner and ``(1, 1)`` representing the bottom-right corner of the
+touchpad. If an invalid touchpad or finger ID is used, the method returns ``(-1, -1)``.
+Keep in mind the touchpad generally does not have a square aspect
+ratio, so make sure to account for this when interpreting touchpad coordinates.
+
+Some touchpads can also return the pressure applied with each finger using
+:ref:`Input.get_joy_touchpad_finger_pressure() <class_Input_method_get_joy_touchpad_finger_pressure>`.
+The Steam Controller (2026) supports reporting touchpad pressure, but the
+DualShock 4, DualSense, and DualSense Edge do not support reporting
+touchpad pressure (it will always be reported as ``1.0``).
+
+This example code resizes a sprite according to a two-finger pinching gesture
+performed on the touchpad:
+
+.. code-block::
+
+    @onready var sprite = $Sprite
+
+    var last_distance = 0.0
+
+    func _process(delta):
+        # We only use joypad 0 in this example and it needs to have at least one touchpad.
+        if 0 not in Input.get_connected_joypads() or Input.get_joy_num_touchpads(0) == 0:
+            return
+
+        # Get the current fingers on the touchpad.
+        var fingers = Input.get_joy_touchpad_fingers(0)
+
+        # If both fingers are on the touchpad, calculate the size difference since the last frame.
+        if 0 in fingers and 1 in fingers:
+            var pos1 = Input.get_joy_touchpad_finger_position(0, 0)
+            var pos2 = Input.get_joy_touchpad_finger_position(0, 1)
+            var distance = pos1.distance_to(pos2)
+            if last_distance != 0.0:
+                var size_multiplier = distance / last_distance
+                sprite.scale *= size_multiplier
+            last_distance = distance
+        else:
+            # Otherwise, don't check the distance, since we can't calculate it from no fingers or just one finger.
+            last_distance = 0.0
+
+.. note::
+
+    On some operating systems, using the touchpad will also automatically move
+    the system mouse cursor, and pressing the touchpad will send a left mouse
+    button click.
+
+    This behavior cannot be controlled by Godot, and may lead to the mouse cursor leaving
+    the game window when playing in windowed mode. This can be countered by setting the
+    mouse mode to :ref:`Input.MOUSE_MODE_CAPTURED <class_Input_constant_MOUSE_MODE_CAPTURED>`
+    or :ref:`Input.MOUSE_MODE_CONFINED_HIDDEN <class_Input_constant_MOUSE_MODE_CONFINED_HIDDEN>`,
+    so that touchpad presses can't accidentally cause the game window to lose focus.

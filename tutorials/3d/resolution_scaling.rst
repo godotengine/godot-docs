@@ -50,7 +50,7 @@ Scaling mode
   Slower, but higher quality compared to bilinear scaling. On very slow GPUs,
   the cost of FSR1 may be too expensive to be worth using it over bilinear
   scaling. *Only available when using the Forward+ renderer.*
-- **FSR 2.2:** AMD FidelityFX Super Resolution 2.2 (since Godot 4.2). Slowest,
+- **FSR 2.2:** `AMD FidelityFX Super Resolution 2.2 <https://gpuopen.com/fidelityfx-superresolution-2/>`__ (since Godot 4.2). Slowest,
   but even higher quality compared to FSR1 and bilinear scaling. On slow GPUs,
   the cost of FSR2 may be too expensive to be worth using it over bilinear
   scaling or FSR1. To match FSR2 performance with FSR1, you need to use a lower
@@ -232,7 +232,7 @@ rendering is affected unless you enabled mipmaps on 2D textures in the Import
 dock.
 
 The formula used to determine the texture mipmap bias is:
-``log2f(min(scaling_3d_scale, 1.0)) + custom_texture_mipmap_bias``
+``log(min(scaling_3d_scale, 1.0)) / log(2) + custom_texture_mipmap_bias``
 
 To counteract the blurriness added by some antialiasing methods, Godot also adds
 a ``-0.25`` offset when FXAA is enabled, and a ``-0.5`` offset when TAA is

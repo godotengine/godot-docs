@@ -166,7 +166,7 @@ The same applies for accessing fragment built-ins from the ``light()`` function.
 Global built-ins
 ----------------
 
-Global built-ins are available everywhere, including custom functions.
+Global built-ins are available everywhere, including in custom functions.
 
 +-----------------------------+-----------------------------------------------------------------------------------------------------+
 | Built-in                    | Description                                                                                         |
@@ -234,9 +234,9 @@ However, the value passed to the fragment shader still comes from ``VERTEX``.
 For instancing, the ``INSTANCE_CUSTOM`` variable contains the instance custom data. When using particles, this information
 is usually:
 
-* **x**: Rotation angle in radians.
-* **y**: Phase during lifetime (``0.0`` to ``1.0``).
-* **z**: Animation frame.
+* **x**: Current rotation angle in radians.
+* **z**: Current animation frame.
+* **y / w** (division): Lifetime fraction from ``0.0`` to ``1.0``.
 
 This allows you to easily adjust the shader to a particle system using default particle material. When writing a custom particle
 shader, this value can be used as desired.
@@ -370,7 +370,7 @@ these properties, and if you don't write to them, Godot will optimize away the c
 | in vec2 **VIEWPORT_SIZE**              | Size of viewport (in pixels).                                                                    |
 +----------------------------------------+--------------------------------------------------------------------------------------------------+
 | in vec4 **FRAGCOORD**                  | Coordinate of pixel center in screen space. ``xy`` specifies position in window. Upper-left of   |
-|                                        | the viewport is the origin, ``(0.0, 0.0)``. Bottom-right of the viewport is ``(1.0, 1.0)``.      |
+|                                        | the viewport is the origin, ``(0.0, 0.0)``. Bottom-right of the viewport is ``VIEWPORT_SIZE``.   |
 |                                        | ``z`` specifies fragment depth. It is also used as the output value for the fragment depth       |
 |                                        | unless ``DEPTH`` is written to.                                                                  |
 +----------------------------------------+--------------------------------------------------------------------------------------------------+
@@ -511,7 +511,7 @@ these properties, and if you don't write to them, Godot will optimize away the c
 |                                        | into the object.                                                                                 |
 +----------------------------------------+--------------------------------------------------------------------------------------------------+
 | out float **SSS_TRANSMITTANCE_BOOST**  | Boosts the subsurface scattering transmittance if set above ``0.0``. This makes the effect       |
-|                                        | show up even on directly lit surfaces                                                            |
+|                                        | show up even on directly lit surfaces.                                                           |
 +----------------------------------------+--------------------------------------------------------------------------------------------------+
 | inout vec3 **BACKLIGHT**               | Color of backlighting (works like direct light, but it's received even if the normal             |
 |                                        | is slightly facing away from the light). If used, backlighting will be applied to the object.    |
@@ -530,6 +530,11 @@ these properties, and if you don't write to them, Godot will optimize away the c
 +----------------------------------------+--------------------------------------------------------------------------------------------------+
 | out vec4 **IRRADIANCE**                | If written to on any branch, blends environment map irradiance with ``IRRADIANCE.rgb`` based on  |
 |                                        | ``IRRADIANCE.a``.                                                                                |
++----------------------------------------+--------------------------------------------------------------------------------------------------+
+| out float **STREAMING_LOD**            | If written to, sets the LOD level requested for                                                  |
+|                                        | :ref:`texture streaming <doc_texture_streaming>` instead of computing it from ``UV``. Expressed  |
+|                                        | for a 4096×4096 texture. Use when sampling streamed textures with coordinates other than         |
+|                                        | ``UV``, such as a triplanar or world-space projection.                                           |
 +----------------------------------------+--------------------------------------------------------------------------------------------------+
 
 .. note::
@@ -578,7 +583,7 @@ If you want the lights to add together, add the light contribution to ``DIFFUSE_
 +-----------------------------------+------------------------------------------------------------------------+
 | in vec4 **FRAGCOORD**             | Coordinate of pixel center in screen space. ``xy`` specifies position  |
 |                                   | in window. Upper-left of the viewport is the origin, ``(0.0, 0.0)``.   |
-|                                   | Bottom-right of the viewport is ``(1.0, 1.0)``.                        |
+|                                   | Bottom-right of the viewport is ``VIEWPORT_SIZE``.                     |
 |                                   | ``z`` specifies fragment depth. It is also used as the output value    |
 |                                   | for the fragment depth unless ``DEPTH`` is written to.                 |
 +-----------------------------------+------------------------------------------------------------------------+
@@ -615,6 +620,14 @@ If you want the lights to add together, add the light contribution to ``DIFFUSE_
 |                                   | For :ref:`class_DirectionalLight3D`, ``1.0``.                          |
 +-----------------------------------+------------------------------------------------------------------------+
 | in bool **LIGHT_IS_DIRECTIONAL**  | ``true`` if this pass is a :ref:`class_DirectionalLight3D`.            |
++-----------------------------------+------------------------------------------------------------------------+
+| in bool **LIGHT_IS_AREA**         | ``true`` if this pass is an :ref:`class_AreaLight3D`.                  |
++-----------------------------------+------------------------------------------------------------------------+
+| in vec3                           | Diffuse multiplier for :ref:`class_AreaLight3D`. Use it to scale the   |
+| **LIGHT_AREA_DIFFUSE_MULTIPLIER** | light's diffuse contribution.                                          |
++-----------------------------------+------------------------------------------------------------------------+
+| in vec3                           | Specular multiplier for :ref:`class_AreaLight3D`. Use it to scale the  |
+| **LIGHT_AREA_SPECULAR_MULTIPLIER**| light's specular contribution.                                         |
 +-----------------------------------+------------------------------------------------------------------------+
 | in float **ATTENUATION**          | Attenuation based on distance or shadow.                               |
 +-----------------------------------+------------------------------------------------------------------------+

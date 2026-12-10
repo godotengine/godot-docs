@@ -36,7 +36,7 @@ Tutorials
 
 - :doc:`Animation documentation index <../tutorials/animation/index>`
 
-- `Third Person Shooter (TPS) Demo <https://godotengine.org/asset-library/asset/2710>`__
+- `Third Person Shooter (TPS) Demo <https://store.godotengine.org/asset/godot-foundation/third-person-shooter-demo/>`__
 
 .. rst-class:: classref-reftable-group
 
@@ -50,6 +50,8 @@ Properties
    | :ref:`StringName<class_StringName>`              | :ref:`assigned_animation<class_AnimationPlayer_property_assigned_animation>`                                       |           |
    +--------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+-----------+
    | :ref:`StringName<class_StringName>`              | :ref:`autoplay<class_AnimationPlayer_property_autoplay>`                                                           | ``&""``   |
+   +--------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+-----------+
+   | :ref:`bool<class_bool>`                          | :ref:`clear_cache_on_stop<class_AnimationPlayer_property_clear_cache_on_stop>`                                     | ``true``  |
    +--------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+-----------+
    | :ref:`StringName<class_StringName>`              | :ref:`current_animation<class_AnimationPlayer_property_current_animation>`                                         | ``&""``   |
    +--------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+-----------+
@@ -290,6 +292,23 @@ If playing, the current animation's key, otherwise, the animation last played. W
 - :ref:`StringName<class_StringName>` **get_autoplay**\ (\ )
 
 The key of the animation to play when the scene loads.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_AnimationPlayer_property_clear_cache_on_stop:
+
+.. rst-class:: classref-property
+
+:ref:`bool<class_bool>` **clear_cache_on_stop** = ``true`` :ref:`🔗<class_AnimationPlayer_property_clear_cache_on_stop>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_clear_cache_on_stop_enabled**\ (\ value\: :ref:`bool<class_bool>`\ )
+- :ref:`bool<class_bool>` **is_clear_cache_on_stop_enabled**\ (\ )
+
+If ``true``, the animation track cache is cleared when the animation is stopped or the playback queue becomes empty. If ``false``, the track cache is preserved, which can improve performance when animations are frequently started and stopped.
 
 .. rst-class:: classref-item-separator
 
@@ -702,6 +721,8 @@ The **AnimationPlayer** keeps track of its current or last played animation with
 Plays the animation with key ``name`` in reverse.
 
 This method is a shorthand for :ref:`play()<class_AnimationPlayer_method_play>` with ``custom_speed = -1.0`` and ``from_end = true``, so see its description for more information.
+
+\ **Note:** Continuous tracks, including value tracks with :ref:`Animation.UPDATE_CONTINUOUS<class_Animation_constant_UPDATE_CONTINUOUS>`, are simply interpolated on the reversed timeline, while value tracks with :ref:`Animation.UPDATE_DISCRETE<class_Animation_constant_UPDATE_DISCRETE>` apply a key only in the frame it is passed, so the value held between two keys can differ from forward playback.
 
 .. rst-class:: classref-item-separator
 

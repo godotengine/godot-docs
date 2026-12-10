@@ -10,7 +10,7 @@ on:
 
 env:
   # TODO: Add a way to handle multiple potential cherrypick targets.
-  TARGET_BRANCH: '4.7'
+  TARGET_BRANCH: '4.8'
   USERNAME: 'Godot Organization'
   EMAIL: 'noreply@godotengine.org'
 

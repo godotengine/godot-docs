@@ -29,7 +29,8 @@ Renderers, rendering drivers, and RenderingDevice
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: img/renderers_rendering_layers.webp
-  :alt: Diagram of rendering layers. The Compatibility renderer runs on the OpenGL
+  :alt:
+    Diagram of rendering layers. The Compatibility renderer runs on the OpenGL
     driver. The Forward+ and Mobile renderers run on RenderingDevice, which can use
     Vulkan, Direct3D 12, or Metal as a rendering driver.
   :align: center
@@ -53,8 +54,8 @@ these renderers are sometimes called "RenderingDevice-based renderers".
 Choosing a renderer
 -------------------
 
-Choosing a renderer is a complex question, and depends on your hardware and the
-which platforms you are developing for. As a starting point:
+Choosing a renderer is a complex question, and depends on your hardware and which
+platforms you are developing for. As a starting point:
 
 Choose **Forward+** if:
 
@@ -219,34 +220,36 @@ See :ref:`doc_lights_and_shadows` for more information.
 | Light projector         | ❌ Not supported.        | ✔️ Supported.            | ✔️ Supported.            |
 | textures                |                          |                          |                          |
 +-------------------------+--------------------------+--------------------------+--------------------------+
+| Contact shadows         | ❌ Not supported.        | ❌ Not supported.        | ✔️ Supported.            |
++-------------------------+--------------------------+--------------------------+--------------------------+
 
 Global Illumination
 ~~~~~~~~~~~~~~~~~~~
 
 See :ref:`doc_introduction_to_global_illumination` for more information.
 
-+-------------------------+--------------------------+--------------------------+--------------------------+
-| Feature                 | Compatibility            | Mobile                   | Forward+                 |
-+=========================+==========================+==========================+==========================+
-| ReflectionProbe         | ✔️ Supported, 2 per      | ✔️ Supported, 8 per      | ✔️ Supported, unlimited. |
-|                         | mesh.                    | mesh.                    |                          |
-+-------------------------+--------------------------+--------------------------+--------------------------+
-| LightmapGI              | ⚠️ Rendering of baked    | ✔️ Supported.            | ✔️ Supported.            |
-|                         | lightmaps is supported.  |                          |                          |
-|                         | Baking requires hardware |                          |                          |
-|                         | with RenderingDevice     |                          |                          |
-|                         | support.                 |                          |                          |
-+-------------------------+--------------------------+--------------------------+--------------------------+
-| VoxelGI                 | ❌ Not supported.        | ❌ Not supported.        | ✔️ Supported.            |
-|                         |                          |                          |                          |
-+-------------------------+--------------------------+--------------------------+--------------------------+
-| Screen-Space            | ❌ Not supported.        | ❌ Not supported.        | ✔️ Supported.            |
-| Indirect Lighting (SSIL)|                          |                          |                          |
-+-------------------------+--------------------------+--------------------------+--------------------------+
-| Signed Distance Field   | ❌ Not supported.        | ❌ Not supported.        | ✔️ Supported.            |
-| Global Illumination     |                          |                          |                          |
-| (SDFGI)                 |                          |                          |                          |
-+-------------------------+--------------------------+--------------------------+--------------------------+
++-------------------------+--------------------------+--------------------------+-----------------------------+
+| Feature                 | Compatibility            | Mobile                   | Forward+                    |
++=========================+==========================+==========================+=============================+
+| ReflectionProbe         | ✔️ Supported, 2 per      | ✔️ Supported, 8 per      | ✔️ Supported, up to 256     |
+|                         | mesh.                    | mesh.                    | in scene (64 by default).   |
++-------------------------+--------------------------+--------------------------+-----------------------------+
+| LightmapGI              | ⚠️ Rendering of baked    | ✔️ Supported.            | ✔️ Supported.               |
+|                         | lightmaps is supported.  |                          |                             |
+|                         | Baking requires hardware |                          |                             |
+|                         | with RenderingDevice     |                          |                             |
+|                         | support.                 |                          |                             |
++-------------------------+--------------------------+--------------------------+-----------------------------+
+| VoxelGI                 | ❌ Not supported.        | ❌ Not supported.        | ✔️ Supported.               |
+|                         |                          |                          |                             |
++-------------------------+--------------------------+--------------------------+-----------------------------+
+| Screen-Space            | ❌ Not supported.        | ❌ Not supported.        | ✔️ Supported.               |
+| Indirect Lighting (SSIL)|                          |                          |                             |
++-------------------------+--------------------------+--------------------------+-----------------------------+
+| Signed Distance Field   | ❌ Not supported.        | ❌ Not supported.        | ✔️ Supported.               |
+| Global Illumination     |                          |                          |                             |
+| (SDFGI)                 |                          |                          |                             |
++-------------------------+--------------------------+--------------------------+-----------------------------+
 
 Environment and post-processing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -293,7 +296,8 @@ See :ref:`doc_3d_antialiasing` for more information.
 +-------------------+--------------------------+--------------------------+--------------------------+
 | Feature           | Compatibility            | Mobile                   | Forward+                 |
 +===================+==========================+==========================+==========================+
-| MSAA 3D           | ✔️ Supported.            | ✔️ Supported.            | ✔️ Supported.            |
+| MSAA 3D           | ⚠️ Supported, but no     | ✔️ Supported.            | ✔️ Supported.            |
+|                   | alpha to coverage.       |                          |                          |
 +-------------------+--------------------------+--------------------------+--------------------------+
 | MSAA 2D           | ❌ Not supported.        | ✔️ Supported.            | ✔️ Supported.            |
 +-------------------+--------------------------+--------------------------+--------------------------+
@@ -319,7 +323,7 @@ See :ref:`doc_standard_material_3d` for more information.
 +-------------------------+--------------------------+--------------------------+--------------------------+
 | Feature                 | Compatibility            | Mobile                   | Forward+                 |
 +=========================+==========================+==========================+==========================+
-| Sub-surface scattering  | ❌ Not supported.        | ❌ Not supported.        | ✔️ Supported.            |
+| Subsurface scattering   | ❌ Not supported.        | ❌ Not supported.        | ✔️ Supported.            |
 |                         |                          |                          |                          |
 +-------------------------+--------------------------+--------------------------+--------------------------+
 
@@ -363,7 +367,9 @@ Other features
 | Variable rate           | ❌ Not supported.        | ✔️ Supported.            | ✔️ Supported.            |
 | shading                 |                          |                          |                          |
 +-------------------------+--------------------------+--------------------------+--------------------------+
-| Decals                  | ❌ Not supported.        | ✔️ Supported.            | ✔️ Supported.            |
+| Decals                  | ✔️ Supported. 8 per      | ✔️ Supported. 8          | ✔️ Supported. No limit   |
+|                         | surface, 64 per view     | per surface.             | per surface (clustered). |
+|                         | (adjustable).            |                          |                          |
 +-------------------------+--------------------------+--------------------------+--------------------------+
 | Particle trails         | ❌ Not supported.        | ✔️ Supported.            | ✔️ Supported.            |
 +-------------------------+--------------------------+--------------------------+--------------------------+

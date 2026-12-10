@@ -2,10 +2,17 @@
 #
 # Godot Engine documentation build configuration file
 
+import gc
 import sphinx
 import sphinx_rtd_theme
 import sys
 import os
+
+# Run the cyclic GC less often to save on CPU time.
+# Theoretically costs peak RAM but no actual cost was measured.
+# Can be removed once https://github.com/sphinx-doc/sphinx/pull/14816 is pulled.
+if gc.get_threshold()[0] < 10_000:
+    gc.set_threshold(10_000, *gc.get_threshold()[1:])
 
 # -- General configuration ------------------------------------------------
 
@@ -20,6 +27,9 @@ extensions = [
     "sphinx_copybutton",
     "sphinxcontrib.video",
     "gdscript",
+    "gdshader",
+    "classref_admonitions",
+    "bbcode",
 ]
 
 # Warning when the Sphinx Tabs extension is used with unknown
@@ -54,7 +64,7 @@ if not os.getenv("SPHINX_NO_DESCRIPTIONS"):
 templates_path = ["_templates"]
 
 # You can specify multiple suffix as a list of string: ['.rst', '.md']
-source_suffix = ".rst"
+source_suffix = {".rst": "restructuredtext"}
 source_encoding = "utf-8-sig"
 
 # The master toctree document
@@ -69,7 +79,7 @@ author = "Juan Linietsky, Ariel Manzur and the Godot community"
 
 # Version info for the project, acts as replacement for |version| and |release|
 # The short X.Y version
-version = os.getenv("READTHEDOCS_VERSION", "4.7")
+version = os.getenv("READTHEDOCS_VERSION", "4.8")
 # The full version, including alpha/beta/rc tags
 release = version
 
@@ -166,7 +176,7 @@ html_context = {
     # Set this to `True` when in the `latest` branch to clearly indicate to the reader
     # that they are not reading the `stable` documentation.
     "godot_is_latest": False,
-    "godot_version": "4.7",
+    "godot_version": "4.8",
     # Enables a banner that displays the up-to-date status of each article.
     "godot_show_article_status": True,
     # Display user-contributed notes at the bottom of pages that don't have `:allow_comments: False` at the top.
@@ -240,7 +250,15 @@ rst_prolog = """
 .. role:: ui
     :class: role-ui
 
+.. role:: bbcode(code)
+    :language: bbcode
+
 """
+
+# This is the Sphinx role used for text formatted `like this`.
+# Many docs mistakenly use single backticks, instead of double backticks.
+# Default GDScript is the least intrusive, and happens to look quite nice.
+default_role = "gdscript"
 
 # -- I18n settings --------------------------------------------------------
 

@@ -83,7 +83,7 @@ object is instantiated and registered with the :ref:`XRServer<class_XRServer>`.
 Each type of spatial entity will implement its own subclass and we can thus react differently to
 each type of entity.
 
-Generally speaking we will instance different subscenes for each type of entity.
+Generally speaking we will instantiate different subscenes for each type of entity.
 As the tracker objects can be used with :ref:`XRAnchor3D<class_XRAnchor3D>` nodes, these subscenes
 should have such a node as their root node.
 
@@ -212,7 +212,7 @@ Below is the basis of the script that implements our manager logic:
     # A tracked managed by XRServer was changed.
     func _on_tracker_updated(_tracker_name: StringName, _type: int):
         # For now we ignore this, there aren't any changes here we need to react
-        # to and the instanced scene can react to this itself if needed.
+        # to and the instantiated scene can react to this itself if needed.
         pass
 
 
@@ -611,7 +611,7 @@ Spatial entity core
 The core spatial entity functionality is exposed through the
 :ref:`OpenXRSpatialEntityExtension<class_OpenXRSpatialEntityExtension>` singleton.
 
-Specific logic is exposed through capabilities that introduce specialised component types,
+Specific logic is exposed through capabilities that introduce specialized component types,
 and give access to specific types of entities, however they all use the same mechanisms
 for accessing the entity data managed by the spatial entity system.
 
@@ -665,7 +665,7 @@ and sets up our entity discovery.
         await future_result.completed
 
         # Obtain our result.
-        spatial_context = future_result.get_spatial_context()
+        spatial_context = future_result.get_result_value()
         if spatial_context:
             # Connect to our discovery signal.
             OpenXRSpatialEntityExtension.spatial_discovery_recommended.connect(_on_perform_discovery)
@@ -736,7 +736,7 @@ Note in the example code shown above, we're already connecting to this signal an
 
         # If we currently have an ongoing discovery result, cancel it.
         if discovery_result:
-            discovery_result.cancel_discovery()
+            discovery_result.cancel_future()
 
         # Perform our discovery.
         discovery_result = OpenXRSpatialEntityExtension.discover_spatial_entities(spatial_context, [ \
@@ -755,6 +755,8 @@ Note in the example code shown above, we're already connecting to this signal an
             # And clean up our snapshot.
             OpenXRSpatialEntityExtension.free_spatial_snapshot(snapshot)
 
+        # clean up our discovery result.
+	    discovery_result = null
 
     func _process_snapshot(p_snapshot):
         # See further down.
@@ -845,7 +847,7 @@ Completing our discovery logic we add the following:
         var alignment_list : OpenXRSpatialComponentPlaneAlignmentList = OpenXRSpatialComponentPlaneAlignmentList.new()
 
         if OpenXRSpatialEntityExtension.query_snapshot(p_snapshot, [ query_result_data, bounded2d_list, alignment_list]):
-            for i in query_result_data.get_entity_id_size():
+            for i in query_result_data.get_get_capacity():
                 var entity_id = query_result_data.get_entity_id(i)
                 var entity_state = query_result_data.get_entity_state(i)
 
@@ -973,8 +975,8 @@ In the core of OpenXR two types of persistence scopes are supported:
        entities across spatial contexts and device reboots.
    * - PERSISTENCE_SCOPE_LOCAL_ANCHORS
      - Persistence operations and data access is limited to spatial anchors, on the same device,
-       for the same user and app (using `persist_anchor` and
-       `unpersist_anchor` functions)
+       for the same user and app (using :ref:`persist_anchor() <class_openxrspatialanchorcapability_method_persist_anchor>` and
+       :ref:`unpersist_anchor() <class_openxrspatialanchorcapability_method_persist_anchor>` functions)
 
 We'll start with a new script that handles our spatial anchors. It will be similar to the
 script presented earlier but with a few differences.
@@ -1093,7 +1095,7 @@ With our persistence scope created, we can now create our spatial context.
         await future_result.completed
 
         # Obtain our result.
-        spatial_context = future_result.get_spatial_context()
+        spatial_context = future_result.get_result_value()
         if spatial_context:
             # Connect to our discovery signal.
             OpenXRSpatialEntityExtension.spatial_discovery_recommended.connect(_on_perform_discovery)
@@ -1142,7 +1144,7 @@ The anchor system gives us access to two components:
 
         # If we currently have an ongoing discovery result, cancel it.
         if discovery_result:
-            discovery_result.cancel_discovery()
+            discovery_result.cancel_future()
 
         # Perform our discovery.
         discovery_result = OpenXRSpatialEntityExtension.discover_spatial_entities(spatial_context, [ \
@@ -1160,6 +1162,9 @@ The anchor system gives us access to two components:
 
             # And clean up our snapshot.
             OpenXRSpatialEntityExtension.free_spatial_snapshot(snapshot)
+
+        # clean up our discovery result.
+	    discovery_result = null
 
 
     func _process(_delta):
@@ -1215,7 +1220,7 @@ as our tracker class as this already has all the support for anchors built in.
             result_data.push_back(persistent_list)
 
         if OpenXRSpatialEntityExtension.query_snapshot(p_snapshot, result_data):
-            for i in query_result_data.get_entity_id_size():
+            for i in query_result_data.get_get_capacity():
                 var entity_id = query_result_data.get_entity_id(i)
                 var entity_state = query_result_data.get_entity_state(i)
 
@@ -1330,7 +1335,7 @@ We can use our :ref:`OpenXRPlaneTracker<class_OpenXRPlaneTracker>` tracker objec
         await future_result.completed
 
         # Obtain our result.
-        spatial_context = future_result.get_spatial_context()
+        spatial_context = future_result.get_result_value()
         if spatial_context:
             # Connect to our discovery signal.
             OpenXRSpatialEntityExtension.spatial_discovery_recommended.connect(_on_perform_discovery)
@@ -1372,7 +1377,7 @@ We can use our :ref:`OpenXRPlaneTracker<class_OpenXRPlaneTracker>` tracker objec
 
         # If we currently have an ongoing discovery result, cancel it.
         if discovery_result:
-            discovery_result.cancel_discovery()
+            discovery_result.cancel_future()
 
         # Perform our discovery.
         discovery_result = OpenXRSpatialEntityExtension.discover_spatial_entities(spatial_context, \
@@ -1389,6 +1394,8 @@ We can use our :ref:`OpenXRPlaneTracker<class_OpenXRPlaneTracker>` tracker objec
             # And clean up our snapshot.
             OpenXRSpatialEntityExtension.free_spatial_snapshot(snapshot)
 
+        # clean up our discovery result.
+	    discovery_result = null
 
     func _process_snapshot(p_snapshot):
         var result_data : Array
@@ -1427,7 +1434,7 @@ We can use our :ref:`OpenXRPlaneTracker<class_OpenXRPlaneTracker>` tracker objec
             result_data.push_back(label_list)
 
         if OpenXRSpatialEntityExtension.query_snapshot(p_snapshot, result_data):
-            for i in query_result_data.get_entity_id_size():
+            for i in query_result_data.get_get_capacity():
                 var entity_id = query_result_data.get_entity_id(i)
                 var entity_state = query_result_data.get_entity_state(i)
 
@@ -1516,16 +1523,16 @@ a given option:
      - Check for support
      - Configuration object
    * - April tag
-     - ``april_tag_is_supported``
+     - ``is_april_tag_supported``
      - :ref:`OpenXRSpatialCapabilityConfigurationAprilTag<class_OpenXRSpatialCapabilityConfigurationAprilTag>`
    * - Aruco
-     - ``aruco_is_supported``
+     - ``is_aruco_supported``
      - :ref:`OpenXRSpatialCapabilityConfigurationAruco<class_OpenXRSpatialCapabilityConfigurationAruco>`
    * - QR code
-     - ``qrcode_is_supported``
+     - ``is_qrcode_supported``
      - :ref:`OpenXRSpatialCapabilityConfigurationQrCode<class_OpenXRSpatialCapabilityConfigurationQrCode>`
    * - Micro QR code
-     - ``micro_qrcode_is_supported``
+     - ``is_micro_qrcode_supported``
      - :ref:`OpenXRSpatialCapabilityConfigurationMicroQrCode<class_OpenXRSpatialCapabilityConfigurationMicroQrCode>`
 
 Each option has its own configuration object that you can use when creating a spatial entity.
@@ -1552,12 +1559,12 @@ As an example we'll create a spatial context that will find QR codes and Aruco m
         var configurations : Array
 
         # Add our QR code configuration.
-        if not OpenXRSpatialMarkerTrackingCapability.qrcode_is_supported():
+        if OpenXRSpatialMarkerTrackingCapability.is_qrcode_supported():
             qrcode_config = OpenXRSpatialCapabilityConfigurationQrCode.new()
             configurations.push_back(qrcode_config)
 
         # Add our Aruco marker configuration.
-        if not OpenXRSpatialMarkerTrackingCapability.aruco_is_supported():
+        if not OpenXRSpatialMarkerTrackingCapability.is_aruco_supported():
             aruco_config = OpenXRSpatialCapabilityConfigurationAruco.new()
             aruco_config.aruco_dict = OpenXRSpatialCapabilityConfigurationAruco.ARUCO_DICT_7X7_1000
             configurations.push_back(aruco_config)
@@ -1572,7 +1579,7 @@ As an example we'll create a spatial context that will find QR codes and Aruco m
         await future_result.completed
 
         # Obtain our result.
-        spatial_context = future_result.get_spatial_context()
+        spatial_context = future_result.get_result_value()
         if spatial_context:
             # Connect to our discovery signal.
             OpenXRSpatialEntityExtension.spatial_discovery_recommended.connect(_on_perform_discovery)
@@ -1638,7 +1645,7 @@ We add our discovery implementation:
 
         # If we currently have an ongoing discovery result, cancel it.
         if discovery_result:
-            discovery_result.cancel_discovery()
+            discovery_result.cancel_future()
 
         # Perform our discovery.
         discovery_result = OpenXRSpatialEntityExtension.discover_spatial_entities(spatial_context, [\
@@ -1657,6 +1664,8 @@ We add our discovery implementation:
             # And clean up our snapshot.
             OpenXRSpatialEntityExtension.free_spatial_snapshot(snapshot)
 
+        # clean up our discovery result.
+	    discovery_result = null
 
     func _process_snapshot(p_snapshot, bool p_is_discovery):
         var result_data : Array
@@ -1684,7 +1693,7 @@ We add our discovery implementation:
         result_data.push_back(bounded2d_list)
 
         if OpenXRSpatialEntityExtension.query_snapshot(p_snapshot, result_data):
-            for i in query_result_data.get_entity_id_size():
+            for i in query_result_data.get_get_capacity():
                 var entity_id = query_result_data.get_entity_id(i)
                 var entity_state = query_result_data.get_entity_state(i)
 

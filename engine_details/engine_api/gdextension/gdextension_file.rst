@@ -40,10 +40,10 @@ Libraries section
 -----------------
 
 In this section you can set the paths to the compiled binaries of your GDExtension libraries.
-By specifying feature flags you can filter which version should be loaded and exported with your
-game depending on which feature flags are active. Every feature flag must match to Godot's
-feature flags or your custom export flags to be loaded in an exported game. For instance ``macos.debug``
-means that it will be loaded if Godot has both the ``macos`` and ``debug`` flag active. Each
+By specifying feature tags you can filter which version should be loaded and exported with your
+game depending on which feature tags are active. Every feature tag must match to Godot's
+feature tags or your custom export tags to be loaded in an exported game. For instance ``macos.debug``
+means that it will be loaded if Godot has both the ``macos`` and ``debug`` features. Each
 line of the section is evaluated from top to bottom.
 
 Here is an example of what that can look like:
@@ -86,7 +86,7 @@ Running system
 ~~~~~~~~~~~~~~
 
 +-------------------------------+------------------------------------------------------------------------------------------------------+
-| Flag                          | Description                                                                                          |
+| Tag                           | Description                                                                                          |
 +===============================+======================================================================================================+
 | **windows**                   | Windows operating system                                                                             |
 +-------------------------------+------------------------------------------------------------------------------------------------------+
@@ -109,7 +109,7 @@ Build
 ~~~~~
 
 +-------------------------------+------------------------------------------------------------------------------------------------------+
-| Flag                          | Description                                                                                          |
+| Tag                           | Description                                                                                          |
 +===============================+======================================================================================================+
 | **debug**                     | Build with debugging features (editor builds always have debugging features)                         |
 +-------------------------------+------------------------------------------------------------------------------------------------------+
@@ -122,7 +122,7 @@ Architecture
 ~~~~~~~~~~~~
 
 +-------------------------------+------------------------------------------------------------------------------------------------------+
-| Flag                          | Description                                                                                          |
+| Tag                           | Description                                                                                          |
 +===============================+======================================================================================================+
 | **double**                    | double-precision build                                                                               |
 +-------------------------------+------------------------------------------------------------------------------------------------------+
@@ -167,7 +167,7 @@ Dependencies section
 --------------------
 
 In this section, you set the paths of the GDExtension dependencies. This is used internally to export the dependencies
-when exporting your game executable. You are able to set which dependency is loaded depending on the feature flags
+when exporting your game executable. You are able to set which dependency is loaded depending on the feature tags
 of the exported executable. In addition, you are able to set an optional subdirectory to move your dependencies into.
 If no path is supplied, Godot will move the libraries into the same directory as your game executable.
 

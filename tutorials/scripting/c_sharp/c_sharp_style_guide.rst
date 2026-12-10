@@ -20,10 +20,10 @@ of the language, we encourage you to do the same, especially if you do not have 
 Language specification
 ----------------------
 
-Godot currently uses **C# version 12.0** in its engine and example source code,
-as this is the version supported by .NET 8.0 (the current baseline requirement).
+Godot currently uses **C# version 14.0** in its engine and example source code,
+as this is the version supported by .NET 10.0 (the current baseline requirement).
 So, before we move to a newer version, care must be taken to avoid mixing
-language features only available in C# 13.0 or later.
+language features only available in C# 15.0 or later.
 
 For detailed information on C# features in different versions, please see
 `What's New in C# <https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/>`_.
@@ -35,7 +35,7 @@ General guidelines
 ~~~~~~~~~~~~~~~~~~
 
 * Use line feed (**LF**) characters to break lines, not CRLF or CR.
-* Use one line feed character at the end of each file, except for `csproj` files.
+* Use one line feed character at the end of each file, except for ``.csproj`` files.
 * Use **UTF-8** encoding without a `byte order mark <https://en.wikipedia.org/wiki/Byte_order_mark>`_.
 * Use **4 spaces** instead of tabs for indentation (which is referred to as "soft tabs").
 * Consider breaking a line into several if it's longer than 100 characters.
