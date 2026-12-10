@@ -40,3 +40,4 @@ Resources
 - `awesome-godot: A curated list of free/libre plugins, scripts and add-ons <https://github.com/godotengine/awesome-godot>`_
 - `Godot Asset Store <https://store.godotengine.org/>`_
 - `Godot Shaders: A community-driven shader library <https://godotshaders.com/>`_
+- `The GDScript track on Exercism <https://exercism.org/tracks/gdscript>`_
