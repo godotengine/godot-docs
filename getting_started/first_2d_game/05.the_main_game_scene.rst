@@ -99,7 +99,7 @@ to instantiate.
     }
 
 Click the ``Main`` node and you will see the ``Mob Scene`` property in the Inspector
-under "Main.gd".
+under "main.gd".
 
 You can assign this property's value in two ways:
 
