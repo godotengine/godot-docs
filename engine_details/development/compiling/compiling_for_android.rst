@@ -18,7 +18,7 @@ enough. Compiling the Android APK manually is mostly useful for custom
 builds or custom packages for the deployer.
 
 Also, you still need to follow the steps mentioned in the
-:ref:`doc_exporting_for_android` tutorial before attempting to build
+:ref:`doc_exporting_for_android_manual_android_build_setup` tutorial before attempting to build
 a custom export template.
 
 Requirements
@@ -26,7 +26,11 @@ Requirements
 
 For compiling under Windows, Linux or macOS, the following is required:
 
-- `Python 3.9+ <https://www.python.org/downloads/>`_.
+- `Python 3.10+ <https://www.python.org/downloads/>`_.
+
+  - If using Python 3.10 to 3.13, also run ``pip install --user zstandard`` to install Zstandard support for Python.
+    This is not required on Python 3.14 and above, which include Zstandard support by default.
+
 - `SCons 4.4+ <https://scons.org/pages/download.html>`_ build system.
 - Android SDK
 
@@ -133,7 +137,7 @@ example, for the release template:
     scons platform=android target=template_release arch=x86_32
     scons platform=android target=template_release arch=x86_64 generate_android_binaries=yes
 
-This will create template binaries that works on all platforms.
+This will create template binaries that work on all platforms.
 The final binary size of exported projects will depend on the platforms you choose
 to support when exporting; in other words, unused platforms will be removed from
 the binary.

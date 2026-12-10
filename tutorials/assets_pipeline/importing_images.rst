@@ -107,6 +107,9 @@ It is possible to choose other types of imported resources in the Import dock:
   script using :ref:`get_pixel<class_Image_method_get_pixel>`.
 - **Texture2D:** Import the image as a 2-dimensional texture, suited for display
   on 2D and 3D surfaces. This is the default import mode.
+- **Texture2D Streamed:** Import the image as a 2-dimensional texture whose
+  mipmaps are loaded and unloaded at runtime depending on how the texture is
+  actually used on screen, to reduce VRAM usage. See :ref:`doc_texture_streaming`.
 - **Texture2DArray:** Import the image as a collection of 2-dimensional textures.
   Texture2DArray is similar to a 3-dimensional texture, but without
   interpolation between layers. Built-in 2D and 3D shaders cannot display
@@ -405,6 +408,45 @@ Mipmaps > Limit
 If set to a value greater than ``-1``, limits the maximum number of mipmaps that
 can be generated. This can be decreased if you don't want textures to become too
 low-resolution at extreme distances, at the cost of some graininess.
+
+.. _doc_importing_images_mipmaps_preserve_alpha_test_coverage:
+
+Mipmaps > Preserve Alpha Test Coverage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Mipmaps help improve texture quality when viewed at a distance, but they have
+limitations when used for alpha-tested materials (i.e. materials using the
+**Alpha Scissor** transparency mode). When a texture is mipmapped, the alpha
+channel is averaged with neighboring pixels to generate the mipmaps. This can
+result in a loss of coverage for alpha-tested materials, causing them to appear
+more transparent than intended at a distance.
+
+To resolve this, enable **Preserve Alpha Test Coverage** after enabling mipmaps
+in the Import dock. This option only has an effect on textures with an alpha
+channel, and it should only be enabled for textures used in alpha-tested
+materials. It should be left disabled for all other transparency modes including
+**Alpha Hash**.
+
+.. figure:: img/importing_images_mipmaps_preserve_alpha_test_coverage_near.webp
+   :align: center
+   :alt: Preserve Alpha Test Coverage disabled (left) and enabled (right) when viewed up close
+
+   Preserve Alpha Test Coverage disabled (left) and enabled (right) when viewed up close
+
+The effect depends on the texture resolution, viewport resolution, and viewing distance:
+
+.. figure:: img/importing_images_mipmaps_preserve_alpha_test_coverage_far.webp
+   :align: center
+   :alt: Preserve Alpha Test Coverage disabled (left) and enabled (right) when viewed from a distance
+
+   Preserve Alpha Test Coverage disabled (left) and enabled (right) when viewed from a distance
+
+When enabled, you may also adjust **Mipmaps > Alpha Test Threshold** to tune
+the look of the texture at a distance. Higher values will preserve opacity
+more aggressively at greater distances. In most cases, it's recommended to keep this
+to its default value of ``0.5``, even if the material's
+**Alpha Scissor Threshold** is set to a value other than ``0.5``
+(the values do not have to match).
 
 Roughness > Mode
 ~~~~~~~~~~~~~~~~

@@ -36,7 +36,7 @@ This specifies whether your game is designed for:
 - ``Head Mounted`` devices such as a Meta Quest, Valve Index, or Magic Leap,
 - ``Handheld`` devices such as phones.
 
-If the device on which you run your game does not match the selection here, OpenXR will fail to initialise.
+If the device on which you run your game does not match the selection here, OpenXR will fail to initialize.
 
 View Configuration
 ~~~~~~~~~~~~~~~~~~
@@ -46,7 +46,7 @@ This specifies the view configuration your game is designed for:
 - ``Mono``, your game provides a single image output. E.g. phone based AR;
 - ``Stereo``, your game provides stereo image output. E.g. head mounted devices.
 
-If the device on which you run your game does not match the selection here, OpenXR will fail to initialise.
+If the device on which you run your game does not match the selection here, OpenXR will fail to initialize.
 
 .. note::
   OpenXR has additional view configurations for very specific devices that Godot doesn't support yet.
@@ -178,8 +178,8 @@ Most XR runtimes only support fixed foveation, but some will take eye tracking i
 The higher the level, the better the performance gains, but also the more reduction in quality there is in the user's peripheral vision.
 
 .. Note::
-  **Compatibility renderer only**,
-  for Mobile and Forward+ renderer, set the ``vrs_mode`` property on :ref:`Viewport <class_viewport>` to ``VRS_XR``.
+  When using the Mobile and Forward+ renderer, the ``vrs_mode`` property on :ref:`class_viewport` must be set
+  to ``VRS_XR`` for foveation to take effect.
 
 .. Warning::
   This feature is disabled if post effects are used such as glow, bloom, or DOF.
@@ -190,9 +190,6 @@ Foveation Dynamic
 When enabled the foveation level will be adjusted automatically depending on current GPU load.
 It will be adjusted between low and the select foveation level in the previous setting.
 It is therefore best to combine this setting with foveation level set to high.
-
-.. Note::
-  **Compatibility renderer only**
 
 Submit Depth Buffer
 ~~~~~~~~~~~~~~~~~~~
@@ -252,7 +249,7 @@ Hand Tracking
 ~~~~~~~~~~~~~
 
 This enables the hand tracking extension when supported by the device used. This is on by default for legacy reasons.
-The hand tracking extension provides access to data that allows you to visualise the user's hands with correct finger positions.
+The hand tracking extension provides access to data that allows you to visualize the user's hands with correct finger positions.
 Depending on platform capabilities the hand tracking data can be inferred from controller inputs, come from data gloves,
 come from optical hand tracking sensors or any other applicable source.
 

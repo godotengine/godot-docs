@@ -33,6 +33,14 @@ and thin lines on top of the box have almost disappeared:
 To combat this, various antialiasing techniques can be used in Godot. These are
 detailed below.
 
+Antialiasing can be configured from the :ref:`Project Settings <doc_project_settings>` window or
+changed from code using the runtime properties of the :ref:`class_Viewport` class, such as
+:ref:`msaa_3d <class_Viewport_property_msaa_3d>`,
+:ref:`screen_space_aa <class_Viewport_property_screen_space_aa>`, and
+:ref:`use_taa <class_Viewport_property_use_taa>`. The available values for these properties
+are defined in the :ref:`MSAA <enum_Viewport_MSAA>` and
+:ref:`ScreenSpaceAA <enum_Viewport_ScreenSpaceAA>` enums.
+
 .. seealso::
 
     You can compare antialiasing algorithms in action using the
@@ -59,7 +67,7 @@ shaders are still run for each pixel only once. Therefore, MSAA does not reduce
 transparency aliasing for materials using the **Alpha Scissor** transparency
 mode (1-bit transparency). MSAA is also ineffective on specular aliasing.
 
-To mitigate aliasing on alpha scissor materials,
+To mitigate aliasing on alpha scissor materials in the Forward+ and Mobile renderers,
 :ref:`alpha antialiasing <doc_standard_material_3d_alpha_antialiasing>`
 (also called *alpha to coverage*) can be enabled on specific materials in the
 StandardMaterial3D or ORMMaterial3D properties. Alpha to coverage has a
@@ -262,9 +270,16 @@ an effect on roughness map rendering itself, its impact is limited there.
 
 The screen-space roughness limiter is enabled by default; it doesn't require
 any manual setup. It has a small performance impact, so consider disabling it
-if your project isn't affected by specular aliasing much. You can disable it
-with the **Rendering > Quality > Screen Space Filters > Screen Space Roughness Limiter**
-project setting.
+if your project isn't much affected by specular aliasing.
+You can disable it in the Project Settings by turning off
+:ref:`Rendering > Anti Aliasing > Screen Space Roughness Limiter > Enabled <class_ProjectSettings_property_rendering/anti_aliasing/screen_space_roughness_limiter/enabled>`.
+
+If desired, the ``amount`` and ``limit`` can be configured
+in the Project Settings by changing the values of the
+:ref:`Rendering > Anti Aliasing > Screen Space Roughness Limiter > Amount <class_ProjectSettings_property_rendering/anti_aliasing/screen_space_roughness_limiter/amount>`
+and
+:ref:`Rendering > Anti Aliasing > Screen Space Roughness Limiter > Limit <class_ProjectSettings_property_rendering/anti_aliasing/screen_space_roughness_limiter/limit>`
+settings respectively.
 
 Texture roughness limiter on import
 -----------------------------------

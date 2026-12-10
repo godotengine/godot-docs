@@ -25,7 +25,7 @@ A WebRTC connection between the local computer and a remote peer. Provides an in
 
 Setting up a WebRTC connection between two peers may not seem a trivial task, but it can be broken down into 3 main steps:
 
-- The peer that wants to initiate the connection (``A`` from now on) creates an offer and sends it to the other peer (``B`` from now on).
+- The peer that wants to initiate the connection (\ ``A`` from now on) creates an offer and sends it to the other peer (\ ``B`` from now on).
 
 - ``B`` receives the offer, generates an answer, and sends it to ``A``.
 
@@ -330,7 +330,7 @@ Valid ``options`` are:
         # Only one of maxRetransmits and maxPacketLifeTime can be specified, not both. They make the channel unreliable (but also better at real time).
         "maxRetransmits": 1, # Specify the maximum number of attempt the peer will make to retransmits packets if they are not acknowledged.
         "maxPacketLifeTime": 100, # Specify the maximum amount of time before giving up retransmitions of unacknowledged packets (in milliseconds).
-        "ordered": true, # When in unreliable mode (i.e. either "maxRetransmits" or "maxPacketLifetime" is set), "ordered" (true by default) specify if packet ordering is to be enforced.
+        "ordered": true, # When in unreliable mode (i.e. either "maxRetransmits" or "maxPacketLifeTime" is set), "ordered" (true by default) specify if packet ordering is to be enforced.
 
         "protocol": "my-custom-protocol", # A custom sub-protocol string for this channel.
     }

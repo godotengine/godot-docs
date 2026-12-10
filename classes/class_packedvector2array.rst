@@ -34,7 +34,7 @@ An array specifically designed to hold :ref:`Vector2<class_Vector2>`. Packs data
 Tutorials
 ---------
 
-- `Grid-based Navigation with AStarGrid2D Demo <https://godotengine.org/asset-library/asset/2723>`__
+- `Grid-based Navigation with AStarGrid2D Demo <https://store.godotengine.org/asset/godot-foundation/grid-based-navigation-with-astargrid2d-demo/>`__
 
 .. rst-class:: classref-reftable-group
 
@@ -332,7 +332,7 @@ Returns ``true`` if the array contains ``value``.
 
 :ref:`int<class_int>` **insert**\ (\ at_index\: :ref:`int<class_int>`, value\: :ref:`Vector2<class_Vector2>`\ ) :ref:`🔗<class_PackedVector2Array_method_insert>`
 
-Inserts a new element at a given position in the array. The position must be valid, or at the end of the array (``idx == size()``).
+Inserts a new element at a given position in the array. The position must be valid, or at the end of the array (\ ``idx == size()``).
 
 .. rst-class:: classref-item-separator
 
@@ -368,7 +368,7 @@ Inserts a :ref:`Vector2<class_Vector2>` at the end.
 
 |void| **remove_at**\ (\ index\: :ref:`int<class_int>`\ ) :ref:`🔗<class_PackedVector2Array_method_remove_at>`
 
-Removes an element from the array by index.
+Removes an element from the array by index. If ``index`` is out-of-bounds or negative, this method fails.
 
 .. rst-class:: classref-item-separator
 

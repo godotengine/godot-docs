@@ -32,7 +32,7 @@ Label3D
 Label3D behaves like a Label node, but in 3D space. Unlike the Label node, this
 Label3D node does **not** inherit properties of a GUI theme. However, its look
 remains customizable and uses the same font subresource as Control nodes
-(including support for :abbr:`MSDF (Multi-channel Signed Distance Font)` font
+(including support for :abbr:`MSDF (Multi-channel Signed Distance Field)` font
 rendering).
 
 Advantages
@@ -43,7 +43,7 @@ Advantages
   (re)generate, especially for long text. This can avoid stuttering during
   gameplay on low-end CPUs or mobile.
 - Label3D can use bitmap fonts and dynamic fonts (with and without
-  :abbr:`MSDF (Multi-channel Signed Distance Font)` or mipmaps). This makes it
+  :abbr:`MSDF (Multi-channel Signed Distance Field)` or mipmaps). This makes it
   more flexible on that aspect compared to TextMesh, especially for rendering
   fonts with self-intersecting outlines or colored fonts (emoji).
 

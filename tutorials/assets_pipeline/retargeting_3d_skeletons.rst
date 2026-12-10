@@ -122,8 +122,8 @@ Reference poses defined in :ref:`class_skeletonprofilehumanoid` have the followi
 These rules are convenient definitions for blend animation and Inverse Kinematics (IK).
 If your model does not match this definition, you need to fix it with these options.
 
-Apply Node Transform
-^^^^^^^^^^^^^^^^^^^^
+Apply Node Transforms
+^^^^^^^^^^^^^^^^^^^^^
 
 If the asset is not exported correctly for sharing, the imported Skeleton may have
 a Transform as a Node. For example, a glTF exported from Blender with no "Apply Transform"

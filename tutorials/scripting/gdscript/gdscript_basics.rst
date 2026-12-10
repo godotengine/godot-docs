@@ -178,7 +178,7 @@ in case you want to take a look under the hood.
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 | in         | Tests whether a value is within a string, array, range, dictionary, or node. When used with ``for``, it iterates through them instead of testing. |
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
-| as         | Cast the value to a given type if possible.                                                                                                       |
+| as         | Casts the value to a given type if possible.                                                                                                      |
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 | self       | Refers to current class instance. See `self`_.                                                                                                    |
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -186,7 +186,7 @@ in case you want to take a look under the hood.
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 | signal     | Defines a signal. See `Signals`_.                                                                                                                 |
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
-| func       | Defines a function.  See `Functions`_.                                                                                                            |
+| func       | Defines a function. See `Functions`_.                                                                                                             |
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 | static     | Defines a static function or a static member variable.                                                                                            |
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -213,9 +213,9 @@ in case you want to take a look under the hood.
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 | TAU        | TAU constant.                                                                                                                                     |
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
-| INF        | Infinity constant. Used for comparisons and as result of calculations.                                                                            |
+| INF        | Infinity constant. Used for comparisons and as a result from calculations.                                                                        |
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
-| NAN        | NAN (not a number) constant. Used as impossible result from calculations.                                                                         |
+| NAN        | NaN (Not a Number) constant. Used as an impossible result from calculations.                                                                      |
 +------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Operators
@@ -727,7 +727,7 @@ It is stored as a 64-bit value, equivalent to ``int64_t`` in C++.
 
 Stores real numbers, including decimals, using floating-point values.
 It is stored as a 64-bit value, equivalent to ``double`` in C++.
-Note: Currently, data structures such as ``Vector2``, ``Vector3``, and
+Note: Currently, data structures such as ``Vector2``, ``Vector3``, ``Vector4``, and
 ``PackedFloat32Array`` store 32-bit single-precision ``float`` values.
 
 :ref:`String <class_String>`
@@ -779,8 +779,20 @@ be accessed as an array.
 :ref:`Vector3i <class_Vector3i>`
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Same as Vector3 but the components are integers. Can be use for indexing items
+Same as Vector3 but the components are integers. Can be used for indexing items
 in a 3D grid.
+
+:ref:`Vector4 <class_Vector4>`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+4D vector type containing ``x``, ``y``, ``z``, and ``w`` fields. This can also
+be accessed as an array.
+
+:ref:`Vector4i <class_Vector4i>`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Same as Vector4 but the components are integers. Can be used to represent
+integer coordinates, indices, or other discrete 4D data.
 
 :ref:`Transform2D <class_Transform2D>`
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1513,12 +1525,14 @@ Lambda functions allow you to declare functions that do not belong to a class. I
 :ref:`Callable <class_Callable>` object is created and assigned to a variable directly.
 This can be useful to create callables to pass around without polluting the class scope.
 
+By default, a lambda function has no name. This is also referred to as an *anonymous function*:
+
 ::
 
     var lambda = func (x):
         print(x)
 
-To call the created lambda you can use the :ref:`call() <class_Callable_method_call>` method:
+To call the created lambda, you can use the :ref:`call() <class_Callable_method_call>` method:
 
 ::
 
@@ -1741,7 +1755,7 @@ provided using :ref:`_set() <class_Object_private_method__set>` and/or
     considered a bad practice, because this blurs the area of responsibility of
     any given piece of code, making the overall relationship between parts of
     your game harder to reason about. Besides that, one can simply forget that
-    the parent class had some expectations about it's descendants.
+    the parent class had some expectations about its descendants.
 
 if/else/elif
 ~~~~~~~~~~~~
@@ -2121,7 +2135,7 @@ class will then appear with its new icon in the editor:
 .. tip::
 
     SVG images that are used as custom node icons should have the
-    **Editor > Scale With Editor Scale** and **Editor > Convert Icons With Editor Theme**
+    **Editor > Scale With Editor Scale** and **Editor > Convert Colors With Editor Theme**
     :ref:`import options <doc_importing_images_editor_import_options>` enabled. This allows
     icons to follow the editor's scale and theming settings if the icons are designed with
     the same color palette as Godot's own icons.
@@ -2168,14 +2182,6 @@ in other scripts without the need to ``load`` or ``preload`` them:
     Godot initializes non-static variables every time you create an instance,
     and this includes arrays and dictionaries. This is in the spirit of thread safety,
     since scripts can be initialized in separate threads without the user knowing.
-
-.. warning::
-
-    The Godot editor will hide these custom classes with names that begin with the prefix
-    "Editor" in the 'Create New Node' or 'Create New Scene' dialog windows. The classes
-    are available for instantiation at runtime via their class names, but are
-    automatically hidden by the editor windows along with the built-in editor nodes used
-    by the Godot editor.
 
 .. _doc_gdscript_basics_abstract_class:
 
@@ -2432,7 +2438,7 @@ Inner classes
 ~~~~~~~~~~~~~
 
 A class file can contain inner classes. Inner classes are defined using the
-``class`` keyword. They are instanced using the ``ClassName.new()``
+``class`` keyword. They are instantiated using the ``ClassName.new()``
 function.
 
 ::
@@ -2460,7 +2466,7 @@ Classes as resources
 
 Classes stored as files are treated as :ref:`GDScripts <class_GDScript>`. They
 must be loaded from disk to access them in other classes. This is done using
-either the ``load`` or ``preload`` functions (see below). Instancing of a loaded
+either the ``load`` or ``preload`` functions (see below). Instantiation of a loaded
 class resource is done by calling the ``new`` function on the class object:
 
 ::
@@ -2687,7 +2693,7 @@ signals of nodes like :ref:`class_Button` or :ref:`class_RigidBody3D`.
 
 In the example below, we connect the ``health_depleted`` signal from a
 ``Character`` node to a ``Game`` node. When the ``Character`` node emits the
-signal, the game node's ``_on_character_health_depleted`` is called:
+signal, the ``Game`` node's ``_on_character_health_depleted`` is called:
 
 ::
 
@@ -2844,7 +2850,7 @@ In this case, the ``wait_confirmation`` becomes a coroutine, which means that th
         if confirmed:
             print("User confirmed")
         else:
-            print("User cancelled")
+            print("User canceled")
 
 Note that requesting a coroutine's return value without ``await`` will trigger an error:
 

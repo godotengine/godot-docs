@@ -30,8 +30,28 @@ steps described in :ref:`doc_android_gradle_build`.
 
 You can then skip to :ref:`doc_exporting_for_android_providing_launcher_icons`.
 
-Setup on Windows, macOS, and Linux
-----------------------------------
+Automatic build setup on Windows, macOS, and Linux
+--------------------------------------------------
+
+Starting with Godot 4.8, the editor provides support for automatically setting up the Android and Java SDKs.
+The manual setup instructions are still provided in :ref:`doc_exporting_for_android_manual_android_build_setup` for those that may need it.
+
+The feature can be enabled from two locations:
+
+- From the Project menu, select :menu:`Setup Android Build...`.
+
+.. image:: img/setup_android_build_screenshot.webp
+
+- Alternatively, from the **Export Presets** window a warning and clickable link will show when an Android preset is added and the Android and/or Java SDKs are not set up.
+
+.. image:: img/setup_android_build_from_export_presets_screenshot.webp
+
+Clicking on either will launch several dialogs that will prompt for, download, and install the Android and Java SDKs in a location specific to the Godot editor.
+
+.. _doc_exporting_for_android_manual_android_build_setup:
+
+Manual build setup on Windows, macOS, and Linux
+-----------------------------------------------
 
 Install OpenJDK 17
 ^^^^^^^^^^^^^^^^^^
@@ -45,36 +65,20 @@ Download and install `OpenJDK 17 <https://adoptium.net/temurin/releases/?variant
 Download the Android SDK
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Download and install the Android SDK.
+Download and install the Android SDK using `the Android CLI <https://developer.android.com/tools/agents/android-cli#install>`__.
 
-- You can install the Android SDK using `Android Studio Iguana (version 2023.2.1) or later <https://developer.android.com/studio/>`__.
-
-  - Run it once to complete the SDK setup using these `instructions <https://developer.android.com/studio/intro/update#sdk-manager>`__.
-  - Ensure that the `required packages <https://developer.android.com/studio/intro/update#required>`__ are installed as well.
-
-    - Android SDK Platform-Tools version 35.0.0 or later
-    - Android SDK Build-Tools version 35.0.1
-    - Android SDK Platform 35
-    - Android SDK Command-line Tools (latest)
-
-  - Ensure that the `NDK and CMake are installed and configured <https://developer.android.com/studio/projects/install-ndk>`__.
-
-    - CMake version 3.10.2.4988404
-    - NDK version r28b (28.1.13356709)
-
-- Alternatively, you can install the Android SDK with the `sdkmanager` command line tool.
-
-  - Install the command line tools package using these `instructions <https://developer.android.com/tools/sdkmanager>`__.
-  - Once the command line tools are installed, run the following `sdkmanager` command to complete the setup process:
+- Once the Android CLI is installed, run the following command from a terminal to complete the setup process:
 
 ::
 
-    sdkmanager --sdk_root=<android_sdk_path> "platform-tools" "build-tools;35.0.1" "platforms;android-35" "cmdline-tools;latest" "cmake;3.10.2.4988404" "ndk;28.1.13356709"
+    android sdk install platform-tools build-tools/36.1.0 platforms/android-36 cmdline-tools/latest ndk/29.0.14206865 cmake/3.22.1
 
 .. note::
 
     If you are using Linux,
     **do not use an Android SDK provided by your distribution's repositories as it will often be outdated**.
+
+.. _doc_exporting_for_android_setting_it_up_in_godot:
 
 Setting it up in Godot
 ^^^^^^^^^^^^^^^^^^^^^^

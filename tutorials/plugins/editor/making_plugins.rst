@@ -33,7 +33,7 @@ the project folder. Godot provides a dialog for generating those files and
 placing them where they need to be.
 
 In the main toolbar, click the ``Project`` dropdown. Then click
-``Project Settings...``. Go to the ``Plugins`` tab and then click
+``Project Settings...``. Go to the ``Addons`` tab and then click
 on the :button:`Create New Plugin` button in the top-right.
 
 You will see the dialog appear, like so:
@@ -148,7 +148,7 @@ A custom node
 -------------
 
 Sometimes you want a certain behavior in many nodes, such as a custom scene
-or control that can be reused. Instancing is helpful in a lot of cases, but
+or control that can be reused. Instantiation is helpful in a lot of cases, but
 sometimes it can be cumbersome, especially if you're using it in many
 projects. A good solution to this is to make a plugin that adds a node with a
 custom behavior.
@@ -211,8 +211,8 @@ clicked. For that, we'll need a script that extends from
 That's it for our basic button. You can save this as ``my_button.gd`` inside the
 plugin folder. You may have a 16×16 icon to show in the scene tree. If you
 don't have one, you can grab the default one from the engine and save it in your
-`addons/my_custom_node` folder as `icon.svg`, or use the default Godot logo
-(`@icon("res://icon.svg")`).
+``addons/my_custom_node`` folder as ``icon.svg``, or use the default Godot logo
+(``@icon("res://icon.svg")``).
 
 .. tip::
 
@@ -316,7 +316,9 @@ the dock. This is nothing more than a standard Godot scene: just create
 a new scene in the editor then edit it.
 
 For an editor dock, the root node **must** be a :ref:`Control <class_Control>`
-or one of its child classes. For this tutorial, you can create a single button.
+or one of its child classes. When creating the new scene, select **User
+Interface** in the Create Root Node dialog, as this creates a ``Control``
+node for the scene root. For this tutorial, you can create a single button.
 Don't forget to add some text to your button.
 
 .. image:: img/making_plugins-my_custom_dock_scene.webp
@@ -390,10 +392,10 @@ The script could look like this:
             _dock.Title = "My Dock";
 
             // Note that LeftUl means the left of the editor, upper-left dock.
-            _dock.DefaultSlot = DockSlot.LeftUl;
+            _dock.DefaultSlot = EditorDock.DockSlot.LeftUl;
 
             // Allow the dock to be on the left or right of the editor, and to be made floating.
-            _dock.AvailableLayouts = DockLayout.Horizontal | DockLayout.Floating;
+            _dock.AvailableLayouts = EditorDock.DockLayout.Horizontal | EditorDock.DockLayout.Floating;
 
             AddDock(_dock);
         }
@@ -519,6 +521,31 @@ Instead the main plugin script should enable and disable sub-plugins like this:
     func _disable_plugin():
         EditorInterface.set_plugin_enabled(PLUGIN_NAME + "/node", false)
         EditorInterface.set_plugin_enabled(PLUGIN_NAME + "/panel", false)
+
+ .. code-tab:: csharp
+
+    #if TOOLS
+    using Godot;
+
+    [Tool]
+    public partial class MyPlugin : EditorPlugin
+    {
+        // The main plugin is located at res://addons/my_plugin/
+        private const string PluginName = "my_plugin";
+
+        public override void _EnablePlugin()
+        {
+            EditorInterface.Singleton.SetPluginEnabled(PluginName + "/node", true);
+            EditorInterface.Singleton.SetPluginEnabled(PluginName + "/panel", true);
+        }
+
+        public override void _DisablePlugin()
+        {
+            EditorInterface.Singleton.SetPluginEnabled(PluginName + "/node", false);
+            EditorInterface.Singleton.SetPluginEnabled(PluginName + "/panel", false);
+        }
+    }
+    #endif
 
 Going beyond
 ------------

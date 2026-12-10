@@ -32,6 +32,11 @@ In this guide, you will learn:
 - **How controllers can behave differently from keyboard/mouse input.**
 - **Troubleshooting issues with controllers in Godot.**
 
+.. seealso::
+
+    You can test your controller in the
+    `Joypads demo project <https://github.com/godotengine/godot-demo-projects/tree/master/misc/joypads>`__.
+
 Supporting universal input
 --------------------------
 
@@ -222,7 +227,12 @@ with the help of a :ref:`class_Timer` node.
 Window focus
 ~~~~~~~~~~~~
 
-Unlike keyboard input, controller inputs can by default be seen by **all** windows on the
+.. note::
+
+   Projects created on Godot 4.8 or later have **Ignore Joypad on Unfocused Application**
+   set to ``true`` by default.
+
+Unlike keyboard input, controller inputs can be seen by **all** windows on the
 operating system, including unfocused windows.
 
 While this is useful for

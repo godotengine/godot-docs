@@ -413,7 +413,7 @@ Therefore, the process of writing integration tests for GDScript is the followin
 
    .. code-block:: shell
 
-       bin/<godot_binary> --gdscript-generate-tests modules/gdscript/tests/scripts
+       bin/<godot_binary> --test gdscript-generate-tests
 
 You may add the ``--print-filenames`` option to see filenames as their test
 outputs are generated. If you are working on a new feature that is causing
@@ -433,7 +433,7 @@ If no errors are printed and everything goes well, you're done!
 .. warning::
 
     Make sure the output does have the expected values before submitting a pull
-    request. If ``--gdscript-generate-tests`` produces ``*.out`` files which are
+    request. If ``gdscript-generate-tests`` produces ``*.out`` files which are
     unrelated to newly added tests, you should revert those files back and
     only commit ``*.out`` files for new tests.
 
@@ -451,3 +451,12 @@ If no errors are printed and everything goes well, you're done!
     function present inside the script file,
     you can disable the runtime section of the test by naming the script file so that it matches the pattern ``*.notest.gd``.
     For example, "test_empty_file.notest.gd".
+
+.. note::
+
+    By default, GDScript tests suppress the ``UNTYPED_DECLARATION`` and ``INFERRED_DECLARATION``
+    warnings. Add the comments ``# enable UNTYPED_DECLARATION`` and/or ``# enable INFERRED_DECLARATION``
+    to the GDScript test file to enable the corresponding warning(s) for that test.
+
+    In general, GDScript tests should not use statically-typed variables.
+    Only enable static typing warnings if you are specifically testing them.

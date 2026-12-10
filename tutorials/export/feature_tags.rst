@@ -120,7 +120,7 @@ Here is a list of most feature tags in Godot. Keep in mind they are **case-sensi
 +----------------------+-----------------------------------------------------------------------------------------+
 | **web_linuxbsd**     | Host OS is a Web browser running on Linux or \*BSD                                      |
 +----------------------+-----------------------------------------------------------------------------------------+
-| **web_macos**        | Host OS is a Web browser running on macOS                                               |
+| **web_macos**        | Host OS is a Web browser running on macOS (or iPadOS)                                   |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **web_windows**      | Host OS is a Web browser running on Windows                                             |
 +----------------------+-----------------------------------------------------------------------------------------+
@@ -149,6 +149,8 @@ Here is a list of most feature tags in Godot. Keep in mind they are **case-sensi
 
     To check whether a project exported to Web is running on a mobile device,
     use ``OS.has_feature("web_android") or OS.has_feature("web_ios")``.
+    To also support iPadOS, which runs with the ``web_macos`` feature flag,
+    you can call ``DisplayServer.is_touchscreen_available()``.
 
 Custom features
 ---------------
@@ -158,12 +160,18 @@ field in the *export preset* used to generate it:
 
 .. image:: img/feature_tags1.webp
 
+You can test custom feature tags without exporting the project using the
+:menu:`Debug > Customize Run Instances...` dialog. As long as
+:button:`Enable Multiple Instances` is checked in that dialog (even with the
+instance count set to 1), custom features defined there will be used when
+running the project from the editor. Multiple feature tags can be separated by commas:
+
+.. image:: img/feature_tags_test_custom_features_run_instances.webp
+
 .. note::
 
-    Custom feature tags are only used when running the exported project
-    (including with :ref:`doc_one-click_deploy`). They are **not used** when
-    running the project from the editor, even if the export preset marked as
-    **Runnable** for your current platform has custom feature tags defined.
+    Custom feature tags defined in an export preset marked as **Runnable** are
+    not used when running the project from the editor.
 
     Custom feature tags are also not used in :ref:`class_EditorExportPlugin`
     scripts. Instead, feature tags in :ref:`class_EditorExportPlugin`
