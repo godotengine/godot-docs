@@ -388,7 +388,7 @@ seconds after being created.
                     print("Notification #%d pressed: %s" % [id, ["Activated", "Dismissed", "Failed"][status]])
         )
 
-        await get_tree().create_timer(5.0)
+        await get_tree().create_timer(5.0).timeout
         DisplayServer.hide_toast_notification(toast_id)
 
 On Linux, you can use the ``notify-send`` command line utility to send desktop notifications:
