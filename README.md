@@ -37,12 +37,12 @@ To get started, head to the [Contributing documentation](https://contributing.go
 
 Here are some quick links to the areas you might be interested in:
 
-1. [Contributing to the online manual](https://contributing.godotengine.org/en/latest/development/documentation/manual/index.html)
-2. [Contributing to the class reference](https://contributing.godotengine.org/en/latest/development/documentation/class_reference.html)
-3. [Content guidelines](https://contributing.godotengine.org/en/latest/development/documentation/content_guidelines.html)
-4. [Writing guidelines](https://contributing.godotengine.org/en/latest/development/documentation/docs_writing_guidelines.html)
-5. [Building the manual](https://contributing.godotengine.org/en/latest/development/documentation/manual/building_the_manual.html)
-6. [Translating the documentation](https://contributing.godotengine.org/en/latest/development/translations.html)
+- [Contributing to the online manual](https://contributing.godotengine.org/en/latest/development/documentation/manual/index.html)
+- [Contributing to the class reference](https://contributing.godotengine.org/en/latest/development/documentation/class_reference.html)
+- [Content guidelines](https://contributing.godotengine.org/en/latest/development/documentation/content_guidelines.html)
+- [Writing guidelines](https://contributing.godotengine.org/en/latest/development/documentation/docs_writing_guidelines.html)
+- [Building the manual](https://contributing.godotengine.org/en/latest/development/documentation/manual/building_the_manual.html)
+- [Translating the documentation](https://contributing.godotengine.org/en/latest/development/translations.html)
 
 ## License
 
