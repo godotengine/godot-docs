@@ -120,6 +120,12 @@ Core
     The method ``ClassDB.can_instantiate`` no longer considers names of global class scripts (`GH-123379`_).
     Users that need to check for global class scripts can use ``ProjectSettings.get_global_class_list``.
 
+.. note::
+    The ``resource_local_to_scene`` property has changed to only duplicate resource instances at runtime
+    and not in the editor (`GH-121983`_). Custom editor tooling that relied on the ``resource_local_to_scene``
+    property to duplicate resources in the editor should instead manually duplicate the relevant resources
+    from within a ``@tool`` script.
+
 GDExtension
 ~~~~~~~~~~~
 
@@ -270,6 +276,7 @@ setting the values to match the old defaults.
 .. _GH-121487: https://github.com/godotengine/godot/pull/121487
 .. _GH-121895: https://github.com/godotengine/godot/pull/121895
 .. _GH-121937: https://github.com/godotengine/godot/pull/121937
+.. _GH-121983: https://github.com/godotengine/godot/pull/121983
 .. _GH-122751: https://github.com/godotengine/godot/pull/122751
 .. _GH-123379: https://github.com/godotengine/godot/pull/123379
 .. _GH-123574: https://github.com/godotengine/godot/pull/123574
