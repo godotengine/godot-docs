@@ -98,10 +98,9 @@ SDFGI appearance and quality:
   in computing SDFGI past the viewing distance.
   Adjusting this setting also affects **Min Cell Size** and **Cascade 0 Distance** automatically.
 - **Y Scale:** Controls how far apart SDFGI probes are spread *vertically*.
-  By default, vertical spread is the same as horizontal. However, since most
-  game scenes aren't highly vertical, setting the Y Scale to
-  ``75%`` or even ``50%`` can provide better quality and reduce light leaks
-  without impacting performance.
+  By default, vertical spread is ``75%`` of the horizontal spread. However, since most
+  game scenes aren't highly vertical, setting the Y Scale lower to ``50%`` can
+  provide better quality and reduce light leaks without impacting performance.
 - **Energy:** The brightness multiplier for SDFGI's indirect lighting.
 - **Normal Bias:** The normal bias to use for SDFGI's probe ray bounces.
   Unlike **Probe Bias**, this only increases the value in relation to the
