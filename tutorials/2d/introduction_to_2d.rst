@@ -75,7 +75,6 @@ from left to right:
   - Scene Picker: Clicking a scene will pick a scene to paint. 
   - Recent Scenes: Displays recent scenes used in scene paint mode and an option to clear recent scenes.
   - Edit Properties: Edit properties of the selected scene.
-  - Advanced Settings: Detailed below.
 
 You can customize scene paint advanced settings so that scene paint mode uses snapping.
 Use the grid menu for this:
