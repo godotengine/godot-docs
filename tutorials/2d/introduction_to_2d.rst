@@ -67,12 +67,12 @@ from left to right:
   rotation mode temporarily, or use the red circles to scale it. If multiple nodes are
   selected, only movement and rotation are possible. In this mode, rotation and scaling
   will not use the snapping options if snapping is enabled.
-- **Scene Paint Mode** (:kbd:`B`): Allow
+- **Scene Paint Mode** (:kbd:`B`): Enables scene paint mode. You can paint along a grid if Grid Snap is enabled. The grid can be changed in Snapping Options. Pressing :kbd:`I` and clicking a scene will pick a scene to paint.
 - **Move Mode** (:kbd:`W`): Enables move (or translate) mode for the selected nodes. See
   :ref:`doc_introduction_to_2d_the_viewport` for more details.
 - **Rotate Mode** (:kbd:`E`): Enables rotation mode for the selected nodes. See
   :ref:`doc_introduction_to_2d_the_viewport` for more details.
-- **Scale Mode** (:kbd:`S`): Enables scaling and displays scaling gizmos in both
+- **Scale Mode** (:kbd:`R`): Enables scaling and displays scaling gizmos in both
   axes for the selected node(s). See :ref:`doc_introduction_to_2d_the_viewport` for more details.
 - **Show list of selectable nodes at position clicked**: As the description suggests,
   this provides a list of selectable nodes at the clicked position as a context menu, if
