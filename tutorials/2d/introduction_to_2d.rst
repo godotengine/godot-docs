@@ -67,6 +67,7 @@ from left to right:
   rotation mode temporarily, or use the red circles to scale it. If multiple nodes are
   selected, only movement and rotation are possible. In this mode, rotation and scaling
   will not use the snapping options if snapping is enabled.
+- **Scene Paint Mode** (:kbd:`B`): Allow
 - **Move Mode** (:kbd:`W`): Enables move (or translate) mode for the selected nodes. See
   :ref:`doc_introduction_to_2d_the_viewport` for more details.
 - **Rotate Mode** (:kbd:`E`): Enables rotation mode for the selected nodes. See
