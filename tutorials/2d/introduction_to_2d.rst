@@ -67,11 +67,29 @@ from left to right:
   rotation mode temporarily, or use the red circles to scale it. If multiple nodes are
   selected, only movement and rotation are possible. In this mode, rotation and scaling
   will not use the snapping options if snapping is enabled.
+[image goes here]
+
+- **Scene Paint Mode** (:kbd:`B`): Enables scene paint mode and opens the window shown above, offering a set of scene paint options. Pressing :kbd:`I` and clicking a scene will pick a scene to paint. 
+
+  - Pin Node: The painting parent node will not change when selecting other nodes in the scene.
+  - Scene Picker: Clicking a scene will pick a scene to paint. 
+  - Recent Scenes: Displays recent scenes used in scene paint mode and an option to clear recent scenes.
+  - Edit Properties: Edit properties of the selected scene.
+
+You can customize scene paint advanced settings so that scene paint mode uses snapping.
+Use the grid menu for this:
+
+- **Free Paint**: Switches paint snap mode to free paint. 
+- **Snap to Grid**: Switches paint snap mode to snap to grid. The grid can be changed in Snapping Options.
+- **Snap to Grid Cell Center**: Switches paint snap mode to snap to grid cell center.
+- **Allow Overlapping**: Toggles the usage of overlapping scenes over existing painted scenes.
+[image goes here]
+
 - **Move Mode** (:kbd:`W`): Enables move (or translate) mode for the selected nodes. See
   :ref:`doc_introduction_to_2d_the_viewport` for more details.
 - **Rotate Mode** (:kbd:`E`): Enables rotation mode for the selected nodes. See
   :ref:`doc_introduction_to_2d_the_viewport` for more details.
-- **Scale Mode** (:kbd:`S`): Enables scaling and displays scaling gizmos in both
+- **Scale Mode** (:kbd:`R`): Enables scaling and displays scaling gizmos in both
   axes for the selected node(s). See :ref:`doc_introduction_to_2d_the_viewport` for more details.
 - **Show list of selectable nodes at position clicked**: As the description suggests,
   this provides a list of selectable nodes at the clicked position as a context menu, if
@@ -105,7 +123,7 @@ from left to right:
 
 You can customize the grid settings so that move mode, rotate mode, scale mode, ruler,
 and rotation pivot uses snapping.
-Use the three-dot menu for this:
+Use the down-arrowhead menu for this:
 
 .. image:: img/2d_snapping_options_menu.webp
 
