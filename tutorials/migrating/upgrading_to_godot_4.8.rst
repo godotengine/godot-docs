@@ -121,6 +121,7 @@ Core
     Users that need to check for global class scripts can use ``ProjectSettings.get_global_class_list``.
 
 .. note::
+
     The ``resource_local_to_scene`` property has changed to only duplicate resource instances at runtime
     and not in the editor (`GH-121983`_). Custom editor tooling that relied on the ``resource_local_to_scene``
     property to duplicate resources in the editor should instead manually duplicate the relevant resources
