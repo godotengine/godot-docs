@@ -19,19 +19,19 @@ Provides playback control for an :ref:`AnimationNodeStateMachine<class_Animation
 Description
 -----------
 
-Allows control of :ref:`AnimationTree<class_AnimationTree>` state machines created with :ref:`AnimationNodeStateMachine<class_AnimationNodeStateMachine>`. Retrieve with ``$AnimationTree.get("parameters/playback")``.
+Allows control of :ref:`AnimationTree<class_AnimationTree>` state machines created with :ref:`AnimationNodeStateMachine<class_AnimationNodeStateMachine>`. Retrieve with ``$AnimationTree.get("parameters/StateMachine/playback")``.
 
 
 .. tabs::
 
  .. code-tab:: gdscript
 
-    var state_machine = $AnimationTree.get("parameters/playback")
+    var state_machine = $AnimationTree.get("parameters/StateMachine/playback")
     state_machine.travel("some_state")
 
  .. code-tab:: csharp
 
-    var stateMachine = GetNode<AnimationTree>("AnimationTree").Get("parameters/playback").As<AnimationNodeStateMachinePlayback>();
+    var stateMachine = GetNode<AnimationTree>("AnimationTree").Get("parameters/StateMachine/playback").As<AnimationNodeStateMachinePlayback>();
     stateMachine.Travel("some_state");
 
 
