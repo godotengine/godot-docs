@@ -37,6 +37,14 @@ If you re-enable the **Emitting** property after disabling it, the trail will
 reset, which means all existing segments will be cleared. It will then start
 emitting new segments from the current position of the Trail3D node.
 
+.. note::
+
+    Unlike particle nodes, enabling **Emitting** on a Trail3D node does not
+    produce a visible trail in the editor on its own, because segments are only
+    emitted when the node moves. To preview the trail in the editor, move the
+    node's **Transform** position manually or attach a ``@tool`` script with
+    ``_process()`` enabled to animate its movement.
+
 .. tip::
 
     With the exception of **Emitting**, **Limit Mode**, and **Mesh Alignment**,
