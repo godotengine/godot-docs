@@ -46,7 +46,11 @@ The :ui:`Remaps` tab can be used for this:
 
 .. image:: img/localization_remaps.webp
 
-Select the resource to be remapped then add some alternatives for each locale.
+Select the resource you wish to remap and add your alternative resources for
+each locale. If your alternative resource has a filename that ends with a locale
+(like ``hello_es.wav`` or ``hello_ja_JP.wav`` - see
+:ref:`language vs. locale <doc_locale_vs_language>`) the locale property will
+be set automatically.
 
 .. note::
 
@@ -94,6 +98,8 @@ various reasons (e.g. translation quality or player preference).
     {
         TranslationServer.SetLocale(language);
     }
+
+.. _doc_locale_vs_language:
 
 Locale vs. language
 -------------------
