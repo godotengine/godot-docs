@@ -326,9 +326,10 @@ shader, this value can be used as desired.
 +----------------------------------------+--------------------------------------------------------+
 | inout mat4 **PROJECTION_MATRIX**       | View space to clip space transform.                    |
 +----------------------------------------+--------------------------------------------------------+
-| in uvec4 **BONE_INDICES**              |                                                        |
+| in uvec4 **BONE_INDICES**              | Indices of up to four bones bound to this vertex. If   |
+|                                        | the mesh is not skinned, indices default to 0.         |
 +----------------------------------------+--------------------------------------------------------+
-| in vec4 **BONE_WEIGHTS**               |                                                        |
+| in vec4 **BONE_WEIGHTS**               | Weights for those four bones.                          |
 +----------------------------------------+--------------------------------------------------------+
 | in vec4 **CUSTOM0**                    | Custom value from vertex primitive. When using extra   |
 |                                        | UVs, ``xy`` is UV3 and ``zw`` is UV4.                  |
