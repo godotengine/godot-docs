@@ -79,6 +79,8 @@ Properties
    +-------------------------------------+--------------------------------------------------------------------------------------------------------------------------+-----------+
    | :ref:`int<class_int>`               | :ref:`subpixel_positioning<class_ResourceImporterDynamicFont_property_subpixel_positioning>`                             | ``4``     |
    +-------------------------------------+--------------------------------------------------------------------------------------------------------------------------+-----------+
+   | :ref:`bool<class_bool>`             | :ref:`use_missing_glyph<class_ResourceImporterDynamicFont_property_use_missing_glyph>`                                   | ``false`` |
+   +-------------------------------------+--------------------------------------------------------------------------------------------------------------------------+-----------+
 
 .. rst-class:: classref-section-separator
 
@@ -344,6 +346,18 @@ Subpixel positioning improves font rendering appearance, especially at smaller f
 \ **One Quarter of a Pixel:** Always perform precise subpixel positioning regardless of font size. Highest quality, slowest rendering.
 
 \ **Auto (Except Pixel Fonts):** **Disabled** for pixel style fonts (each glyph's contours contain only straight horizontal and vertical lines), **Auto** for other fonts.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_ResourceImporterDynamicFont_property_use_missing_glyph:
+
+.. rst-class:: classref-property
+
+:ref:`bool<class_bool>` **use_missing_glyph** = ``false`` :ref:`🔗<class_ResourceImporterDynamicFont_property_use_missing_glyph>`
+
+If set to ``true``, font uses a built-in ``.notdef`` glyph to substitute missing glyphs, otherwise a hex code box is used.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`

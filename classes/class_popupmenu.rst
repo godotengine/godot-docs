@@ -78,6 +78,8 @@ Properties
    +-------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
    | :ref:`int<class_int>`                                                               | :ref:`search_bar_fuzzy_search_max_misses<class_PopupMenu_property_search_bar_fuzzy_search_max_misses>` | ``2``                                                                                         |
    +-------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
+   | :ref:`bool<class_bool>`                                                             | :ref:`search_bar_highlights_enabled<class_PopupMenu_property_search_bar_highlights_enabled>`           | ``true``                                                                                      |
+   +-------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
    | :ref:`int<class_int>`                                                               | :ref:`search_bar_min_item_count<class_PopupMenu_property_search_bar_min_item_count>`                   | ``0``                                                                                         |
    +-------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`                                                             | :ref:`shrink_height<class_PopupMenu_property_shrink_height>`                                           | ``true``                                                                                      |
@@ -277,6 +279,10 @@ Theme Properties
    | :ref:`Color<class_Color>`             | :ref:`font_separator_color<class_PopupMenu_theme_color_font_separator_color>`                   | ``Color(0.875, 0.875, 0.875, 1)`` |
    +---------------------------------------+-------------------------------------------------------------------------------------------------+-----------------------------------+
    | :ref:`Color<class_Color>`             | :ref:`font_separator_outline_color<class_PopupMenu_theme_color_font_separator_outline_color>`   | ``Color(0, 0, 0, 1)``             |
+   +---------------------------------------+-------------------------------------------------------------------------------------------------+-----------------------------------+
+   | :ref:`Color<class_Color>`             | :ref:`search_highlight_border_color<class_PopupMenu_theme_color_search_highlight_border_color>` | ``Color(0.5, 0.7, 1, 0.4)``       |
+   +---------------------------------------+-------------------------------------------------------------------------------------------------+-----------------------------------+
+   | :ref:`Color<class_Color>`             | :ref:`search_highlight_color<class_PopupMenu_theme_color_search_highlight_color>`               | ``Color(1, 1, 1, 0.07)``          |
    +---------------------------------------+-------------------------------------------------------------------------------------------------+-----------------------------------+
    | :ref:`int<class_int>`                 | :ref:`gutter_compact<class_PopupMenu_theme_constant_gutter_compact>`                            | ``1``                             |
    +---------------------------------------+-------------------------------------------------------------------------------------------------+-----------------------------------+
@@ -679,6 +685,23 @@ Use :ref:`search_bar_fuzzy_search_max_misses<class_PopupMenu_property_search_bar
 - :ref:`int<class_int>` **get_search_bar_fuzzy_search_max_misses**\ (\ )
 
 Sets the maximum number of mismatches allowed in each search result when fuzzy searching is enabled for the **PopupMenu** search bar. Any item with more mismatches will be hidden from the search results.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_PopupMenu_property_search_bar_highlights_enabled:
+
+.. rst-class:: classref-property
+
+:ref:`bool<class_bool>` **search_bar_highlights_enabled** = ``true`` :ref:`🔗<class_PopupMenu_property_search_bar_highlights_enabled>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_search_bar_highlights_enabled**\ (\ value\: :ref:`bool<class_bool>`\ )
+- :ref:`bool<class_bool>` **is_search_bar_highlights_enabled**\ (\ )
+
+If ``true``, enables highlighting of all of the substrings that together match the search query.
 
 .. rst-class:: classref-item-separator
 
@@ -1874,6 +1897,30 @@ The tint of text outline of the menu item.
 :ref:`Color<class_Color>` **font_separator_outline_color** = ``Color(0, 0, 0, 1)`` :ref:`🔗<class_PopupMenu_theme_color_font_separator_outline_color>`
 
 The tint of text outline of the labeled separator.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_PopupMenu_theme_color_search_highlight_border_color:
+
+.. rst-class:: classref-themeproperty
+
+:ref:`Color<class_Color>` **search_highlight_border_color** = ``Color(0.5, 0.7, 1, 0.4)`` :ref:`🔗<class_PopupMenu_theme_color_search_highlight_border_color>`
+
+:ref:`Color<class_Color>` used for the outline of the search bar's match highlights. See :ref:`search_bar_highlights_enabled<class_PopupMenu_property_search_bar_highlights_enabled>`.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_PopupMenu_theme_color_search_highlight_color:
+
+.. rst-class:: classref-themeproperty
+
+:ref:`Color<class_Color>` **search_highlight_color** = ``Color(1, 1, 1, 0.07)`` :ref:`🔗<class_PopupMenu_theme_color_search_highlight_color>`
+
+:ref:`Color<class_Color>` used for the fill of the search bar's match highlights. See :ref:`search_bar_highlights_enabled<class_PopupMenu_property_search_bar_highlights_enabled>`.
 
 .. rst-class:: classref-item-separator
 
