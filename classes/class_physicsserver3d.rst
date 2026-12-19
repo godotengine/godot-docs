@@ -216,6 +216,10 @@ Methods
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`RID<class_RID>`                                             | :ref:`concave_polygon_shape_create<class_PhysicsServer3D_method_concave_polygon_shape_create>`\ (\ )                                                                                                                                                                                                |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                         | :ref:`cone_twist_joint_get_applied_force<class_PhysicsServer3D_method_cone_twist_joint_get_applied_force>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                             |
+   +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                         | :ref:`cone_twist_joint_get_applied_torque<class_PhysicsServer3D_method_cone_twist_joint_get_applied_torque>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                           |
+   +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`float<class_float>`                                         | :ref:`cone_twist_joint_get_param<class_PhysicsServer3D_method_cone_twist_joint_get_param>`\ (\ joint\: :ref:`RID<class_RID>`, param\: :ref:`ConeTwistJointParam<enum_PhysicsServer3D_ConeTwistJointParam>`\ ) |const|                                                                               |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | |void|                                                            | :ref:`cone_twist_joint_set_param<class_PhysicsServer3D_method_cone_twist_joint_set_param>`\ (\ joint\: :ref:`RID<class_RID>`, param\: :ref:`ConeTwistJointParam<enum_PhysicsServer3D_ConeTwistJointParam>`, value\: :ref:`float<class_float>`\ )                                                    |
@@ -230,6 +234,10 @@ Methods
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`Quaternion<class_Quaternion>`                               | :ref:`generic_6dof_joint_get_angular_target_rotation<class_PhysicsServer3D_method_generic_6dof_joint_get_angular_target_rotation>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                     |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                         | :ref:`generic_6dof_joint_get_applied_force<class_PhysicsServer3D_method_generic_6dof_joint_get_applied_force>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                         |
+   +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                         | :ref:`generic_6dof_joint_get_applied_torque<class_PhysicsServer3D_method_generic_6dof_joint_get_applied_torque>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                       |
+   +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`                                           | :ref:`generic_6dof_joint_get_flag<class_PhysicsServer3D_method_generic_6dof_joint_get_flag>`\ (\ joint\: :ref:`RID<class_RID>`, axis\: :ref:`Axis<enum_Vector3_Axis>`, flag\: :ref:`G6DOFJointAxisFlag<enum_PhysicsServer3D_G6DOFJointAxisFlag>`\ ) |const|                                         |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`float<class_float>`                                         | :ref:`generic_6dof_joint_get_param<class_PhysicsServer3D_method_generic_6dof_joint_get_param>`\ (\ joint\: :ref:`RID<class_RID>`, axis\: :ref:`Axis<enum_Vector3_Axis>`, param\: :ref:`G6DOFJointAxisParam<enum_PhysicsServer3D_G6DOFJointAxisParam>`\ ) |const|                                    |
@@ -243,6 +251,10 @@ Methods
    | :ref:`int<class_int>`                                             | :ref:`get_process_info<class_PhysicsServer3D_method_get_process_info>`\ (\ process_info\: :ref:`ProcessInfo<enum_PhysicsServer3D_ProcessInfo>`\ )                                                                                                                                                   |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`RID<class_RID>`                                             | :ref:`heightmap_shape_create<class_PhysicsServer3D_method_heightmap_shape_create>`\ (\ )                                                                                                                                                                                                            |
+   +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                         | :ref:`hinge_joint_get_applied_force<class_PhysicsServer3D_method_hinge_joint_get_applied_force>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                                       |
+   +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                         | :ref:`hinge_joint_get_applied_torque<class_PhysicsServer3D_method_hinge_joint_get_applied_torque>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                                     |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`                                           | :ref:`hinge_joint_get_flag<class_PhysicsServer3D_method_hinge_joint_get_flag>`\ (\ joint\: :ref:`RID<class_RID>`, flag\: :ref:`HingeJointFlag<enum_PhysicsServer3D_HingeJointFlag>`\ ) |const|                                                                                                      |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -276,6 +288,8 @@ Methods
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | |void|                                                            | :ref:`joint_set_solver_priority<class_PhysicsServer3D_method_joint_set_solver_priority>`\ (\ joint\: :ref:`RID<class_RID>`, priority\: :ref:`int<class_int>`\ )                                                                                                                                     |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                         | :ref:`pin_joint_get_applied_force<class_PhysicsServer3D_method_pin_joint_get_applied_force>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                                           |
+   +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`Vector3<class_Vector3>`                                     | :ref:`pin_joint_get_local_a<class_PhysicsServer3D_method_pin_joint_get_local_a>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                                                       |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`Vector3<class_Vector3>`                                     | :ref:`pin_joint_get_local_b<class_PhysicsServer3D_method_pin_joint_get_local_b>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                                                       |
@@ -301,6 +315,10 @@ Methods
    | |void|                                                            | :ref:`shape_set_data<class_PhysicsServer3D_method_shape_set_data>`\ (\ shape\: :ref:`RID<class_RID>`, data\: :ref:`Variant<class_Variant>`\ )                                                                                                                                                       |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | |void|                                                            | :ref:`shape_set_margin<class_PhysicsServer3D_method_shape_set_margin>`\ (\ shape\: :ref:`RID<class_RID>`, margin\: :ref:`float<class_float>`\ )                                                                                                                                                     |
+   +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                         | :ref:`slider_joint_get_applied_force<class_PhysicsServer3D_method_slider_joint_get_applied_force>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                                     |
+   +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                         | :ref:`slider_joint_get_applied_torque<class_PhysicsServer3D_method_slider_joint_get_applied_torque>`\ (\ joint\: :ref:`RID<class_RID>`\ ) |const|                                                                                                                                                   |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`float<class_float>`                                         | :ref:`slider_joint_get_param<class_PhysicsServer3D_method_slider_joint_get_param>`\ (\ joint\: :ref:`RID<class_RID>`, param\: :ref:`SliderJointParam<enum_PhysicsServer3D_SliderJointParam>`\ ) |const|                                                                                             |
    +-------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -3073,6 +3091,34 @@ Creates a 3D concave polygon shape in the physics server, and returns the :ref:`
 
 ----
 
+.. _class_PhysicsServer3D_method_cone_twist_joint_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **cone_twist_joint_get_applied_force**\ (\ joint\: :ref:`RID<class_RID>`\ ) |const| :ref:`🔗<class_PhysicsServer3D_method_cone_twist_joint_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_PhysicsServer3D_method_cone_twist_joint_get_applied_torque:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **cone_twist_joint_get_applied_torque**\ (\ joint\: :ref:`RID<class_RID>`\ ) |const| :ref:`🔗<class_PhysicsServer3D_method_cone_twist_joint_get_applied_torque>`
+
+Returns the magnitude of the torque applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_PhysicsServer3D_method_cone_twist_joint_get_param:
 
 .. rst-class:: classref-method
@@ -3161,6 +3207,34 @@ Returns the target angular orientation of a generic 6DOF joint as a body-space q
 
 ----
 
+.. _class_PhysicsServer3D_method_generic_6dof_joint_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **generic_6dof_joint_get_applied_force**\ (\ joint\: :ref:`RID<class_RID>`\ ) |const| :ref:`🔗<class_PhysicsServer3D_method_generic_6dof_joint_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_PhysicsServer3D_method_generic_6dof_joint_get_applied_torque:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **generic_6dof_joint_get_applied_torque**\ (\ joint\: :ref:`RID<class_RID>`\ ) |const| :ref:`🔗<class_PhysicsServer3D_method_generic_6dof_joint_get_applied_torque>`
+
+Returns the magnitude of the torque applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_PhysicsServer3D_method_generic_6dof_joint_get_flag:
 
 .. rst-class:: classref-method
@@ -3242,6 +3316,34 @@ Returns the value of a physics engine state specified by ``process_info``.
 :ref:`RID<class_RID>` **heightmap_shape_create**\ (\ ) :ref:`🔗<class_PhysicsServer3D_method_heightmap_shape_create>`
 
 Creates a 3D heightmap shape in the physics server, and returns the :ref:`RID<class_RID>` that identifies it. Use :ref:`shape_set_data()<class_PhysicsServer3D_method_shape_set_data>` to set the heightmap's data.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_PhysicsServer3D_method_hinge_joint_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **hinge_joint_get_applied_force**\ (\ joint\: :ref:`RID<class_RID>`\ ) |const| :ref:`🔗<class_PhysicsServer3D_method_hinge_joint_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_PhysicsServer3D_method_hinge_joint_get_applied_torque:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **hinge_joint_get_applied_torque**\ (\ joint\: :ref:`RID<class_RID>`\ ) |const| :ref:`🔗<class_PhysicsServer3D_method_hinge_joint_get_applied_torque>`
+
+Returns the magnitude of the torque applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
 
 .. rst-class:: classref-item-separator
 
@@ -3455,6 +3557,20 @@ Sets the priority value of the Joint3D.
 
 ----
 
+.. _class_PhysicsServer3D_method_pin_joint_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **pin_joint_get_applied_force**\ (\ joint\: :ref:`RID<class_RID>`\ ) |const| :ref:`🔗<class_PhysicsServer3D_method_pin_joint_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies. :ref:`PinJoint3D<class_PinJoint3D>` has no rotational constraint, so there is no equivalent ``pin_joint_get_applied_torque`` method.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_PhysicsServer3D_method_pin_joint_get_local_a:
 
 .. rst-class:: classref-method
@@ -3632,6 +3748,34 @@ Sets the shape data that configures the shape. The ``data`` to be passed depends
 Sets the collision margin for the shape.
 
 \ **Note:** This is not used in Godot Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_PhysicsServer3D_method_slider_joint_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **slider_joint_get_applied_force**\ (\ joint\: :ref:`RID<class_RID>`\ ) |const| :ref:`🔗<class_PhysicsServer3D_method_slider_joint_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_PhysicsServer3D_method_slider_joint_get_applied_torque:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **slider_joint_get_applied_torque**\ (\ joint\: :ref:`RID<class_RID>`\ ) |const| :ref:`🔗<class_PhysicsServer3D_method_slider_joint_get_applied_torque>`
+
+Returns the magnitude of the torque applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
 
 .. rst-class:: classref-item-separator
 

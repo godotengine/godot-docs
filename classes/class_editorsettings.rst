@@ -857,6 +857,8 @@ Properties
    +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`                           | :ref:`text_editor/completion/code_complete_enabled<class_EditorSettings_property_text_editor/completion/code_complete_enabled>`                                                                                   |
    +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`bool<class_bool>`                           | :ref:`text_editor/completion/code_complete_on_period<class_EditorSettings_property_text_editor/completion/code_complete_on_period>`                                                                               |
+   +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`                           | :ref:`text_editor/completion/colorize_suggestions<class_EditorSettings_property_text_editor/completion/colorize_suggestions>`                                                                                     |
    +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`                           | :ref:`text_editor/completion/complete_file_paths<class_EditorSettings_property_text_editor/completion/complete_file_paths>`                                                                                       |
@@ -1006,6 +1008,8 @@ Properties
    | :ref:`Color<class_Color>`                         | :ref:`text_editor/theme/highlighting/text_color<class_EditorSettings_property_text_editor/theme/highlighting/text_color>`                                                                                         |
    +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`Color<class_Color>`                         | :ref:`text_editor/theme/highlighting/text_selected_color<class_EditorSettings_property_text_editor/theme/highlighting/text_selected_color>`                                                                       |
+   +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                         | :ref:`text_editor/theme/highlighting/unnecessary_code_opacity<class_EditorSettings_property_text_editor/theme/highlighting/unnecessary_code_opacity>`                                                             |
    +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`Color<class_Color>`                         | :ref:`text_editor/theme/highlighting/user_type_color<class_EditorSettings_property_text_editor/theme/highlighting/user_type_color>`                                                                               |
    +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -6255,6 +6259,18 @@ If ``true``, code completion will be triggered automatically after :ref:`text_ed
 
 ----
 
+.. _class_EditorSettings_property_text_editor/completion/code_complete_on_period:
+
+.. rst-class:: classref-property
+
+:ref:`bool<class_bool>` **text_editor/completion/code_complete_on_period** :ref:`🔗<class_EditorSettings_property_text_editor/completion/code_complete_on_period>`
+
+If ``true``, pressing the period key (:kbd:`.`) while the code completion popup is open accepts the currently selected completion, the period character is then inserted and code completion immediately appears for the accepted item's members and methods.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_EditorSettings_property_text_editor/completion/colorize_suggestions:
 
 .. rst-class:: classref-property
@@ -7178,6 +7194,18 @@ The script editor's color for text not highlighted by any syntax highlighting ru
 :ref:`Color<class_Color>` **text_editor/theme/highlighting/text_selected_color** :ref:`🔗<class_EditorSettings_property_text_editor/theme/highlighting/text_selected_color>`
 
 The script editor's background color for text. This should be set to a translucent color so that it can display on top of other line color modifiers such as :ref:`text_editor/theme/highlighting/current_line_color<class_EditorSettings_property_text_editor/theme/highlighting/current_line_color>`.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_EditorSettings_property_text_editor/theme/highlighting/unnecessary_code_opacity:
+
+.. rst-class:: classref-property
+
+:ref:`float<class_float>` **text_editor/theme/highlighting/unnecessary_code_opacity** :ref:`🔗<class_EditorSettings_property_text_editor/theme/highlighting/unnecessary_code_opacity>`
+
+The script editor's opacity for code deemed "unnecessary", such as unreachable statements.
 
 .. rst-class:: classref-item-separator
 

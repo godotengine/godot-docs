@@ -226,6 +226,10 @@ Methods
    +-------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`Quaternion<class_Quaternion>` | :ref:`get_angular_target_rotation<class_Generic6DOFJoint3D_method_get_angular_target_rotation>`\ (\ ) |const|                                                 |
    +-------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`           | :ref:`get_applied_force<class_Generic6DOFJoint3D_method_get_applied_force>`\ (\ ) |const|                                                                     |
+   +-------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`           | :ref:`get_applied_torque<class_Generic6DOFJoint3D_method_get_applied_torque>`\ (\ ) |const|                                                                   |
+   +-------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`             | :ref:`get_flag_x<class_Generic6DOFJoint3D_method_get_flag_x>`\ (\ flag\: :ref:`Flag<enum_Generic6DOFJoint3D_Flag>`\ ) |const|                                 |
    +-------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`             | :ref:`get_flag_y<class_Generic6DOFJoint3D_method_get_flag_y>`\ (\ flag\: :ref:`Flag<enum_Generic6DOFJoint3D_Flag>`\ ) |const|                                 |
@@ -2227,6 +2231,34 @@ Clears the quaternion angular target. After clearing, the joint is driven by :re
 :ref:`Quaternion<class_Quaternion>` **get_angular_target_rotation**\ (\ ) |const| :ref:`🔗<class_Generic6DOFJoint3D_method_get_angular_target_rotation>`
 
 Returns the joint's current angular target as a body-space quaternion. If no explicit target was set via :ref:`set_angular_target_rotation()<class_Generic6DOFJoint3D_method_set_angular_target_rotation>`, the value is derived from :ref:`PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT<class_Generic6DOFJoint3D_constant_PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT>` on backends that support it; other backends return the identity quaternion.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_Generic6DOFJoint3D_method_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **get_applied_force**\ (\ ) |const| :ref:`🔗<class_Generic6DOFJoint3D_method_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_Generic6DOFJoint3D_method_get_applied_torque:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **get_applied_torque**\ (\ ) |const| :ref:`🔗<class_Generic6DOFJoint3D_method_get_applied_torque>`
+
+Returns the magnitude of the torque applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
 
 .. rst-class:: classref-item-separator
 

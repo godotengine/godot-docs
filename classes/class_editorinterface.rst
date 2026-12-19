@@ -72,6 +72,8 @@ Methods
    +----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`Control<class_Control>`                                  | :ref:`get_base_control<class_EditorInterface_method_get_base_control>`\ (\ ) |const|                                                                                                                                                                                                                                                                                           |
    +----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`Texture2D<class_Texture2D>`                              | :ref:`get_class_icon<class_EditorInterface_method_get_class_icon>`\ (\ class\: :ref:`String<class_String>`, fallback\: :ref:`String<class_String>` = ""\ )                                                                                                                                                                                                                     |
+   +----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`EditorCommandPalette<class_EditorCommandPalette>`        | :ref:`get_command_palette<class_EditorInterface_method_get_command_palette>`\ (\ ) |const|                                                                                                                                                                                                                                                                                     |
    +----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`String<class_String>`                                    | :ref:`get_current_directory<class_EditorInterface_method_get_current_directory>`\ (\ ) |const|                                                                                                                                                                                                                                                                                 |
@@ -113,6 +115,8 @@ Methods
    | :ref:`float<class_float>`                                      | :ref:`get_node_3d_scale_snap<class_EditorInterface_method_get_node_3d_scale_snap>`\ (\ ) |const|                                                                                                                                                                                                                                                                               |
    +----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`float<class_float>`                                      | :ref:`get_node_3d_translate_snap<class_EditorInterface_method_get_node_3d_translate_snap>`\ (\ ) |const|                                                                                                                                                                                                                                                                       |
+   +----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`Texture2D<class_Texture2D>`                              | :ref:`get_object_icon<class_EditorInterface_method_get_object_icon>`\ (\ object\: :ref:`Object<class_Object>`, fallback\: :ref:`String<class_String>` = ""\ )                                                                                                                                                                                                                  |
    +----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`Array<class_Array>`\[:ref:`Node<class_Node>`\]           | :ref:`get_open_scene_roots<class_EditorInterface_method_get_open_scene_roots>`\ (\ ) |const|                                                                                                                                                                                                                                                                                   |
    +----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -318,6 +322,18 @@ Edits the given :ref:`Script<class_Script>`. The line and column on which to ope
 Returns the main container of Godot editor's window. For example, you can use it to retrieve the size of the container and place your controls accordingly.
 
 \ **Warning:** Removing and freeing this node will render the editor useless and may cause a crash.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_EditorInterface_method_get_class_icon:
+
+.. rst-class:: classref-method
+
+:ref:`Texture2D<class_Texture2D>` **get_class_icon**\ (\ class\: :ref:`String<class_String>`, fallback\: :ref:`String<class_String>` = ""\ ) :ref:`🔗<class_EditorInterface_method_get_class_icon>`
+
+Returns the icon associated with the given class name. If the class is not found, a fallback icon from EditorIcons will be returned instead. If a named fallback is not found, it will return null.
 
 .. rst-class:: classref-item-separator
 
@@ -586,6 +602,18 @@ Returns the amount of units the 3D editor's scale snapping is set to.
 :ref:`float<class_float>` **get_node_3d_translate_snap**\ (\ ) |const| :ref:`🔗<class_EditorInterface_method_get_node_3d_translate_snap>`
 
 Returns the amount of units the 3D editor's translation snapping is set to.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_EditorInterface_method_get_object_icon:
+
+.. rst-class:: classref-method
+
+:ref:`Texture2D<class_Texture2D>` **get_object_icon**\ (\ object\: :ref:`Object<class_Object>`, fallback\: :ref:`String<class_String>` = ""\ ) :ref:`🔗<class_EditorInterface_method_get_object_icon>`
+
+Returns the icon associated with the given object. If no icon is not found, a fallback icon from EditorIcons will be returned instead. If a named fallback is not found, it will return null.
 
 .. rst-class:: classref-item-separator
 

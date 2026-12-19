@@ -52,8 +52,6 @@ Method Descriptions
 
 Generates and sets an optimized translation from the given :ref:`Translation<class_Translation>` resource. Returns ``true`` if successful.
 
-\ **Note:** Messages in ``from`` should not use context or plural forms.
-
 \ **Note:** This method is intended to be used in the editor. It does nothing when called from an exported project.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
