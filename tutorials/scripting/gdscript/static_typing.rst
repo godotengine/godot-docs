@@ -667,6 +667,19 @@ This will trigger a **syntax error**.
 
         var teams: Array[Array[Character]] = []
 
+Typed references to freed objects
+---------------------------------
+
+A freed object no longer counts as its old type, so passing it to a typed
+parameter causes a runtime error. This is by design, as using a freed object
+is usually a mistake. A function meant to check whether an object still exists
+should take an untyped parameter instead:
+
+::
+
+    func is_alive(enemy) -> bool: # Not typed: enemy may already be freed.
+        return is_instance_valid(enemy)
+
 Summary
 -------
 
