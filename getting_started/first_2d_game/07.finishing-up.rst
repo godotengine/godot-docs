@@ -34,10 +34,10 @@ click on the ``Stream`` property, select "Load", and choose the corresponding
 audio file.
 
 All audio is automatically imported with the ``Loop`` setting disabled.
-If you want the music to loop seamlessly, click on the Stream file arrow,
-select ``Make Unique``, then click on the Stream file and check the ``Loop`` box.
+If you want the music to loop seamlessly, double click on the track in the 
+art folder. In the popup click on Loop: Enable. Then on Reimport.
 
-.. image:: img/unique_resource_music.webp
+.. image:: img/audio_stream_importer_loop.webp
 
 To play the music, add ``$Music.play()`` in the ``new_game()``
 function and ``$Music.stop()`` in the ``game_over()`` function.
