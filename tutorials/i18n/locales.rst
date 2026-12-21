@@ -10,7 +10,21 @@ Locale code has the following format: ``language_Script_COUNTRY_VARIANT``, where
 - ``language`` - 2 or 3-letter language code, in lower case.
 - ``Script`` - optional, 4-letter script code, in title case.
 - ``COUNTRY`` - optional, 2-letter country code, in upper case.
-- ``VARIANT`` - optional, language variant, region and, sort order. A variant can have any number of underscored keywords.
+- ``VARIANT`` - optional, language variant, region and, sort order. A variant can have any number of underscored keywords, but must match a valid variant & language combo with any country (script is autofilled if not present)
+
+.. note:: Thre is also ``@extra`` that can be used in the language property of controls at the end of the format to override line breaking rules, but does not affect translations.
+
+Examples
+~~~~~~~~
+
+Here are some examples that while not realistic, help illustrate the way you might write locale codes.
+
+- ``pr`` - Pirate language
+- ``tlk_Latn`` - Klingon, written with Latin characters.
+- ``tlk_Piqd`` - Klingon, written with KLI pIqaD (Klingon) characters.
+- ``pr_Piqd_AQ`` - Pirate speak, written with KLI pIqaD (Klingon) characters from Antartica.
+- ``ang_AQ`` - Old English, from Antartica.
+- ``es_Piqd_AQ_tradnl`` - Spanish, written with KLI pIqaD (Klingon) characters, from Antartica with traditional sorting. As there is a variant, the correct language must be used, but script & country can be overwritten.
 
 List of supported language codes
 --------------------------------
@@ -2162,3 +2176,18 @@ List of supported country codes
 +--------------+--------------------------------------------+
 | ZW           | Zimbabwe                                   |
 +--------------+--------------------------------------------+
+
+List of supported variant codes
+------------------------------
+
++--------------+----------+-----------------------------------------------+
+| Variant code | Language | Name                                          |
++==============+==========+===============================================+
+| iqtelif      | Tatar    | Tatar language locale using IQTElif alphabet  |
++--------------+----------+-----------------------------------------------+
+| saaho        | Afar     | Afar language locale, Saaho Dialect           |
++--------------+----------+-----------------------------------------------+
+| tradnl       | Spanish  | Spanish (Spain) with traditional sort order   |
++--------------+----------+-----------------------------------------------+
+| valencia     | Catalan  | Valencian (southern Catalan) locale for Spain |
++--------------+----------+-----------------------------------------------+
