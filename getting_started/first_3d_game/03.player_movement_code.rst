@@ -10,7 +10,7 @@ part to move the character.
 
           - **GDScript**: Classes (nodes) use PascalCase, variables and
             functions use snake_case, and constants use ALL_CAPS (See
-            :ref:`doc_gdscript_styleguide`). This is a lot like `Python naming conventions <https://peps.python.org/pep-0008/>`__, if you are familiar.
+            :ref:`doc_gdscript_styleguide`). This is a lot like `Python naming conventions <https://peps.python.org/pep-0008/#naming-conventions>`__, if you are familiar.
 
           - **C#**: Classes, export variables and methods use PascalCase,
             private fields use _camelCase, local variables and parameters use
