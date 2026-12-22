@@ -72,7 +72,7 @@ If you need to process multiple results, :ref:`search_all()<class_RegEx_method_s
 
 \ **Note:** Godot's regex implementation is based on the `PCRE2 <https://pcre2project.github.io/pcre2/>`__ library. You can view the full pattern reference `here <https://pcre2project.github.io/pcre2/doc/pcre2pattern/>`__.
 
-\ **Tip:** You can use `Regexr <https://regexr.com/>`__ to test regular expressions online.
+\ **Tip:** You can use `Regexr <https://regexr.com/>`__ and `regex101 <https://regex101.com/>`__ and `Debuggex <https://www.debuggex.com/>`__ to test regular expressions online.
 
 .. rst-class:: classref-reftable-group
 
