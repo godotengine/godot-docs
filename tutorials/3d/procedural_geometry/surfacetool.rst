@@ -211,6 +211,6 @@ normals set already.
 
 By default, when generating normals, they will be calculated on a per-vertex basis (i.e. they will
 be "smooth normals"). If you want flat vertex normals (i.e. a single normal vector per face), when
-adding vertices, call ``add_smooth_group(i)`` where ``i`` is a unique number per vertex.
-``add_smooth_group()`` needs to be called while building the geometry, e.g. before the call to
+adding vertices, call ``set_smooth_group(i)`` where ``i`` is a unique number per vertex.
+``set_smooth_group()`` needs to be called while building the geometry, e.g. before the call to
 ``add_vertex()``.
