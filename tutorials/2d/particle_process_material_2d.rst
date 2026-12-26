@@ -169,8 +169,8 @@ Hue Variation
 ~~~~~~~~~~~~~
 
 The ``Variation`` value sets the initial hue variation applied to each
-particle. The ``Variation Random`` value controls the hue variation
-randomness ratio.
+particle. The ``Variation Curve`` value handles how that variation changes
+while the particle exists.
 
 .. _doc_particle_systems_2d_animation:
 
@@ -183,7 +183,7 @@ Animation
     on the GPUParticles2D or CPUParticles2D node has been
     :ref:`configured accordingly <doc_particle_systems_2d_using_flipbook>`.
 
-To set up the particle flipbook for linear playback, set the **Speed Min** and **Speed Max** values to 1:
+To set up the particle flipbook for linear playback, set both of the **Speed** values to 1:
 
 .. figure:: img/particles_flipbook_configure_animation_speed.webp
    :align: center
@@ -211,8 +211,8 @@ this:
       Animation\ FPS = \frac{Number\ of\ images}{Lifetime}
 
 If you wish the particle flipbook to be used as a source of random particle
-textures for every particle, keep the speed values at 0 and set **Offset Max**
-to 1 instead:
+textures for every particle, keep the speed values at 0 and set the **Offset**
+maximum to 1 instead:
 
 .. figure:: img/particles_flipbook_configure_animation_offset.webp
    :align: center
