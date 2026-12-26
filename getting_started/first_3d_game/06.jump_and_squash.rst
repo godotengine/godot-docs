@@ -303,7 +303,7 @@ the :ref:`CharacterBody3D <class_CharacterBody3D>` class and are related to
 ``get_slide_collision()`` returns a
 :ref:`KinematicCollision3D<class_KinematicCollision3D>` object that holds
 information about where and how the collision occurred. For example, we use its
-``get_collider`` property to check if we collided with a "mob" by calling
+``get_collider()`` method to check if we collided with a "mob" by calling
 ``is_in_group()`` on it: ``collision.get_collider().is_in_group("mob")``.
 
 .. note::
