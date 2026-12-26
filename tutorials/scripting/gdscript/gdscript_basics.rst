@@ -691,7 +691,9 @@ Built-in types
 Built-in types are stack-allocated. They are passed as values. This means a copy
 is created on each assignment or when passing them as arguments to functions.
 The exceptions are ``Object``, ``Array``, ``Dictionary``, and packed arrays
-(such as ``PackedByteArray``), which are passed by reference so they are shared.
+(such as ``PackedByteArray``), which are shared by reference: assignment and
+argument passing copy the reference, so multiple variables refer to the same
+underlying object.
 All arrays, ``Dictionary``, and some objects (``Node``, ``Resource``)
 have a ``duplicate()`` method that allows you to make a copy.
 
@@ -893,7 +895,7 @@ native or user class, or enum. Nested array types (like ``Array[Array[int]]``) a
 
 .. note::
 
-    Arrays are passed by reference, so the array element type is also an attribute of the in-memory
+    Arrays are shared by reference, so the array element type is also an attribute of the in-memory
     structure referenced by a variable in runtime. The static type of a variable restricts the structures
     that it can reference to. Therefore, you **cannot** assign an array with a different element type,
     even if the type is a subtype of the required type.
@@ -1892,7 +1894,7 @@ is best to use ``for i in array.size()``.
 
 
 The loop variable is local to the for-loop and assigning to it will not change
-the value on the array. Objects passed by reference (such as nodes) can still
+the value on the array. Objects that are shared by reference (such as nodes) can still
 be manipulated by calling methods on the loop variable.
 
 ::
