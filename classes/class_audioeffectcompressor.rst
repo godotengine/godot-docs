@@ -154,7 +154,7 @@ Amount of compression applied to the audio once it passes the volume threshold l
 - |void| **set_release_ms**\ (\ value\: :ref:`float<class_float>`\ )
 - :ref:`float<class_float>` **get_release_ms**\ (\ )
 
-Compressor's delay time to stop decreasing the volume after the it falls below the volume threshold level, in milliseconds. Value can range from 20 to 2000.
+Compressor's delay time to stop decreasing the volume after it falls below the volume threshold level, in milliseconds. Value can range from 20 to 2000.
 
 .. rst-class:: classref-item-separator
 

@@ -259,9 +259,9 @@ The operation that is performed on this shape. This is ignored for the first CSG
 - |void| **set_smoothing_angle**\ (\ value\: :ref:`float<class_float>`\ )
 - :ref:`float<class_float>` **get_smoothing_angle**\ (\ )
 
-When autosmooth is enabled, faces with an angle between them greater than this will be smoothed, while faces with a smaller angle will remain sharp.
+When autosmooth is enabled, faces with an angle between them greater than this value will be smoothed, while faces with a smaller angle will remain sharp.
 
-Note: An angle lower than 0.1 will cause all smoothing to be disabled, this can be used to increase performance.
+\ **Note:** An angle smaller than ``0.1`` will cause all smoothing to be disabled, which can increase performance.
 
 .. rst-class:: classref-item-separator
 

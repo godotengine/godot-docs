@@ -11532,7 +11532,7 @@ Sets the render reflection mask for this reflection probe. Only instances with a
 
 **Deprecated:** This method has not done anything since Godot 3.
 
-Deprecated. This method does nothing.
+This method does nothing.
 
 .. rst-class:: classref-item-separator
 
@@ -11670,7 +11670,7 @@ Sets a boot image. The ``color`` defines the background color. The value of ``sc
 
 |void| **set_boot_image_with_stretch**\ (\ image\: :ref:`Image<class_Image>`, color\: :ref:`Color<class_Color>`, stretch_mode\: :ref:`SplashStretchMode<enum_RenderingServer_SplashStretchMode>`, use_filter\: :ref:`bool<class_bool>` = true\ ) :ref:`🔗<class_RenderingServer_method_set_boot_image_with_stretch>`
 
-Sets a boot image. The ``color`` defines the background color. The value of ``stretch_mode`` indicates how the image will be stretched (see :ref:`SplashStretchMode<enum_RenderingServer_SplashStretchMode>` for possible values). If ``use_filter`` is ``true``, the image will be scaled with linear interpolation. If ``use_filter`` is ``false``, the image will be scaled with nearest-neighbor interpolation.
+Sets a boot image. ``color`` defines the background color. ``stretch_mode`` indicates how the image will be stretched. If ``use_filter`` is ``true``, the image will be scaled with linear interpolation. If ``use_filter`` is ``false``, the image will be scaled with nearest-neighbor interpolation.
 
 .. rst-class:: classref-item-separator
 
@@ -12877,7 +12877,11 @@ Sets the 3D resolution scaling mode. Bilinear scaling renders at different resol
 
 Scales the 3D render buffer based on the viewport size uses an image filter specified in :ref:`ViewportScaling3DMode<enum_RenderingServer_ViewportScaling3DMode>` to scale the output image to the full viewport size. Values lower than ``1.0`` can be used to speed up 3D rendering at the cost of quality (undersampling). Values greater than ``1.0`` are only valid for bilinear mode and can be used to improve 3D rendering quality at a high performance cost (supersampling). See also :ref:`ViewportMSAA<enum_RenderingServer_ViewportMSAA>` for multi-sample antialiasing, which is significantly cheaper but only smoothens the edges of polygons.
 
-When using FSR upscaling, AMD recommends exposing the following values as preset options to users "Ultra Quality: 0.77", "Quality: 0.67", "Balanced: 0.59", "Performance: 0.5" instead of exposing the entire scale.
+When using FSR upscaling, AMD recommends exposing the following values as preset options to users instead of exposing the entire scale:
+
+- FSR 1.0: "Ultra Quality: 0.77", "Quality: 0.67", "Balanced: 0.59", and "Performance: 0.5".
+
+- FSR 2.2: "Quality: 0.67", "Balanced: 0.59", "Performance: 0.5", and "Ultra Performance: 0.33".
 
 .. rst-class:: classref-item-separator
 

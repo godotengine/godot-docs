@@ -1432,7 +1432,33 @@ Returns the :ref:`EditorInterface<class_EditorInterface>` singleton instance.
 
 :ref:`PopupMenu<class_PopupMenu>` **get_export_as_menu**\ (\ ) :ref:`🔗<class_EditorPlugin_method_get_export_as_menu>`
 
-Returns the :ref:`PopupMenu<class_PopupMenu>` under **Scene > Export As...**.
+Returns the :ref:`PopupMenu<class_PopupMenu>` under **Scene > Export As...**. Add callbacks to your custom items by assigning a :ref:`Callable<class_Callable>` with :ref:`PopupMenu.set_item_metadata()<class_PopupMenu_method_set_item_metadata>`.
+
+
+.. tabs::
+
+ .. code-tab:: gdscript
+
+    @tool
+    extends EditorPlugin
+
+    var popup_item_id = -1
+
+    func _enter_tree() -> void:
+        # As per UX conventions, the name should end in an ellipsis ("...") if a file/folder selection
+        # dialog is shown after choosing the option.
+        var menu = get_export_as_menu()
+        menu.add_item("Custom Format Example...")
+        popup_item_id = menu.get_item_id(menu.item_count - 1)
+        menu.set_item_metadata(-1,
+                func():
+                    EditorInterface.get_editor_toaster().push_toast("Scene > Export As: Custom Format Example...")
+        )
+
+    func _exit_tree() -> void:
+        get_export_as_menu().remove_item(get_export_as_menu().get_item_index(popup_item_id))
+
+
 
 .. rst-class:: classref-item-separator
 

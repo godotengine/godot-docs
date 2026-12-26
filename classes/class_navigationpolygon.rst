@@ -211,7 +211,7 @@ enum **ParsedGeometryType**: :ref:`🔗<enum_NavigationPolygon_ParsedGeometryTyp
 
 :ref:`ParsedGeometryType<enum_NavigationPolygon_ParsedGeometryType>` **PARSED_GEOMETRY_MESH_INSTANCES** = ``0``
 
-Parses mesh instances as obstruction geometry. This includes :ref:`Polygon2D<class_Polygon2D>`, :ref:`MeshInstance2D<class_MeshInstance2D>`, :ref:`MultiMeshInstance2D<class_MultiMeshInstance2D>`, and :ref:`TileMap<class_TileMap>` nodes.
+Parses mesh instances as obstruction geometry. This includes :ref:`Polygon2D<class_Polygon2D>`, :ref:`MeshInstance2D<class_MeshInstance2D>`, :ref:`MultiMeshInstance2D<class_MultiMeshInstance2D>`, and :ref:`TileMapLayer<class_TileMapLayer>` nodes.
 
 Meshes are only parsed when they use a 2D vertices surface format.
 
@@ -221,7 +221,7 @@ Meshes are only parsed when they use a 2D vertices surface format.
 
 :ref:`ParsedGeometryType<enum_NavigationPolygon_ParsedGeometryType>` **PARSED_GEOMETRY_STATIC_COLLIDERS** = ``1``
 
-Parses :ref:`StaticBody2D<class_StaticBody2D>` and :ref:`TileMap<class_TileMap>` colliders as obstruction geometry. The collider should be in any of the layers specified by :ref:`parsed_collision_mask<class_NavigationPolygon_property_parsed_collision_mask>`.
+Parses :ref:`StaticBody2D<class_StaticBody2D>` and :ref:`TileMapLayer<class_TileMapLayer>` colliders as obstruction geometry. The collider should be in any of the layers specified by :ref:`parsed_collision_mask<class_NavigationPolygon_property_parsed_collision_mask>`.
 
 .. _class_NavigationPolygon_constant_PARSED_GEOMETRY_BOTH:
 

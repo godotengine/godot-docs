@@ -292,7 +292,7 @@ The progress value between ``0.0`` and ``1.0`` until the current frame transitio
 - |void| **set_offset**\ (\ value\: :ref:`Vector2<class_Vector2>`\ )
 - :ref:`Vector2<class_Vector2>` **get_offset**\ (\ )
 
-The texture's drawing offset.
+The texture's drawing offset, relative to this node (+Y is down).
 
 .. rst-class:: classref-item-separator
 

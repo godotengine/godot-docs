@@ -475,7 +475,7 @@ Returns a copy of the string with escaped characters replaced by their meanings.
 
 :ref:`String<class_String>` **capitalize**\ (\ ) |const| :ref:`🔗<class_String_method_capitalize>`
 
-Returns a copy of the string with changed appearance. Replaces underscores (\ ``_``) and hyphens (\ ``-``) with spaces, adds spaces before uppercase letters in the middle of a word, converts all letters to lowercase, then converts the first one and each one following a space to uppercase.
+Returns a copy of the string with the following changes: replaces underscores (\ ``_``) and hyphens (\ ``-``) with spaces, adds spaces before uppercase letters in the middle of a word, converts all letters to lowercase, then converts the first one and each one following a space to uppercase.
 
 
 .. tabs::
@@ -866,12 +866,12 @@ This is faster than :ref:`split()<class_String_method_split>`, if you only need 
 
 Returns the total number of slices when the string is split with the given ``delimiter`` (see :ref:`split()<class_String_method_split>`).
 
-Use :ref:`get_slice()<class_String_method_get_slice>` to extract a specific slice.
-
 ::
 
-    print("i/am/example/string".get_slice_count("/")) # Prints '4'.
-    print("i am example string".get_slice_count("/")) # Prints '1'.
+    print("i/am/example/hi".get_slice_count("/")) # Prints 4
+    print("i am example hi".get_slice_count("/")) # Prints 1
+
+Use :ref:`get_slice()<class_String_method_get_slice>` to extract a specific slice.
 
 .. rst-class:: classref-item-separator
 

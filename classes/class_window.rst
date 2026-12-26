@@ -451,6 +451,18 @@ Emitted when a go back request is sent (e.g. pressing the "Back" button on Andro
 
 ----
 
+.. _class_Window_signal_hinge_status_changed:
+
+.. rst-class:: classref-signal
+
+**hinge_status_changed**\ (\ status\: :ref:`int<class_int>`, angle\: :ref:`float<class_float>`\ ) :ref:`🔗<class_Window_signal_hinge_status_changed>`
+
+Emitted when the status or angle of the hinge has changed.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_Window_signal_mouse_entered:
 
 .. rst-class:: classref-signal
