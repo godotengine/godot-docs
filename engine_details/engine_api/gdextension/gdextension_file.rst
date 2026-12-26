@@ -35,6 +35,12 @@ Configuration section
 |                               |            | will indicate to the editor that the GDExtension native shared libraries are exported by the Android |
 |                               |            | plugin AAR binaries.                                                                                 |
 +-------------------------------+------------+------------------------------------------------------------------------------------------------------+
+| **include_tags**              | Array      | If empty, everything is included by default, otherwise only platform exports that match according    |
+|                               |            | to their feature tags are included. **Only supported in Godot 4.8 or later**                         |
++-------------------------------+------------+------------------------------------------------------------------------------------------------------+
+| **exclude_tags**              | Array      | If empty, nothing is excluded, otherwise only platform exports that match according to their         |
+|                               |            | feature tags are excluded. **Only supported in Godot 4.8 or later**                                  |
++-------------------------------+------------+------------------------------------------------------------------------------------------------------+
 
 Libraries section
 -----------------
