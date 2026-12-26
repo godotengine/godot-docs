@@ -225,6 +225,14 @@ The following is the list of supported operators and their precedence. All binar
 including the ``**`` operator. This means that ``2 ** 2 ** 3`` is equal to ``(2 ** 2) ** 3``. Use parentheses to explicitly specify precedence you need, for
 example ``2 ** (2 ** 3)``. The ternary ``if/else`` operator is right-associative.
 
+.. note::
+
+    A minus sign directly before a numeric literal is parsed as part of that literal whenever
+    it does not follow a value, for example at the start of an expression. As a result,
+    ``-3 ** 2`` is parsed like ``(-3) ** 2`` and evaluates to ``9``, while ``-x ** 2``
+    negates the exponentiation result and evaluates to ``-9``. Use parentheses when the
+    grouping is not obvious, such as ``-(3 ** 2)``.
+
 +---------------------------------------+-----------------------------------------------------------------------------+
 | **Operator**                          | **Description**                                                             |
 +=======================================+=============================================================================+
