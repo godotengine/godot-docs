@@ -79,7 +79,7 @@ Properties
    +-------------------------------------------------+---------------------------------------------------------------------------------+---------------------------------------------------------------------------+
    | :ref:`int<class_int>`                           | :ref:`columns<class_Tree_property_columns>`                                     | ``1``                                                                     |
    +-------------------------------------------------+---------------------------------------------------------------------------------+---------------------------------------------------------------------------+
-   | :ref:`int<class_int>`                           | :ref:`drop_mode_flags<class_Tree_property_drop_mode_flags>`                     | ``0``                                                                     |
+   | :ref:`int<class_int>`                           | :ref:`drop_mode_flags<class_Tree_property_drop_mode_flags>`                     |                                                                           |
    +-------------------------------------------------+---------------------------------------------------------------------------------+---------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`                         | :ref:`enable_drag_unfolding<class_Tree_property_enable_drag_unfolding>`         | ``true``                                                                  |
    +-------------------------------------------------+---------------------------------------------------------------------------------+---------------------------------------------------------------------------+
@@ -795,14 +795,14 @@ Prints an error and does not allow setting the columns during mouse selection.
 
 .. rst-class:: classref-property
 
-:ref:`int<class_int>` **drop_mode_flags** = ``0`` :ref:`🔗<class_Tree_property_drop_mode_flags>`
+:ref:`int<class_int>` **drop_mode_flags** :ref:`🔗<class_Tree_property_drop_mode_flags>`
 
 .. rst-class:: classref-property-setget
 
 - |void| **set_drop_mode_flags**\ (\ value\: :ref:`int<class_int>`\ )
 - :ref:`int<class_int>` **get_drop_mode_flags**\ (\ )
 
-The drop mode as an OR combination of flags. See :ref:`DropModeFlags<enum_Tree_DropModeFlags>` constants. Once dropping is done, reverts to :ref:`DROP_MODE_DISABLED<class_Tree_constant_DROP_MODE_DISABLED>`. Setting this during :ref:`Control._can_drop_data()<class_Control_private_method__can_drop_data>` is recommended.
+The drop mode as an OR combination of flags. See :ref:`DropModeFlags<enum_Tree_DropModeFlags>` constants. Once dropping is done, reverts to :ref:`DROP_MODE_DISABLED<class_Tree_constant_DROP_MODE_DISABLED>`. Setting this during :ref:`Control._can_drop_data()<class_Control_private_method__can_drop_data>` is the intended way of using it.
 
 This controls the drop sections, i.e. the decision and drawing of possible drop locations based on the mouse position.
 
@@ -940,7 +940,7 @@ If ``true``, enables vertical scrolling.
 - |void| **set_select_mode**\ (\ value\: :ref:`SelectMode<enum_Tree_SelectMode>`\ )
 - :ref:`SelectMode<enum_Tree_SelectMode>` **get_select_mode**\ (\ )
 
-Allows single or multiple selection. See the :ref:`SelectMode<enum_Tree_SelectMode>` constants.
+Allows single or multiple selection.
 
 .. rst-class:: classref-item-separator
 

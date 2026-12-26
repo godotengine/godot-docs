@@ -116,6 +116,8 @@ Properties
    +-----------------------------------------------------------------+-------------------------------------------------------------------------------------------------------+-----------------------+
    | :ref:`SubpixelPositioning<enum_TextServer_SubpixelPositioning>` | :ref:`subpixel_positioning<class_FontFile_property_subpixel_positioning>`                             | ``1``                 |
    +-----------------------------------------------------------------+-------------------------------------------------------------------------------------------------------+-----------------------+
+   | :ref:`bool<class_bool>`                                         | :ref:`use_missing_glyph<class_FontFile_property_use_missing_glyph>`                                   | ``false``             |
+   +-----------------------------------------------------------------+-------------------------------------------------------------------------------------------------------+-----------------------+
 
 .. rst-class:: classref-reftable-group
 
@@ -649,6 +651,23 @@ Font style name.
 - :ref:`SubpixelPositioning<enum_TextServer_SubpixelPositioning>` **get_subpixel_positioning**\ (\ )
 
 Font glyph subpixel positioning mode. Subpixel positioning provides shaper text and better kerning for smaller font sizes, at the cost of higher memory usage and lower font rasterization speed. Use :ref:`TextServer.SUBPIXEL_POSITIONING_AUTO<class_TextServer_constant_SUBPIXEL_POSITIONING_AUTO>` to automatically enable it based on the font size.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_FontFile_property_use_missing_glyph:
+
+.. rst-class:: classref-property
+
+:ref:`bool<class_bool>` **use_missing_glyph** = ``false`` :ref:`🔗<class_FontFile_property_use_missing_glyph>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_use_missing_glyph**\ (\ value\: :ref:`bool<class_bool>`\ )
+- :ref:`bool<class_bool>` **get_use_missing_glyph**\ (\ )
+
+If set to ``true``, font uses a built-in ``.notdef`` glyph to substitute missing glyphs, otherwise a hex code box is used.
 
 .. rst-class:: classref-section-separator
 

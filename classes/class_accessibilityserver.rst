@@ -580,9 +580,9 @@ Region/landmark element. Screen readers can navigate between regions using landm
 
 :ref:`AccessibilityRole<enum_AccessibilityServer_AccessibilityRole>` **ROLE_TEXT_RUN** = ``47``
 
-Unifor text run.
+Uniform text run.
 
-Note: This role is used for internal text elements, and should not be assigned to nodes.
+\ **Note:** This role is used for internal text elements, and should not be assigned to nodes.
 
 .. rst-class:: classref-item-separator
 
@@ -1151,7 +1151,7 @@ Returns ``true`` if ``id`` is a valid accessibility element.
 
 :ref:`bool<class_bool>` **is_supported**\ (\ ) |const| :ref:`🔗<class_AccessibilityServer_method_is_supported>`
 
-Returns ``true`` if screen reader is support by this implementation.
+Returns ``true`` if screen readers are supported.
 
 .. rst-class:: classref-item-separator
 

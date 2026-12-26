@@ -171,7 +171,7 @@ High-pass filter, in Hz. Frequencies higher than this value will not be affected
 - |void| **set_mode**\ (\ value\: :ref:`Mode<enum_AudioEffectDistortion_Mode>`\ )
 - :ref:`Mode<enum_AudioEffectDistortion_Mode>` **get_mode**\ (\ )
 
-Distortion type. Changes the nonlinear function used to distort the waveform. See :ref:`Mode<enum_AudioEffectDistortion_Mode>`.
+Distortion type. Changes the nonlinear function used to distort the waveform.
 
 .. rst-class:: classref-item-separator
 

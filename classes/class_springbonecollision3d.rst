@@ -67,6 +67,45 @@ Methods
 
 .. rst-class:: classref-descriptions-group
 
+Enumerations
+------------
+
+.. _enum_SpringBoneCollision3D_CollideMode:
+
+.. rst-class:: classref-enumeration
+
+enum **CollideMode**: :ref:`🔗<enum_SpringBoneCollision3D_CollideMode>`
+
+.. _class_SpringBoneCollision3D_constant_COLLIDE_MODE_JOINT:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`CollideMode<enum_SpringBoneCollision3D_CollideMode>` **COLLIDE_MODE_JOINT** = ``0``
+
+Collision is only with spheres around the joints.
+
+.. _class_SpringBoneCollision3D_constant_COLLIDE_MODE_INSIDE:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`CollideMode<enum_SpringBoneCollision3D_CollideMode>` **COLLIDE_MODE_INSIDE** = ``1``
+
+Collision acts to trap the spheres around the joints within the collision.
+
+.. _class_SpringBoneCollision3D_constant_COLLIDE_MODE_CHAIN:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`CollideMode<enum_SpringBoneCollision3D_CollideMode>` **COLLIDE_MODE_CHAIN** = ``2``
+
+Collision is against the joint spheres and the tapered cones between them.
+
+.. rst-class:: classref-section-separator
+
+----
+
+.. rst-class:: classref-descriptions-group
+
 Property Descriptions
 ---------------------
 

@@ -21,6 +21,8 @@ Description
 
 **EngineDebugger** handles the communication between the editor and the running game. It is active in the running game. Messages can be sent/received through it. It also manages the profilers.
 
+\ **Note:** Using this class outside of debug or editor builds is deprecated.
+
 .. rst-class:: classref-reftable-group
 
 Methods

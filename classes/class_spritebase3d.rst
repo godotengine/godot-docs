@@ -460,9 +460,7 @@ If ``true``, depth testing is disabled and the object will be drawn in render or
 - |void| **set_offset**\ (\ value\: :ref:`Vector2<class_Vector2>`\ )
 - :ref:`Vector2<class_Vector2>` **get_offset**\ (\ )
 
-The texture's drawing offset.
-
-\ **Note:** When you increase :ref:`offset<class_SpriteBase3D_property_offset>`.y in Sprite3D, the sprite moves upward in world space (i.e., +Y is up).
+The texture's drawing offset, relative to this node (+Y is up).
 
 .. rst-class:: classref-item-separator
 

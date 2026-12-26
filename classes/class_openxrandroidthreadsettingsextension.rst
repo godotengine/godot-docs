@@ -97,9 +97,9 @@ Method Descriptions
 
 Sets the thread type of the given thread, so that the XR runtime can adjust its scheduling priority accordingly.
 
-\ ``thread_id`` refers to the OS thread id (ie from ``gettid()``). When ``thread_id`` is ``0``, it will set the thread type of the current thread.
+\ ``thread_id`` refers to the OS thread ID (i.e., from ``gettid()``). If ``thread_id`` is ``0``, it will set the thread type of the current thread.
 
-\ **NOTE:** The id returned by :ref:`Thread.get_id()<class_Thread_method_get_id>` is incompatible with ``thread_id``.
+\ **Note:** The ID returned by :ref:`Thread.get_id()<class_Thread_method_get_id>` is incompatible with ``thread_id``.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`
