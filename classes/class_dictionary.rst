@@ -936,9 +936,9 @@ Sorts the dictionary in ascending order, by key. The final order is dependent on
 
  .. code-tab:: gdscript
 
-    var numbers = { "c": 2, "a": 0, "b": 1 }
-    numbers.sort()
-    print(numbers) # Prints { "a": 0, "b": 1, "c": 2 }
+    var dictionary: Dictionary[String, int] = { "b": 5, "a": 6, "c": 12 }
+    dictionary.sort()
+    print(dictionary) # Prints { "a": 6, "b": 5, "c": 12 }
 
 
 
