@@ -61,9 +61,9 @@ Spatial Shader.
   **Convert to ShaderMaterial**. You can also do so by right-clicking on any
   property holding a reference to the material in the inspector.
 
-Click beside "Shader" and select "New Shader". Finally, click on the shader
-you just created and the shader editor will open. You are now ready to begin writing
-your first shader.
+Click beside "Shader" and select "New Shader". Next to *Path* give the shader a name. You can also select which folder the shader should live in, but for now giving it a name is enough. Hit Create and the shader file is added to your project and displayed where the sphere was.
+
+Click on the shader to open shader editor. You are now ready to begin writing your first shader.
 
 Your first CanvasItem shader
 ----------------------------
