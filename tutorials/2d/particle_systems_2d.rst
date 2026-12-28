@@ -246,7 +246,7 @@ Visibility Rect
 
 The visibility rectangle controls the visibility of the particles on screen. If this rectangle is outside of the viewport, the engine will not render the particles on screen.
 
-The rectangle's :Inspector:`X` and :inspector:`Y` properties control the
+The rectangle's :inspector:`X` and :inspector:`Y` properties control the
 position of the upper-left corner of the rectangle, relative to the particle
 emitter. The :inspector:`W` and :inspector:`H` properties control its Width and
 Height respectively.
