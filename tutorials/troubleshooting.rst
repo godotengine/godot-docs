@@ -138,7 +138,7 @@ To disable this overlay, press :kbd:`Alt + Z` (default shortcut for the NVIDIA o
 and disable **Settings > HUD Layout > Status Indicator** in the NVIDIA overlay.
 
 Alternatively, you can install the `new NVIDIA app
-<https://www.nvidia.com/en-us/software/nvidia-app/>` which replaces GeForce
+<https://www.nvidia.com/en-us/software/nvidia-app/>`__ which replaces GeForce
 Experience and does not suffer from this issue. Unlike GeForce Experience, the
 NVIDIA app draws the replay indicator in the corner of the screen as opposed to
 the corner of each window.
