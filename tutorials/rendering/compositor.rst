@@ -283,7 +283,7 @@ code was changed.
             return pipeline.is_valid()
 
         # Apply template.
-        new_shader_code = _templateShader.replace("#COMPUTE_CODE", new_shader_code);
+        new_shader_code = template_shader.replace("#COMPUTE_CODE", new_shader_code);
 
         # Out with the old.
         if shader.is_valid():
