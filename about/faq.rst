@@ -430,7 +430,7 @@ compile the engine from sources, or how to build the documentation. You also nee
 get familiar with Git, a version control system that Godot developers use.
 
 We explain how to work with the engine source, how to edit the documentation, and
-what other ways to contribute are there in our `documentation for contributors <https://contributing.godotengine.org/en/latest/index.html>`__.
+what other ways there are to contribute in our `documentation for contributors <https://contributing.godotengine.org/en/latest/index.html>`__.
 
 I have a great idea for Godot. How can I share it?
 --------------------------------------------------
