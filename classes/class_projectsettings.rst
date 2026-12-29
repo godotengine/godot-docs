@@ -217,6 +217,8 @@ Properties
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
    | :ref:`int<class_int>`               | :ref:`debug/gdscript/warnings/get_node_default_without_onready<class_ProjectSettings_property_debug/gdscript/warnings/get_node_default_without_onready>`                                                   | ``2``                                                                                            |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+   | :ref:`int<class_int>`               | :ref:`debug/gdscript/warnings/implicit_conversion_causes_copy<class_ProjectSettings_property_debug/gdscript/warnings/implicit_conversion_causes_copy>`                                                     | ``1``                                                                                            |
+   +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
    | :ref:`int<class_int>`               | :ref:`debug/gdscript/warnings/incompatible_ternary<class_ProjectSettings_property_debug/gdscript/warnings/incompatible_ternary>`                                                                           | ``1``                                                                                            |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
    | :ref:`int<class_int>`               | :ref:`debug/gdscript/warnings/inference_on_variant<class_ProjectSettings_property_debug/gdscript/warnings/inference_on_variant>`                                                                           | ``2``                                                                                            |
@@ -248,6 +250,8 @@ Properties
    | :ref:`bool<class_bool>`             | :ref:`debug/gdscript/warnings/renamed_in_godot_4_hint<class_ProjectSettings_property_debug/gdscript/warnings/renamed_in_godot_4_hint>`                                                                     | ``true``                                                                                         |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
    | :ref:`int<class_int>`               | :ref:`debug/gdscript/warnings/return_value_discarded<class_ProjectSettings_property_debug/gdscript/warnings/return_value_discarded>`                                                                       | ``0``                                                                                            |
+   +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+   | :ref:`int<class_int>`               | :ref:`debug/gdscript/warnings/rpc_not_on_node<class_ProjectSettings_property_debug/gdscript/warnings/rpc_not_on_node>`                                                                                     | ``2``                                                                                            |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
    | :ref:`int<class_int>`               | :ref:`debug/gdscript/warnings/shadowed_global_identifier<class_ProjectSettings_property_debug/gdscript/warnings/shadowed_global_identifier>`                                                               | ``1``                                                                                            |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
@@ -1737,7 +1741,7 @@ Properties
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
    | :ref:`float<class_float>`           | :ref:`rendering/mesh_lod/lod_change/threshold_pixels<class_ProjectSettings_property_rendering/mesh_lod/lod_change/threshold_pixels>`                                                                       | ``1.0``                                                                                          |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
-   | :ref:`int<class_int>`               | :ref:`rendering/occlusion_culling/bvh_build_quality<class_ProjectSettings_property_rendering/occlusion_culling/bvh_build_quality>`                                                                         | ``2``                                                                                            |
+   | :ref:`int<class_int>`               | :ref:`rendering/occlusion_culling/bvh_build_quality<class_ProjectSettings_property_rendering/occlusion_culling/bvh_build_quality>`                                                                         | ``1``                                                                                            |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`             | :ref:`rendering/occlusion_culling/jitter_projection<class_ProjectSettings_property_rendering/occlusion_culling/jitter_projection>`                                                                         | ``true``                                                                                         |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
@@ -1900,6 +1904,10 @@ Properties
    | :ref:`float<class_float>`           | :ref:`threading/worker_pool/low_priority_thread_ratio<class_ProjectSettings_property_threading/worker_pool/low_priority_thread_ratio>`                                                                     | ``0.3``                                                                                          |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
    | :ref:`int<class_int>`               | :ref:`threading/worker_pool/max_threads<class_ProjectSettings_property_threading/worker_pool/max_threads>`                                                                                                 | ``-1``                                                                                           |
+   +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+   | :ref:`String<class_String>`         | :ref:`xr/openxr/application_name<class_ProjectSettings_property_xr/openxr/application_name>`                                                                                                               | ``""``                                                                                           |
+   +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+   | :ref:`int<class_int>`               | :ref:`xr/openxr/application_version<class_ProjectSettings_property_xr/openxr/application_version>`                                                                                                         | ``1``                                                                                            |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`             | :ref:`xr/openxr/binding_modifiers/analog_threshold<class_ProjectSettings_property_xr/openxr/binding_modifiers/analog_threshold>`                                                                           | ``false``                                                                                        |
    +-------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
@@ -3208,6 +3216,18 @@ When set to **Warn** or **Error**, produces a warning or an error respectively w
 
 ----
 
+.. _class_ProjectSettings_property_debug/gdscript/warnings/implicit_conversion_causes_copy:
+
+.. rst-class:: classref-property
+
+:ref:`int<class_int>` **debug/gdscript/warnings/implicit_conversion_causes_copy** = ``1`` :ref:`🔗<class_ProjectSettings_property_debug/gdscript/warnings/implicit_conversion_causes_copy>`
+
+When set to ``warn`` or ``error``, produces a warning or an error respectively when an implicit type conversion causes a copy. This can produce confusing results when pass-by-reference semantics are expected.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_ProjectSettings_property_debug/gdscript/warnings/incompatible_ternary:
 
 .. rst-class:: classref-property
@@ -3397,6 +3417,18 @@ When enabled, using a property, enum, or function that was renamed since Godot 3
 :ref:`int<class_int>` **debug/gdscript/warnings/return_value_discarded** = ``0`` :ref:`🔗<class_ProjectSettings_property_debug/gdscript/warnings/return_value_discarded>`
 
 When set to **Warn** or **Error**, produces a warning or an error respectively when calling a function without using its return value (by assigning it to a variable or using it as a function argument). These return values are sometimes used to indicate possible errors using the :ref:`Error<enum_@GlobalScope_Error>` enum.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_ProjectSettings_property_debug/gdscript/warnings/rpc_not_on_node:
+
+.. rst-class:: classref-property
+
+:ref:`int<class_int>` **debug/gdscript/warnings/rpc_not_on_node** = ``2`` :ref:`🔗<class_ProjectSettings_property_debug/gdscript/warnings/rpc_not_on_node>`
+
+When set to **Warn** or **Error**, produces a warning or an error respectively when adding the ``@rpc`` annotation to a function belonging to a class that does not inherit from :ref:`Node<class_Node>`.
 
 .. rst-class:: classref-item-separator
 
@@ -5734,11 +5766,11 @@ The minimum distance the mouse cursor must move while pressed before a drag oper
 
 Determines whether a :ref:`Control<class_Control>` should visually indicate focus when that focus is gained using a mouse or touch input.
 
-- **Never** (\ ``0``) show the focused state for mouse/touch input.
+- **Never** (\ ``0``): Do not show the focused state for mouse/touch input.
 
-- **Text Input Controls** (\ ``1``) show the focused state even if that focus was gained via mouse/touch input (similar to browser behavior).
+- **Text Input Controls** (\ ``1``): Show the focused state even if that focus was gained via mouse/touch input (similar to browser behavior).
 
-- **Always** (\ ``2``) show the focused state, even if that focus was gained via mouse/touch input.
+- **Always** (\ ``2``): Show the focused state, even if that focus was gained via mouse/touch input.
 
 .. rst-class:: classref-item-separator
 
@@ -11958,8 +11990,6 @@ If ``true``, performs a previous depth pass before rendering 3D materials. This 
 
 :ref:`int<class_int>` **rendering/driver/threads/thread_model** = ``1`` :ref:`🔗<class_ProjectSettings_property_rendering/driver/threads/thread_model>`
 
-**Experimental:** This setting has several known bugs which can lead to crashing, especially when using particles or resizing the window. Not recommended for use in production at this stage.
-
 The thread model to use for rendering. Rendering on a thread may improve performance, but synchronizing to the main thread can cause a bit more jitter.
 
 .. rst-class:: classref-item-separator
@@ -13170,9 +13200,9 @@ The automatic LOD bias to use for meshes rendered within the :ref:`ReflectionPro
 
 .. rst-class:: classref-property
 
-:ref:`int<class_int>` **rendering/occlusion_culling/bvh_build_quality** = ``2`` :ref:`🔗<class_ProjectSettings_property_rendering/occlusion_culling/bvh_build_quality>`
+:ref:`int<class_int>` **rendering/occlusion_culling/bvh_build_quality** = ``1`` :ref:`🔗<class_ProjectSettings_property_rendering/occlusion_culling/bvh_build_quality>`
 
-The `Bounding Volume Hierarchy <https://en.wikipedia.org/wiki/Bounding_volume_hierarchy>`__ quality to use when rendering the occlusion culling buffer. Higher values will result in more accurate occlusion culling, at the cost of higher CPU usage. See also :ref:`rendering/occlusion_culling/occlusion_rays_per_thread<class_ProjectSettings_property_rendering/occlusion_culling/occlusion_rays_per_thread>`.
+The `Bounding Volume Hierarchy <https://en.wikipedia.org/wiki/Bounding_volume_hierarchy>`__ quality to use when updating the acceleration structures on occluder changes. See also :ref:`rendering/occlusion_culling/occlusion_rays_per_thread<class_ProjectSettings_property_rendering/occlusion_culling/occlusion_rays_per_thread>`.
 
 \ **Note:** This property is only read when the project starts. To adjust the BVH build quality at runtime, use :ref:`RenderingServer.viewport_set_occlusion_culling_build_quality()<class_RenderingServer_method_viewport_set_occlusion_culling_build_quality>`.
 
@@ -14328,6 +14358,32 @@ The ratio of :ref:`WorkerThreadPool<class_WorkerThreadPool>`'s threads that will
 :ref:`int<class_int>` **threading/worker_pool/max_threads** = ``-1`` :ref:`🔗<class_ProjectSettings_property_threading/worker_pool/max_threads>`
 
 Maximum number of threads to be used by :ref:`WorkerThreadPool<class_WorkerThreadPool>`. On Web, a value of ``-1`` means ``1``. On other platforms, it means all *logical* CPU cores available (see :ref:`OS.get_processor_count()<class_OS_method_get_processor_count>`).
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_ProjectSettings_property_xr/openxr/application_name:
+
+.. rst-class:: classref-property
+
+:ref:`String<class_String>` **xr/openxr/application_name** = ``""`` :ref:`🔗<class_ProjectSettings_property_xr/openxr/application_name>`
+
+The application name registered with OpenXR. If empty, :ref:`application/config/name<class_ProjectSettings_property_application/config/name>` will be used.
+
+This is used by some OpenXR runtimes (for example, SteamVR) to associate settings with your application. Keeping it consistent after changing your application name ensures that users don't lose their settings.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_ProjectSettings_property_xr/openxr/application_version:
+
+.. rst-class:: classref-property
+
+:ref:`int<class_int>` **xr/openxr/application_version** = ``1`` :ref:`🔗<class_ProjectSettings_property_xr/openxr/application_version>`
+
+The application version registered with OpenXR.
 
 .. rst-class:: classref-item-separator
 

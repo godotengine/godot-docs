@@ -198,6 +198,8 @@ Methods
    +-------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | |void|                                                                  | :ref:`clipboard_set<class_DisplayServer_method_clipboard_set>`\ (\ clipboard\: :ref:`String<class_String>`\ )                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
    +-------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | |void|                                                                  | :ref:`clipboard_set_image<class_DisplayServer_method_clipboard_set_image>`\ (\ image\: :ref:`Image<class_Image>`\ )                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+   +-------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | |void|                                                                  | :ref:`clipboard_set_primary<class_DisplayServer_method_clipboard_set_primary>`\ (\ clipboard_primary\: :ref:`String<class_String>`\ )                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
    +-------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`                                                 | :ref:`color_picker<class_DisplayServer_method_color_picker>`\ (\ callback\: :ref:`Callable<class_Callable>`\ )                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -403,6 +405,10 @@ Methods
    | |void|                                                                  | :ref:`register_additional_output<class_DisplayServer_method_register_additional_output>`\ (\ object\: :ref:`Object<class_Object>`\ )                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
    +-------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`int<class_int>`                                                   | :ref:`screen_get_dpi<class_DisplayServer_method_screen_get_dpi>`\ (\ screen\: :ref:`int<class_int>` = -1\ ) |const|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+   +-------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>`                                               | :ref:`screen_get_hinge_angle<class_DisplayServer_method_screen_get_hinge_angle>`\ (\ screen\: :ref:`int<class_int>` = -1\ ) |const|                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+   +-------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`ScreenHingeStatus<enum_DisplayServer_ScreenHingeStatus>`          | :ref:`screen_get_hinge_state<class_DisplayServer_method_screen_get_hinge_state>`\ (\ screen\: :ref:`int<class_int>` = -1\ ) |const|                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
    +-------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`Image<class_Image>`                                               | :ref:`screen_get_image<class_DisplayServer_method_screen_get_image>`\ (\ screen\: :ref:`int<class_int>` = -1\ ) |const|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
    +-------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -913,7 +919,7 @@ Display server supports native color picker. **Linux (X11/Wayland)**
 
 :ref:`Feature<enum_DisplayServer_Feature>` **FEATURE_SELF_FITTING_WINDOWS** = ``33``
 
-Display server automatically fits popups according to the screen boundaries. Window nodes should not attempt to do that themselves.
+Display server automatically fits popups according to the screen boundaries. :ref:`Window<class_Window>` nodes should not attempt to do that themselves.
 
 .. _class_DisplayServer_constant_FEATURE_ACCESSIBILITY_SCREEN_READER:
 
@@ -1435,9 +1441,9 @@ Region/landmark element. Screen readers can navigate between regions using landm
 
 **Deprecated:** Use :ref:`AccessibilityServer<class_AccessibilityServer>` instead.
 
-Unifor text run.
+Uniform text run.
 
-Note: This role is used for internal text elements, and should not be assigned to nodes.
+\ **Note:** This role is used for internal text elements, and should not be assigned to nodes.
 
 .. rst-class:: classref-item-separator
 
@@ -2114,6 +2120,48 @@ Automatic portrait orientation (default or reverse depending on sensor).
 :ref:`ScreenOrientation<enum_DisplayServer_ScreenOrientation>` **SCREEN_SENSOR** = ``6``
 
 Automatic landscape or portrait orientation (default or reverse depending on sensor).
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _enum_DisplayServer_ScreenHingeStatus:
+
+.. rst-class:: classref-enumeration
+
+enum **ScreenHingeStatus**: :ref:`🔗<enum_DisplayServer_ScreenHingeStatus>`
+
+.. _class_DisplayServer_constant_SCREEN_HINGE_STATUS_CLOSED:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`ScreenHingeStatus<enum_DisplayServer_ScreenHingeStatus>` **SCREEN_HINGE_STATUS_CLOSED** = ``0``
+
+The hinge is closed.
+
+.. _class_DisplayServer_constant_SCREEN_HINGE_STATUS_FULLY_OPEN:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`ScreenHingeStatus<enum_DisplayServer_ScreenHingeStatus>` **SCREEN_HINGE_STATUS_FULLY_OPEN** = ``1``
+
+The hinge is fully open.
+
+.. _class_DisplayServer_constant_SCREEN_HINGE_STATUS_PARTIALLY_OPEN:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`ScreenHingeStatus<enum_DisplayServer_ScreenHingeStatus>` **SCREEN_HINGE_STATUS_PARTIALLY_OPEN** = ``2``
+
+The hinge is partially open.
+
+.. _class_DisplayServer_constant_SCREEN_HINGE_STATUS_UNKNOWN:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`ScreenHingeStatus<enum_DisplayServer_ScreenHingeStatus>` **SCREEN_HINGE_STATUS_UNKNOWN** = ``3``
+
+The status of the hinge is unknown, or device has no hinge.
 
 .. rst-class:: classref-item-separator
 
@@ -2816,6 +2864,16 @@ Sent when the window has been forcibly closed by the display server. The window 
 Sent when the output max linear value returned by :ref:`Window.get_output_max_linear_value()<class_Window_method_get_output_max_linear_value>` has changed.
 
 This occurs when HDR output is enabled or disabled and when any HDR output luminance values of the window have changed, such as when the player adjusts their screen brightness setting or moves the window to a different screen.
+
+.. _class_DisplayServer_constant_WINDOW_EVENT_HINGE_STATUS_CHANGED:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`WindowEvent<enum_DisplayServer_WindowEvent>` **WINDOW_EVENT_HINGE_STATUS_CHANGED** = ``10``
+
+Sent when the status or angle of the hinge has changed.
+
+\ **Note:** This flag is implemented only on iOS.
 
 .. rst-class:: classref-item-separator
 
@@ -4412,6 +4470,18 @@ Returns ``true`` if there is an image content on the user's clipboard.
 |void| **clipboard_set**\ (\ clipboard\: :ref:`String<class_String>`\ ) :ref:`🔗<class_DisplayServer_method_clipboard_set>`
 
 Sets the user's clipboard content to the given string.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_DisplayServer_method_clipboard_set_image:
+
+.. rst-class:: classref-method
+
+|void| **clipboard_set_image**\ (\ image\: :ref:`Image<class_Image>`\ ) :ref:`🔗<class_DisplayServer_method_clipboard_set_image>`
+
+Sets the user's clipboard content to the given image.
 
 .. rst-class:: classref-item-separator
 
@@ -6199,6 +6269,34 @@ Returns the dots per inch density of the specified screen. Returns platform spec
 
 ----
 
+.. _class_DisplayServer_method_screen_get_hinge_angle:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **screen_get_hinge_angle**\ (\ screen\: :ref:`int<class_int>` = -1\ ) |const| :ref:`🔗<class_DisplayServer_method_screen_get_hinge_angle>`
+
+Returns the angle of the hinge on the ``screen``, in radians. Returns ``0.0`` if ``screen`` is invalid or device has no hinge.
+
+\ **Note:** This method is only implemented on iOS.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_DisplayServer_method_screen_get_hinge_state:
+
+.. rst-class:: classref-method
+
+:ref:`ScreenHingeStatus<enum_DisplayServer_ScreenHingeStatus>` **screen_get_hinge_state**\ (\ screen\: :ref:`int<class_int>` = -1\ ) |const| :ref:`🔗<class_DisplayServer_method_screen_get_hinge_state>`
+
+Returns the status of the hinge on the ``screen``. Returns :ref:`SCREEN_HINGE_STATUS_UNKNOWN<class_DisplayServer_constant_SCREEN_HINGE_STATUS_UNKNOWN>` if ``screen`` is invalid or device has no hinge.
+
+\ **Note:** This method is only implemented on iOS.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_DisplayServer_method_screen_get_image:
 
 .. rst-class:: classref-method
@@ -7632,7 +7730,7 @@ Sets the size of the given window to ``size`` (in pixels). See also :ref:`window
 
 |void| **window_set_taskbar_progress_state**\ (\ state\: :ref:`ProgressState<enum_DisplayServer_ProgressState>`, window_id\: :ref:`int<class_int>` = 0\ ) :ref:`🔗<class_DisplayServer_method_window_set_taskbar_progress_state>`
 
-Sets the type and state of the progress bar on the taskbar/dock icon of the window specified by ``window_id``. See :ref:`ProgressState<enum_DisplayServer_ProgressState>` for possible values and how each mode behaves.
+Sets the type and state of the progress bar on the taskbar/dock icon of the window specified by ``window_id``.
 
 \ **Note:** This method is implemented only on Windows and macOS.
 

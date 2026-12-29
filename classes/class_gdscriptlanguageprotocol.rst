@@ -68,7 +68,7 @@ Method Descriptions
 
 :ref:`GDScriptTextDocument<class_GDScriptTextDocument>` **get_text_document**\ (\ ) :ref:`🔗<class_GDScriptLanguageProtocol_method_get_text_document>`
 
-**Deprecated:** :ref:`GDScriptTextDocument<class_GDScriptTextDocument>` is deprecated.
+**Deprecated:** This method may be changed or removed in future versions.
 
 Returns the language server's :ref:`GDScriptTextDocument<class_GDScriptTextDocument>` instance.
 

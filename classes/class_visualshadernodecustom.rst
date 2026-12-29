@@ -385,7 +385,7 @@ Defining this method is **optional**. If not overridden, no return icon is shown
 
 :ref:`bool<class_bool>` **_is_available**\ (\ mode\: :ref:`Mode<enum_Shader_Mode>`, type\: :ref:`Type<enum_VisualShader_Type>`\ ) |virtual| |const| :ref:`🔗<class_VisualShaderNodeCustom_private_method__is_available>`
 
-Override this method to prevent the node to be visible in the member dialog for the certain ``mode`` and/or ``type``.
+Override this method to return ``true`` if the node should be visible in the member dialog for the given ``mode`` and/or ``type``.
 
 Defining this method is **optional**. If not overridden, it's ``true``.
 

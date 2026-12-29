@@ -12,7 +12,7 @@ OpenXRStructureBase
 
 **Inherits:** :ref:`RefCounted<class_RefCounted>` **<** :ref:`Object<class_Object>`
 
-**Inherited By:** :ref:`OpenXRSpatialContextPersistenceConfig<class_OpenXRSpatialContextPersistenceConfig>`
+**Inherited By:** :ref:`OpenXRSpatialContextPersistenceConfig<class_OpenXRSpatialContextPersistenceConfig>`, :ref:`OpenXRSpatialFilterArchetype<class_OpenXRSpatialFilterArchetype>`
 
 Object for storing OpenXR structure data.
 
@@ -43,13 +43,15 @@ Methods
 .. table::
    :widths: auto
 
-   +-----------------------+------------------------------------------------------------------------------------------------------------------------+
-   | :ref:`int<class_int>` | :ref:`_get_header<class_OpenXRStructureBase_private_method__get_header>`\ (\ next\: :ref:`int<class_int>`\ ) |virtual| |
-   +-----------------------+------------------------------------------------------------------------------------------------------------------------+
-   | :ref:`int<class_int>` | :ref:`get_header<class_OpenXRStructureBase_method_get_header>`\ (\ next\: :ref:`int<class_int>`\ )                     |
-   +-----------------------+------------------------------------------------------------------------------------------------------------------------+
-   | :ref:`int<class_int>` | :ref:`get_structure_type<class_OpenXRStructureBase_method_get_structure_type>`\ (\ )                                   |
-   +-----------------------+------------------------------------------------------------------------------------------------------------------------+
+   +-------------------------+------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`int<class_int>`   | :ref:`_get_header<class_OpenXRStructureBase_private_method__get_header>`\ (\ next\: :ref:`int<class_int>`\ ) |virtual|       |
+   +-------------------------+------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`int<class_int>`   | :ref:`get_header<class_OpenXRStructureBase_method_get_header>`\ (\ next\: :ref:`int<class_int>`\ )                           |
+   +-------------------------+------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`int<class_int>`   | :ref:`get_structure_type<class_OpenXRStructureBase_method_get_structure_type>`\ (\ )                                         |
+   +-------------------------+------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`bool<class_bool>` | :ref:`has_structure_type<class_OpenXRStructureBase_method_has_structure_type>`\ (\ structure_type\: :ref:`int<class_int>`\ ) |
+   +-------------------------+------------------------------------------------------------------------------------------------------------------------------+
 
 .. rst-class:: classref-section-separator
 
@@ -115,6 +117,18 @@ Returns the structure pointer (any OpenXR structure that has an ``XrStructureTyp
 :ref:`int<class_int>` **get_structure_type**\ (\ ) :ref:`🔗<class_OpenXRStructureBase_method_get_structure_type>`
 
 Returns the structure type (OpenXR ``XrStructureType``) used for this structure.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_OpenXRStructureBase_method_has_structure_type:
+
+.. rst-class:: classref-method
+
+:ref:`bool<class_bool>` **has_structure_type**\ (\ structure_type\: :ref:`int<class_int>`\ ) :ref:`🔗<class_OpenXRStructureBase_method_has_structure_type>`
+
+Returns ``true`` if this, or any of the structures added to our next chain, is of this structure type.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`

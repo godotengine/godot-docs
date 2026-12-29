@@ -12,16 +12,16 @@ ResourceImporterWAV
 
 **Inherits:** :ref:`ResourceImporter<class_ResourceImporter>` **<** :ref:`RefCounted<class_RefCounted>` **<** :ref:`Object<class_Object>`
 
-Imports a WAV audio file for playback.
+Imports a WAV or AIFF audio file for playback.
 
 .. rst-class:: classref-introduction-group
 
 Description
 -----------
 
-WAV is an uncompressed format, which can provide higher quality compared to Ogg Vorbis and MP3. It also has the lowest CPU cost to decode. This means high numbers of WAV sounds can be played at the same time, even on low-end devices.
+WAV and AIFF are uncompressed formats, which can provide higher quality compared to Ogg Vorbis and MP3. They also have the lowest CPU cost to decode. This means high numbers of WAV and AIFF sounds can be played at the same time, even on low-end devices.
 
-By default, Godot imports WAV files using the lossy Quite OK Audio compression. You may change this by setting the :ref:`compress/mode<class_ResourceImporterWAV_property_compress/mode>` property.
+By default, Godot imports WAV and AIFF files using the lossy Quite OK Audio compression. You may change this by setting the :ref:`compress/mode<class_ResourceImporterWAV_property_compress/mode>` property.
 
 .. rst-class:: classref-introduction-group
 
@@ -119,7 +119,7 @@ The end loop point to use when :ref:`edit/loop_mode<class_ResourceImporterWAV_pr
 
 Controls how audio should loop.
 
-- **Detect From WAV:** Uses loop information from the WAV metadata.
+- **Detect From WAV:** Uses loop information from the WAV metadata. Not supported for AIFF files.
 
 - **Disabled:** Don't loop audio, even if the metadata indicates the file playback should loop.
 

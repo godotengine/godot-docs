@@ -114,7 +114,7 @@ Property Descriptions
 - |void| **set_instance_index**\ (\ value\: :ref:`int<class_int>`\ )
 - :ref:`int<class_int>` **get_instance_index**\ (\ )
 
-The index within 0-15 range, which is used to avoid clashes when shader used on multiple materials.
+The index used to avoid clashes when the shader is used on multiple materials, ranging from ``0`` to ``15``.
 
 .. rst-class:: classref-item-separator
 

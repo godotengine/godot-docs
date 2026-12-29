@@ -90,6 +90,22 @@ Plane represents a ceiling.
 
 Plane represents the surface of a table.
 
+.. _class_OpenXRSpatialComponentPlaneSemanticLabelList_constant_PLANE_SEMANTIC_LABEL_DOOR:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`PlaneSemanticLabel<enum_OpenXRSpatialComponentPlaneSemanticLabelList_PlaneSemanticLabel>` **PLANE_SEMANTIC_LABEL_DOOR** = ``6``
+
+Plane represents a door.
+
+.. _class_OpenXRSpatialComponentPlaneSemanticLabelList_constant_PLANE_SEMANTIC_LABEL_WINDOW:
+
+.. rst-class:: classref-enumeration-constant
+
+:ref:`PlaneSemanticLabel<enum_OpenXRSpatialComponentPlaneSemanticLabelList_PlaneSemanticLabel>` **PLANE_SEMANTIC_LABEL_WINDOW** = ``7``
+
+Plane represents a window.
+
 .. rst-class:: classref-section-separator
 
 ----

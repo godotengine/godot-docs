@@ -934,6 +934,7 @@ Other objects
     class_openxrspatialcontextpersistenceconfig
     class_openxrspatialentityextension
     class_openxrspatialentitytracker
+    class_openxrspatialfilterarchetype
     class_openxrspatialmarkertrackingcapability
     class_openxrspatialplanetrackingcapability
     class_openxrspatialqueryresultdata

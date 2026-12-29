@@ -404,6 +404,8 @@ Adds an :ref:`AudioEffect<class_AudioEffect>` effect to the bus ``bus_idx`` at `
 
 :ref:`AudioBusLayout<class_AudioBusLayout>` **generate_bus_layout**\ (\ ) |const| :ref:`🔗<class_AudioServer_method_generate_bus_layout>`
 
+**Deprecated:** Use :ref:`AudioBusLayout.generate_from_server_bus_layout()<class_AudioBusLayout_method_generate_from_server_bus_layout>` instead.
+
 Generates an :ref:`AudioBusLayout<class_AudioBusLayout>` using the available buses and effects.
 
 .. rst-class:: classref-item-separator
@@ -861,6 +863,8 @@ If ``true``, the effect at index ``effect_idx`` on the bus at index ``bus_idx`` 
 .. rst-class:: classref-method
 
 |void| **set_bus_layout**\ (\ bus_layout\: :ref:`AudioBusLayout<class_AudioBusLayout>`\ ) :ref:`🔗<class_AudioServer_method_set_bus_layout>`
+
+**Deprecated:** Use :ref:`AudioBusLayout.set_server_bus_layout()<class_AudioBusLayout_method_set_server_bus_layout>` instead.
 
 Overwrites the currently used :ref:`AudioBusLayout<class_AudioBusLayout>`.
 

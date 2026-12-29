@@ -29,15 +29,17 @@ Properties
 .. table::
    :widths: auto
 
-   +---------------------------+---------------------------------------------------------------------------+-----------+
-   | :ref:`float<class_float>` | :ref:`height<class_SpringBoneCollisionCapsule3D_property_height>`         | ``0.5``   |
-   +---------------------------+---------------------------------------------------------------------------+-----------+
-   | :ref:`bool<class_bool>`   | :ref:`inside<class_SpringBoneCollisionCapsule3D_property_inside>`         | ``false`` |
-   +---------------------------+---------------------------------------------------------------------------+-----------+
-   | :ref:`float<class_float>` | :ref:`mid_height<class_SpringBoneCollisionCapsule3D_property_mid_height>` |           |
-   +---------------------------+---------------------------------------------------------------------------+-----------+
-   | :ref:`float<class_float>` | :ref:`radius<class_SpringBoneCollisionCapsule3D_property_radius>`         | ``0.1``   |
-   +---------------------------+---------------------------------------------------------------------------+-----------+
+   +------------------------------------------------------------+-------------------------------------------------------------------------------+---------+
+   | :ref:`CollideMode<enum_SpringBoneCollision3D_CollideMode>` | :ref:`collide_mode<class_SpringBoneCollisionCapsule3D_property_collide_mode>` | ``0``   |
+   +------------------------------------------------------------+-------------------------------------------------------------------------------+---------+
+   | :ref:`float<class_float>`                                  | :ref:`height<class_SpringBoneCollisionCapsule3D_property_height>`             | ``0.5`` |
+   +------------------------------------------------------------+-------------------------------------------------------------------------------+---------+
+   | :ref:`bool<class_bool>`                                    | :ref:`inside<class_SpringBoneCollisionCapsule3D_property_inside>`             |         |
+   +------------------------------------------------------------+-------------------------------------------------------------------------------+---------+
+   | :ref:`float<class_float>`                                  | :ref:`mid_height<class_SpringBoneCollisionCapsule3D_property_mid_height>`     |         |
+   +------------------------------------------------------------+-------------------------------------------------------------------------------+---------+
+   | :ref:`float<class_float>`                                  | :ref:`radius<class_SpringBoneCollisionCapsule3D_property_radius>`             | ``0.1`` |
+   +------------------------------------------------------------+-------------------------------------------------------------------------------+---------+
 
 .. rst-class:: classref-section-separator
 
@@ -47,6 +49,23 @@ Properties
 
 Property Descriptions
 ---------------------
+
+.. _class_SpringBoneCollisionCapsule3D_property_collide_mode:
+
+.. rst-class:: classref-property
+
+:ref:`CollideMode<enum_SpringBoneCollision3D_CollideMode>` **collide_mode** = ``0`` :ref:`🔗<class_SpringBoneCollisionCapsule3D_property_collide_mode>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_collide_mode**\ (\ value\: :ref:`CollideMode<enum_SpringBoneCollision3D_CollideMode>`\ )
+- :ref:`CollideMode<enum_SpringBoneCollision3D_CollideMode>` **get_collide_mode**\ (\ )
+
+Sets whether the collision capsule collides or traps the joint spheres, or interacts with the tapered cones between them.
+
+.. rst-class:: classref-item-separator
+
+----
 
 .. _class_SpringBoneCollisionCapsule3D_property_height:
 
@@ -71,12 +90,14 @@ The capsule's full height, including the hemispheres.
 
 .. rst-class:: classref-property
 
-:ref:`bool<class_bool>` **inside** = ``false`` :ref:`🔗<class_SpringBoneCollisionCapsule3D_property_inside>`
+:ref:`bool<class_bool>` **inside** :ref:`🔗<class_SpringBoneCollisionCapsule3D_property_inside>`
 
 .. rst-class:: classref-property-setget
 
 - |void| **set_inside**\ (\ value\: :ref:`bool<class_bool>`\ )
 - :ref:`bool<class_bool>` **is_inside**\ (\ )
+
+**Deprecated:** Use :ref:`collide_mode<class_SpringBoneCollisionCapsule3D_property_collide_mode>` instead.
 
 If ``true``, the collision acts to trap the joint within the collision.
 

@@ -95,7 +95,7 @@ Property Descriptions
 
 - **Disabled**: Creates a :ref:`Translation<class_Translation>`.
 
-- **Auto**: Creates an :ref:`OptimizedTranslation<class_OptimizedTranslation>` when possible. This makes the resulting file smaller at the cost of a small CPU overhead. Falls back to :ref:`Translation<class_Translation>` for translations with context or plural forms.
+- **Enabled**: Creates an :ref:`OptimizedTranslation<class_OptimizedTranslation>`. This makes the resulting file smaller at the cost of a small CPU overhead.
 
 .. rst-class:: classref-item-separator
 

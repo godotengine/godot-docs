@@ -229,9 +229,7 @@ The number of columns in the sprite sheet. When this property is changed, :ref:`
 - |void| **set_offset**\ (\ value\: :ref:`Vector2<class_Vector2>`\ )
 - :ref:`Vector2<class_Vector2>` **get_offset**\ (\ )
 
-The texture's drawing offset.
-
-\ **Note:** When you increase :ref:`offset<class_Sprite2D_property_offset>`.y in Sprite2D, the sprite moves downward on screen (i.e., +Y is down).
+The texture's drawing offset, relative to this node (+Y is down).
 
 .. rst-class:: classref-item-separator
 
