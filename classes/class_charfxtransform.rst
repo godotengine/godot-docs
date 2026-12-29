@@ -45,6 +45,8 @@ Properties
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`RID<class_RID>`                 | :ref:`font<class_CharFXTransform_property_font>`                     | ``RID()``                         |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
+   | :ref:`int<class_int>`                 | :ref:`font_size<class_CharFXTransform_property_font_size>`           | ``0``                             |
+   +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`int<class_int>`                 | :ref:`glyph_count<class_CharFXTransform_property_glyph_count>`       | ``0``                             |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`int<class_int>`                 | :ref:`glyph_flags<class_CharFXTransform_property_glyph_flags>`       | ``0``                             |
@@ -55,9 +57,15 @@ Properties
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`bool<class_bool>`               | :ref:`outline<class_CharFXTransform_property_outline>`               | ``false``                         |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
+   | :ref:`int<class_int>`                 | :ref:`outline_size<class_CharFXTransform_property_outline_size>`     | ``0``                             |
+   +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`Vector2i<class_Vector2i>`       | :ref:`range<class_CharFXTransform_property_range>`                   | ``Vector2i(0, 0)``                |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`int<class_int>`                 | :ref:`relative_index<class_CharFXTransform_property_relative_index>` | ``0``                             |
+   +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
+   | :ref:`bool<class_bool>`               | :ref:`shadow<class_CharFXTransform_property_shadow>`                 | ``false``                         |
+   +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
+   | :ref:`Vector2<class_Vector2>`         | :ref:`shadow_offset<class_CharFXTransform_property_shadow_offset>`   | ``Vector2(0, 0)``                 |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`Transform2D<class_Transform2D>` | :ref:`transform<class_CharFXTransform_property_transform>`           | ``Transform2D(1, 0, 0, 1, 0, 0)`` |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
@@ -151,6 +159,25 @@ For example, the opening BBCode tag ``[example foo=hello bar=true baz=42 color=#
 
 ----
 
+.. _class_CharFXTransform_property_font_size:
+
+.. rst-class:: classref-property
+
+:ref:`int<class_int>` **font_size** = ``0`` :ref:`🔗<class_CharFXTransform_property_font_size>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_font_size**\ (\ value\: :ref:`int<class_int>`\ )
+- :ref:`int<class_int>` **get_font_size**\ (\ )
+
+Glyph font size.
+
+\ **Note:** Setting this property won't affect glyph advance or position.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_CharFXTransform_property_glyph_count:
 
 .. rst-class:: classref-property
@@ -234,9 +261,28 @@ The position offset the character will be drawn with (in pixels).
 - |void| **set_outline**\ (\ value\: :ref:`bool<class_bool>`\ )
 - :ref:`bool<class_bool>` **is_outline**\ (\ )
 
-If ``true``, FX transform is called for outline drawing.
+If ``true``, FX transform is called for text outline or shadow outline drawing.
 
 \ **Note:** Read-only. Setting this property won't affect drawing.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_CharFXTransform_property_outline_size:
+
+.. rst-class:: classref-property
+
+:ref:`int<class_int>` **outline_size** = ``0`` :ref:`🔗<class_CharFXTransform_property_outline_size>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_outline_size**\ (\ value\: :ref:`int<class_int>`\ )
+- :ref:`int<class_int>` **get_outline_size**\ (\ )
+
+Glyph outline size.
+
+\ **Note:** Setting this property will have effect only if :ref:`outline<class_CharFXTransform_property_outline>` is ``true``.
 
 .. rst-class:: classref-item-separator
 
@@ -275,6 +321,44 @@ Absolute character range in the string, corresponding to the glyph.
 The character offset of the glyph, relative to the current :ref:`RichTextEffect<class_RichTextEffect>` custom block.
 
 \ **Note:** Read-only. Setting this property won't affect drawing.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_CharFXTransform_property_shadow:
+
+.. rst-class:: classref-property
+
+:ref:`bool<class_bool>` **shadow** = ``false`` :ref:`🔗<class_CharFXTransform_property_shadow>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_shadow**\ (\ value\: :ref:`bool<class_bool>`\ )
+- :ref:`bool<class_bool>` **is_shadow**\ (\ )
+
+If ``true``, FX transform is called for text shadow or shadow outline drawing.
+
+\ **Note:** Read-only. Setting this property won't affect drawing.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_CharFXTransform_property_shadow_offset:
+
+.. rst-class:: classref-property
+
+:ref:`Vector2<class_Vector2>` **shadow_offset** = ``Vector2(0, 0)`` :ref:`🔗<class_CharFXTransform_property_shadow_offset>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_shadow_offset**\ (\ value\: :ref:`Vector2<class_Vector2>`\ )
+- :ref:`Vector2<class_Vector2>` **get_shadow_offset**\ (\ )
+
+Glyph shadow offset.
+
+\ **Note:** Setting this property will have effect only if :ref:`shadow<class_CharFXTransform_property_shadow>` is ``true``.
 
 .. rst-class:: classref-item-separator
 

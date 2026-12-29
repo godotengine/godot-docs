@@ -19,7 +19,50 @@ Stores information about the audio buses.
 Description
 -----------
 
-Stores position, muting, solo, bypass, effects, effect position, volume, and the connections between buses. See :ref:`AudioServer<class_AudioServer>` for usage.
+Stores position, muting, solo, bypass, effects, effect position, volume, and the connections between buses.
+
+.. rst-class:: classref-reftable-group
+
+Methods
+-------
+
+.. table::
+   :widths: auto
+
+   +--------+-----------------------------------------------------------------------------------------------------------+
+   | |void| | :ref:`generate_from_server_bus_layout<class_AudioBusLayout_method_generate_from_server_bus_layout>`\ (\ ) |
+   +--------+-----------------------------------------------------------------------------------------------------------+
+   | |void| | :ref:`set_server_bus_layout<class_AudioBusLayout_method_set_server_bus_layout>`\ (\ )                     |
+   +--------+-----------------------------------------------------------------------------------------------------------+
+
+.. rst-class:: classref-section-separator
+
+----
+
+.. rst-class:: classref-descriptions-group
+
+Method Descriptions
+-------------------
+
+.. _class_AudioBusLayout_method_generate_from_server_bus_layout:
+
+.. rst-class:: classref-method
+
+|void| **generate_from_server_bus_layout**\ (\ ) :ref:`🔗<class_AudioBusLayout_method_generate_from_server_bus_layout>`
+
+Clears and generates the layout based on the current buses of the :ref:`AudioServer<class_AudioServer>`.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_AudioBusLayout_method_set_server_bus_layout:
+
+.. rst-class:: classref-method
+
+|void| **set_server_bus_layout**\ (\ ) :ref:`🔗<class_AudioBusLayout_method_set_server_bus_layout>`
+
+Applies the layout to the :ref:`AudioServer<class_AudioServer>` buses.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`

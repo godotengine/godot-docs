@@ -783,7 +783,7 @@ The way which scroll hints (indicators that show that the content can still be s
 - |void| **set_select_mode**\ (\ value\: :ref:`SelectMode<enum_ItemList_SelectMode>`\ )
 - :ref:`SelectMode<enum_ItemList_SelectMode>` **get_select_mode**\ (\ )
 
-Allows single or multiple item selection. See the :ref:`SelectMode<enum_ItemList_SelectMode>` constants.
+Allows single or multiple item selection.
 
 .. rst-class:: classref-item-separator
 

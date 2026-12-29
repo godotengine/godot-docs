@@ -12,14 +12,14 @@ AudioStreamWAV
 
 **Inherits:** :ref:`AudioStream<class_AudioStream>` **<** :ref:`Resource<class_Resource>` **<** :ref:`RefCounted<class_RefCounted>` **<** :ref:`Object<class_Object>`
 
-Stores audio data loaded from WAV files.
+Stores audio data loaded from WAV and AIFF files.
 
 .. rst-class:: classref-introduction-group
 
 Description
 -----------
 
-AudioStreamWAV stores sound samples loaded from WAV files. To play the stored sound, use an :ref:`AudioStreamPlayer<class_AudioStreamPlayer>` (for non-positional audio) or :ref:`AudioStreamPlayer2D<class_AudioStreamPlayer2D>`/:ref:`AudioStreamPlayer3D<class_AudioStreamPlayer3D>` (for positional audio). The sound can be looped.
+AudioStreamWAV stores sound samples loaded from WAV and AIFF files. To play the stored sound, use an :ref:`AudioStreamPlayer<class_AudioStreamPlayer>` (for non-positional audio) or :ref:`AudioStreamPlayer2D<class_AudioStreamPlayer2D>`/:ref:`AudioStreamPlayer3D<class_AudioStreamPlayer3D>` (for positional audio). The sound can be looped.
 
 This class can also be used to store dynamically-generated PCM audio data. See also :ref:`AudioStreamGenerator<class_AudioStreamGenerator>` for procedural audio generation.
 
@@ -316,13 +316,15 @@ If ``true``, audio is stereo.
 - |void| **set_tags**\ (\ value\: :ref:`Dictionary<class_Dictionary>`\ )
 - :ref:`Dictionary<class_Dictionary>` **get_tags**\ (\ )
 
-Contains user-defined tags if found in the WAV data.
+Contains user-defined tags if found in the WAV or AIFF data.
 
 Commonly used tags include ``title``, ``artist``, ``album``, ``tracknumber``, and ``date`` (\ ``date`` does not have a standard date format).
 
 \ **Note:** No tag is *guaranteed* to be present in every file, so make sure to account for the keys not always existing.
 
 \ **Note:** Only WAV files using a ``LIST`` chunk with an identifier of ``INFO`` to encode the tags are currently supported.
+
+\ **Note:** Only AIFF files using ``NAME``, ``AUTH``, ``(c) `` and ``ANNO`` chunks are currently supported.
 
 .. rst-class:: classref-section-separator
 
@@ -339,7 +341,7 @@ Method Descriptions
 
 :ref:`AudioStreamWAV<class_AudioStreamWAV>` **load_from_buffer**\ (\ stream_data\: :ref:`PackedByteArray<class_PackedByteArray>`, options\: :ref:`Dictionary<class_Dictionary>` = {}\ ) |static| :ref:`🔗<class_AudioStreamWAV_method_load_from_buffer>`
 
-Creates a new **AudioStreamWAV** instance from the given buffer. The buffer must contain WAV data.
+Creates a new **AudioStreamWAV** instance from the given buffer. The buffer must contain WAV or AIFF data.
 
 The keys and values of ``options`` match the properties of :ref:`ResourceImporterWAV<class_ResourceImporterWAV>`. The usage of ``options`` is identical to :ref:`load_from_file()<class_AudioStreamWAV_method_load_from_file>`.
 
@@ -353,11 +355,11 @@ The keys and values of ``options`` match the properties of :ref:`ResourceImporte
 
 :ref:`AudioStreamWAV<class_AudioStreamWAV>` **load_from_file**\ (\ path\: :ref:`String<class_String>`, options\: :ref:`Dictionary<class_Dictionary>` = {}\ ) |static| :ref:`🔗<class_AudioStreamWAV_method_load_from_file>`
 
-Creates a new **AudioStreamWAV** instance from the given file path. The file must be in WAV format.
+Creates a new **AudioStreamWAV** instance from the given file path. The file must be in WAV or AIFF format.
 
 The keys and values of ``options`` match the properties of :ref:`ResourceImporterWAV<class_ResourceImporterWAV>`.
 
-\ **Example:** Load the first file dropped as a WAV and play it:
+\ **Example:** Load the first file dropped as a WAV or AIFF and play it:
 
 ::
 

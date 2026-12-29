@@ -60,6 +60,10 @@ Methods
    :widths: auto
 
    +---------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>` | :ref:`get_applied_force<class_HingeJoint3D_method_get_applied_force>`\ (\ ) |const|                                                           |
+   +---------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>` | :ref:`get_applied_torque<class_HingeJoint3D_method_get_applied_torque>`\ (\ ) |const|                                                         |
+   +---------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`   | :ref:`get_flag<class_HingeJoint3D_method_get_flag>`\ (\ flag\: :ref:`Flag<enum_HingeJoint3D_Flag>`\ ) |const|                                 |
    +---------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`float<class_float>` | :ref:`get_param<class_HingeJoint3D_method_get_param>`\ (\ param\: :ref:`Param<enum_HingeJoint3D_Param>`\ ) |const|                            |
@@ -375,6 +379,34 @@ The speed with which the two bodies get pulled together when they move in differ
 
 Method Descriptions
 -------------------
+
+.. _class_HingeJoint3D_method_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **get_applied_force**\ (\ ) |const| :ref:`🔗<class_HingeJoint3D_method_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_HingeJoint3D_method_get_applied_torque:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **get_applied_torque**\ (\ ) |const| :ref:`🔗<class_HingeJoint3D_method_get_applied_torque>`
+
+Returns the magnitude of the torque applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
 
 .. _class_HingeJoint3D_method_get_flag:
 

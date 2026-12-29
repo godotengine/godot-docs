@@ -5712,11 +5712,11 @@ If ``x`` is between ``-PI / 2`` and ``PI / 2`` (inclusive), ``atan(tan(x))`` is 
 
 Returns the arc tangent of ``y/x`` in radians. Use to get the angle of tangent ``y/x``. To compute the value, the method takes into account the sign of both arguments in order to determine the quadrant.
 
-Important note: The Y coordinate comes first, by convention.
-
 ::
 
     var a = atan2(0, -1) # a is 3.141593
+
+\ **Important:** The Y coordinate comes first, by convention.
 
 .. rst-class:: classref-item-separator
 

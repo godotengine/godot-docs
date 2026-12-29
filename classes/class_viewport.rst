@@ -1633,7 +1633,13 @@ See also :ref:`ProjectSettings.rendering/anti_aliasing/quality/msaa_3d<class_Pro
 - |void| **set_use_oversampling**\ (\ value\: :ref:`bool<class_bool>`\ )
 - :ref:`bool<class_bool>` **is_using_oversampling**\ (\ )
 
-If ``true`` and one of the following conditions are true: :ref:`SubViewport.size_2d_override_stretch<class_SubViewport_property_size_2d_override_stretch>` and :ref:`SubViewport.size_2d_override<class_SubViewport_property_size_2d_override>` are set, :ref:`Window.content_scale_factor<class_Window_property_content_scale_factor>` is set and scaling is enabled, :ref:`oversampling_override<class_Viewport_property_oversampling_override>` is set, font and :ref:`DPITexture<class_DPITexture>` oversampling are enabled.
+If ``true``, tries to enable font and :ref:`DPITexture<class_DPITexture>` oversampling. This is only effective when any of the following is true:
+
+- :ref:`oversampling_override<class_Viewport_property_oversampling_override>` is greater than ``0.0``;
+
+- For :ref:`SubViewport<class_SubViewport>`, :ref:`SubViewport.size_2d_override_stretch<class_SubViewport_property_size_2d_override_stretch>` and :ref:`SubViewport.size_2d_override<class_SubViewport_property_size_2d_override>` are set;
+
+- For :ref:`Window<class_Window>`, :ref:`Window.content_scale_factor<class_Window_property_content_scale_factor>` is set and :ref:`Window.content_scale_mode<class_Window_property_content_scale_mode>` is set to either :ref:`Window.CONTENT_SCALE_MODE_CANVAS_ITEMS<class_Window_constant_CONTENT_SCALE_MODE_CANVAS_ITEMS>` or :ref:`Window.CONTENT_SCALE_MODE_VIEWPORT<class_Window_constant_CONTENT_SCALE_MODE_VIEWPORT>`.
 
 .. rst-class:: classref-item-separator
 
@@ -1650,7 +1656,7 @@ If ``true`` and one of the following conditions are true: :ref:`SubViewport.size
 - |void| **set_oversampling_override**\ (\ value\: :ref:`float<class_float>`\ )
 - :ref:`float<class_float>` **get_oversampling_override**\ (\ )
 
-If greater than zero, this value is used as the font oversampling factor, otherwise oversampling is equal to viewport scale.
+If greater than ``0.0``, this value is used as the font oversampling factor, otherwise the factor is based on the viewport's scale (see also :ref:`get_stretch_transform()<class_Viewport_method_get_stretch_transform>`).
 
 .. rst-class:: classref-item-separator
 
@@ -1870,7 +1876,11 @@ To control this property on the root viewport, set the :ref:`ProjectSettings.ren
 
 Scales the 3D render buffer based on the viewport size uses an image filter specified in :ref:`ProjectSettings.rendering/scaling_3d/mode<class_ProjectSettings_property_rendering/scaling_3d/mode>` to scale the output image to the full viewport size. Values lower than ``1.0`` can be used to speed up 3D rendering at the cost of quality (undersampling). Values greater than ``1.0`` are only valid for bilinear mode and can be used to improve 3D rendering quality at a high performance cost (supersampling). See also :ref:`ProjectSettings.rendering/anti_aliasing/quality/msaa_3d<class_ProjectSettings_property_rendering/anti_aliasing/quality/msaa_3d>` for multi-sample antialiasing, which is significantly cheaper but only smooths the edges of polygons.
 
-When using FSR upscaling, AMD recommends exposing the following values as preset options to users "Ultra Quality: 0.77", "Quality: 0.67", "Balanced: 0.59", "Performance: 0.5" instead of exposing the entire scale.
+When using FSR upscaling, AMD recommends exposing the following values as preset options to users instead of exposing the entire scale:
+
+- FSR 1.0: "Ultra Quality: 0.77", "Quality: 0.67", "Balanced: 0.59", and "Performance: 0.5".
+
+- FSR 2.2: "Quality: 0.67", "Balanced: 0.59", "Performance: 0.5", and "Ultra Performance: 0.33".
 
 To control this property on the root viewport, set the :ref:`ProjectSettings.rendering/scaling_3d/scale<class_ProjectSettings_property_rendering/scaling_3d/scale>` project setting.
 

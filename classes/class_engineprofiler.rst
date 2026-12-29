@@ -23,6 +23,8 @@ This class can be used to implement custom profilers that are able to interact w
 
 See :ref:`EngineDebugger<class_EngineDebugger>` and :ref:`EditorDebuggerPlugin<class_EditorDebuggerPlugin>` for more information.
 
+\ **Note:** Using this class outside of debug or editor builds is deprecated.
+
 .. rst-class:: classref-reftable-group
 
 Methods

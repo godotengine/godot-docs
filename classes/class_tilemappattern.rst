@@ -12,14 +12,14 @@ TileMapPattern
 
 **Inherits:** :ref:`Resource<class_Resource>` **<** :ref:`RefCounted<class_RefCounted>` **<** :ref:`Object<class_Object>`
 
-Holds a pattern to be copied from or pasted into :ref:`TileMap<class_TileMap>`\ s.
+Holds a pattern to be copied from or pasted into :ref:`TileMapLayer<class_TileMapLayer>`\ s.
 
 .. rst-class:: classref-introduction-group
 
 Description
 -----------
 
-This resource holds a set of cells to help bulk manipulations of :ref:`TileMap<class_TileMap>`.
+This resource holds a set of cells to help bulk manipulations of :ref:`TileMapLayer<class_TileMapLayer>`.
 
 A pattern always starts at the ``(0, 0)`` coordinates and cannot have cells with negative coordinates.
 

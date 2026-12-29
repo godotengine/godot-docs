@@ -72,6 +72,8 @@ Properties
    +-----------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+-------------------------+
    | :ref:`SubpixelPositioning<enum_TextServer_SubpixelPositioning>` | :ref:`subpixel_positioning<class_SystemFont_property_subpixel_positioning>`                             | ``1``                   |
    +-----------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+-------------------------+
+   | :ref:`bool<class_bool>`                                         | :ref:`use_missing_glyph<class_SystemFont_property_use_missing_glyph>`                                   | ``false``               |
+   +-----------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+-------------------------+
 
 .. rst-class:: classref-section-separator
 
@@ -372,6 +374,23 @@ If set to a positive value, overrides the oversampling factor of the viewport th
 - :ref:`SubpixelPositioning<enum_TextServer_SubpixelPositioning>` **get_subpixel_positioning**\ (\ )
 
 Font glyph subpixel positioning mode. Subpixel positioning provides shaper text and better kerning for smaller font sizes, at the cost of memory usage and font rasterization speed. Use :ref:`TextServer.SUBPIXEL_POSITIONING_AUTO<class_TextServer_constant_SUBPIXEL_POSITIONING_AUTO>` to automatically enable it based on the font size.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_SystemFont_property_use_missing_glyph:
+
+.. rst-class:: classref-property
+
+:ref:`bool<class_bool>` **use_missing_glyph** = ``false`` :ref:`🔗<class_SystemFont_property_use_missing_glyph>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_use_missing_glyph**\ (\ value\: :ref:`bool<class_bool>`\ )
+- :ref:`bool<class_bool>` **get_use_missing_glyph**\ (\ )
+
+If set to ``true``, font uses a built-in ``.notdef`` glyph to substitute missing glyphs, otherwise a hex code box is used.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`

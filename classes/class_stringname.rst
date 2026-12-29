@@ -446,7 +446,7 @@ Returns a copy of the string with escaped characters replaced by their meanings.
 
 :ref:`String<class_String>` **capitalize**\ (\ ) |const| :ref:`🔗<class_StringName_method_capitalize>`
 
-Changes the appearance of the string: replaces underscores (\ ``_``) with spaces, adds spaces before uppercase letters in the middle of a word, converts all letters to lowercase, then converts the first one and each one following a space to uppercase.
+Returns a copy of the string with the following changes: replaces underscores (\ ``_``) and hyphens (\ ``-``) with spaces, adds spaces before uppercase letters in the middle of a word, converts all letters to lowercase, then converts the first one and each one following a space to uppercase.
 
 
 .. tabs::
@@ -456,12 +456,14 @@ Changes the appearance of the string: replaces underscores (\ ``_``) with spaces
     "move_local_x".capitalize()   # Returns "Move Local X"
     "sceneFile_path".capitalize() # Returns "Scene File Path"
     "2D, FPS, PNG".capitalize()   # Returns "2d, Fps, Png"
+    "example-name".capitalize()   # Returns "Example Name"
 
  .. code-tab:: csharp
 
     "move_local_x".Capitalize();   // Returns "Move Local X"
     "sceneFile_path".Capitalize(); // Returns "Scene File Path"
     "2D, FPS, PNG".Capitalize();   // Returns "2d, Fps, Png"
+    "example-name".Capitalize();   // Returns "Example Name"
 
 
 
@@ -798,7 +800,7 @@ If the string is a valid file path, returns the file name, including the extensi
 
 Splits the string using a ``delimiter`` and returns the substring at index ``slice``. Returns the original string if ``delimiter`` does not occur in the string. Returns an empty string if the ``slice`` does not exist.
 
-This is faster than :ref:`split()<class_StringName_method_split>`, if you only need one substring.
+This is faster than :ref:`split()<class_StringName_method_split>`, if you only need one or two substrings.
 
 ::
 
@@ -816,6 +818,13 @@ This is faster than :ref:`split()<class_StringName_method_split>`, if you only n
 
 Returns the total number of slices when the string is split with the given ``delimiter`` (see :ref:`split()<class_StringName_method_split>`).
 
+::
+
+    print("i/am/example/hi".get_slice_count("/")) # Prints 4
+    print("i am example hi".get_slice_count("/")) # Prints 1
+
+Use :ref:`get_slice()<class_StringName_method_get_slice>` to extract a specific slice.
+
 .. rst-class:: classref-item-separator
 
 ----
@@ -828,7 +837,9 @@ Returns the total number of slices when the string is split with the given ``del
 
 Splits the string using a Unicode character with code ``delimiter`` and returns the substring at index ``slice``. Returns an empty string if the ``slice`` does not exist.
 
-This is faster than :ref:`split()<class_StringName_method_split>`, if you only need one substring.
+This is faster than :ref:`split()<class_StringName_method_split>`, if you only need one or two substrings.
+
+This is a Unicode version of :ref:`get_slice()<class_StringName_method_get_slice>`.
 
 .. rst-class:: classref-item-separator
 

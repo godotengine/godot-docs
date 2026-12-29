@@ -1350,7 +1350,7 @@ Sets the option values of the :ref:`OptionButton<class_OptionButton>` with index
 
 |void| **set_recent_list**\ (\ recents\: :ref:`PackedStringArray<class_PackedStringArray>`\ ) |static| :ref:`🔗<class_FileDialog_method_set_recent_list>`
 
-Sets the list of recent directories, which is shared by all **FileDialog** nodes. Useful to restore the list of recents saved with :ref:`set_recent_list()<class_FileDialog_method_set_recent_list>`. This method can be called only from the main thread.
+Sets the list of recent directories, which is shared by all **FileDialog** nodes. Useful to restore the list of recents saved via :ref:`get_recent_list()<class_FileDialog_method_get_recent_list>`. This method can be called only from the main thread.
 
 \ **Note:** **FileDialog** will update its internal :ref:`ItemList<class_ItemList>` of recent directories when its visibility changes. Be sure to call this method earlier if you want your changes to have effect.
 

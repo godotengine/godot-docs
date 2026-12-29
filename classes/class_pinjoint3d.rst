@@ -46,6 +46,8 @@ Methods
    :widths: auto
 
    +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>` | :ref:`get_applied_force<class_PinJoint3D_method_get_applied_force>`\ (\ ) |const|                                                         |
+   +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`float<class_float>` | :ref:`get_param<class_PinJoint3D_method_get_param>`\ (\ param\: :ref:`Param<enum_PinJoint3D_Param>`\ ) |const|                            |
    +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
    | |void|                    | :ref:`set_param<class_PinJoint3D_method_set_param>`\ (\ param\: :ref:`Param<enum_PinJoint3D_Param>`, value\: :ref:`float<class_float>`\ ) |
@@ -154,6 +156,20 @@ If above 0, this value is the maximum value for an impulse that this Joint3D pro
 
 Method Descriptions
 -------------------
+
+.. _class_PinJoint3D_method_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **get_applied_force**\ (\ ) |const| :ref:`🔗<class_PinJoint3D_method_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies. **PinJoint3D** has no rotational constraint, so there is no equivalent ``get_applied_torque`` method.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
 
 .. _class_PinJoint3D_method_get_param:
 
