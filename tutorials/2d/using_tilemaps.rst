@@ -122,7 +122,7 @@ Selecting tiles to use for painting
 First, if you've created additional layers above, make sure you've selected the
 TileMapLayer from your scene tree that you wish to paint on:
 
-.. figure:: img/using_tilemaplayers_select_layer.png
+.. figure:: img/using_tilemaplayers_select_layer.webp
    :align: center
    :alt: Selecting a TileMaplayer to paint on in the TileMap editor
 
