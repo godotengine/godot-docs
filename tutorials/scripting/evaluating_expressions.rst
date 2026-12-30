@@ -18,6 +18,10 @@ An expression can be:
 
     The Expression class is independent from GDScript.
     It's available even if you compile Godot with the GDScript module disabled.
+    Its syntax only resembles GDScript, and not all GDScript features are supported.
+    For example, ``StringName`` (``&"name"``) and ``NodePath`` (``^"path"``) literals are
+    not recognized and will cause a parse error. To create a ``StringName`` in an expression,
+    use the ``StringName("name")`` constructor call instead.
 
 Basic usage
 -----------
