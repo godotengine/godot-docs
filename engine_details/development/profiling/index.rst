@@ -181,7 +181,7 @@ To run a C++ benchmark, create the file ``tests/core/test_user_bench.cpp`` with 
     #include <chrono>
     #include <cstdio>
 
-    static void user_bench() {
+    static int user_bench() {
         const int N = 1'000'000;
         static uintptr_t sink = 0; // Defeats dead-code elimination.
 
@@ -194,6 +194,8 @@ To run a C++ benchmark, create the file ``tests/core/test_user_bench.cpp`` with 
 
         double ns_per_op = std::chrono::duration<double, std::nano>(t1 - t0).count() / N;
         printf("Benchmark result: %.1f ns/op (sink %zu)\n", ns_per_op, (size_t)sink);
+
+        return 0;
     }
 
     REGISTER_TEST_COMMAND("user-bench", &user_bench)
