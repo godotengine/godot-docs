@@ -324,7 +324,7 @@ any pixel is used, and pixels that do not write ``STREAMING_LOD`` are ignored.
 To compute the level from other coordinates the same way the streaming system
 does for ``UV``, take the screen-space derivatives of those coordinates:
 
-.. code-block:: glsl
+.. code-block:: gdshader
 
     shader_type spatial;
 
