@@ -23,8 +23,10 @@ The demo consists of a single scene. This scene includes two major parts: the
 GUI and the audio.
 
 We will focus on the audio part. In this demo, a bus named ``Record`` with the
-effect ``Record`` is created to handle the audio recording.
-An ``AudioStreamPlayer`` named ``AudioStreamRecord`` is used for recording.
+effect ``Record`` is created to handle the audio recording. You can mute the
+``Record`` bus to prevent it from streaming directly to ``Master``.
+An ``AudioStreamPlayer`` named ``AudioStreamRecord`` is used for recording. Be
+sure to set the stream's `autoplay` property to true in the inspector.
 
 .. image:: img/record_bus.png
 
