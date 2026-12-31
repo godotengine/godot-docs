@@ -366,6 +366,31 @@ and DirectionalLight2D nodes. You may also want to increase the lights's
 **Energy** property slightly to get closer to how your lighting's intensity
 looked prior to enabling normal mapping.
 
+.. _doc_2d_lights_and_shadows_light_number_limits:
+
+Light number limits
+-------------------
+
+2D lighting has fixed limits on the number of lights that can be rendered at
+once:
+
+- **Per CanvasItem:** Up to 15 :ref:`class_PointLight2D` nodes can affect a
+  single :ref:`class_CanvasItem` (such as a Sprite2D or TileMapLayer) at the
+  same time across all rendering methods. :ref:`class_DirectionalLight2D` nodes
+  do not count toward this per-item limit.
+- **Per viewport (Forward+ and Mobile):** Up to 256 active 2D lights
+  (PointLight2D and DirectionalLight2D combined) can be rendered at the same
+  time.
+- **Per viewport (Compatibility):** Up to 256 active 2D lights can be rendered
+  at the same time on GPUs with a maximum uniform buffer size of at least
+  64 KiB, or up to 64 on hardware with a smaller limit.
+
+If a scene exceeds these limits, additional lights will not be rendered. To stay
+within the per-item limit, you can split large background sprites into smaller
+nodes, limit which layers a light affects using **Range > Item Cull Mask** or
+**Z Min** / **Z Max**, or replace decorative lights with additive sprites as
+described below.
+
 Using additive sprites as a faster alternative to 2D lights
 -----------------------------------------------------------
 
