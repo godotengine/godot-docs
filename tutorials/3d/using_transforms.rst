@@ -236,6 +236,36 @@ It is recommended you not scale nodes that are going to be manipulated; scale th
     transform = transform.Orthonormalized();
     transform = transform.Scaled(scale);
 
+The second way is to avoid accumulating rotations in the basis at all. Keep
+the orientation as separate state -- for example, a ``Quaternion`` that you
+update and normalize, or the angles you used to build the rotation -- and
+rebuild the basis from that state whenever it changes. Because the basis is
+constructed fresh from a normalized rotation instead of being multiplied by
+a new rotation every frame, rounding errors in the basis itself do not build
+up over time. This is especially useful for objects that rotate continuously,
+such as a turret or a spinning pickup, where the same small rotation is
+applied over and over:
+
+.. tabs::
+
+    .. code-tab:: gdscript GDScript
+
+        # ``orientation`` is kept between frames and normalized after each update.
+        orientation = (orientation * Quaternion(Vector3.UP, rotation_speed * delta)).normalized()
+        transform = Transform3D(Basis(orientation).scaled(scale), transform.origin)
+
+    .. code-tab:: csharp C#
+
+        // ``Orientation`` is kept between frames and normalized after each update.
+        Orientation = (Orientation * new Quaternion(Vector3.Up, RotationSpeed * (float)delta)).Normalized();
+        Transform = new Transform3D(new Basis(Orientation).Scaled(Scale), Transform.Origin);
+
+As with orthonormalizing, reapply the scale when rebuilding the basis, and
+keep the origin separate so that rebuilding the rotation does not move the
+object. If the basis instead comes from somewhere else, such as physics or
+``look_at()``, and you cannot rebuild it from stored rotation state,
+orthonormalizing it as described above remains the right approach.
+
 Obtaining information
 =====================
 
